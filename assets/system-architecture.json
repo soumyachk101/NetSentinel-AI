@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "NetSentinel AI — System Architecture",
+    "output": "assets/system-architecture.html",
+    "viewBox": [1160, 780],
+    "animation": "trace",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "ingest-pipeline",
+        "label": "Ingestion & Feature Pipeline",
+        "focus": ["pcap_src", "fe_service", "redis_queue", "ml_worker"],
+        "note": "Raw network telemetry ingested, parsed, and converted to normalized state matrices."
+      },
+      {
+        "id": "world-model-core",
+        "label": "World Model & Forward Simulation",
+        "focus": ["ml_worker", "world_model", "forecaster", "explainability"],
+        "note": "Learning P(S_t+1 | S_t) and rolling out K-step forward simulations for attack forecasting."
+      },
+      {
+        "id": "storage-dashboard",
+        "label": "Storage, API & SOC Dashboard",
+        "focus": ["db_ts", "redis_queue", "api_gateway", "dashboard", "analyst"],
+        "note": "Persistence in TimescaleDB, REST endpoints via FastAPI, and real-time SOC monitoring via Streamlit."
+      }
+    ]
+  },
+  "components": [
+    { "id": "pcap_src", "type": "external", "label": "Network Telemetry", "sublabel": "PCAP / NetFlow CSV", "pos": [35, 290], "size": [140, 68] },
+    { "id": "fe_service", "type": "backend", "label": "Feature Extractor", "sublabel": "Zeek / CICFlowMeter", "brand": "python", "pos": [225, 290], "size": [150, 68], "tag": "31 Flow Features" },
+    { "id": "redis_queue", "type": "messagebus", "label": "Broker & Cache", "sublabel": "Celery / Redis State", "brand": "redis", "pos": [415, 290], "size": [140, 68], "tag": ":6379" },
+    { "id": "ml_worker", "type": "backend", "label": "Inference Engine", "sublabel": "PyTorch / PyG Worker", "brand": "pytorch", "pos": [605, 290], "size": [150, 68], "tag": "Async Worker" },
+    { "id": "world_model", "type": "security", "label": "World Model Core", "sublabel": "P(S_t+1 | S_t) Dynamics", "pos": [605, 110], "size": [150, 68], "tag": "TGAT + EvolveGCN" },
+    { "id": "forecaster", "type": "security", "label": "K-Step Simulator", "sublabel": "Attack Horizon K=5", "pos": [800, 110], "size": [145, 68], "tag": "Forward Rollout" },
+    { "id": "explainability", "type": "backend", "label": "Explainability", "sublabel": "SHAP + Captum", "brand": "python", "pos": [800, 290], "size": [145, 68], "tag": "Attribution" },
+    { "id": "db_ts", "type": "database", "label": "TimescaleDB", "sublabel": "Flows & Predictions", "brand": "postgresql", "pos": [605, 470], "size": [150, 68], "tag": ":5432" },
+    { "id": "api_gateway", "type": "backend", "label": "FastAPI Gateway", "sublabel": "REST API & Stream", "brand": "fastapi", "pos": [800, 470], "size": [145, 68], "tag": ":8000" },
+    { "id": "dashboard", "type": "frontend", "label": "SOC Dashboard", "sublabel": "Streamlit Command", "pos": [995, 375], "size": [135, 68], "tag": ":8501" },
+    { "id": "analyst", "type": "external", "label": "Security Analyst", "sublabel": "NTRO / SOC Team", "pos": [995, 205], "size": [135, 68] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "NetSentinel Isolated Containerized Runtime (Docker Compose)", "wraps": ["fe_service", "redis_queue", "ml_worker", "world_model", "forecaster", "explainability", "db_ts", "api_gateway", "dashboard"], "pad": 16 },
+    { "kind": "security-group", "label": "World Model Forecasting Cluster", "wraps": ["world_model", "forecaster", "ml_worker", "explainability"], "pad": 12 }
+  ],
+  "connections": [
+    { "id": "src-to-fe", "from": "pcap_src", "to": "fe_service", "label": "PCAP stream", "variant": "emphasis", "labelDy": -28 },
+    { "id": "fe-to-redis", "from": "fe_service", "to": "redis_queue", "variant": "dashed" },
+    { "id": "redis-to-ml", "from": "redis_queue", "to": "ml_worker", "variant": "emphasis" },
+    { "id": "ml-to-wm", "from": "ml_worker", "to": "world_model", "label": "state vector S_t", "variant": "emphasis", "fromSide": "top", "toSide": "bottom" },
+    { "id": "wm-to-fc", "from": "world_model", "to": "forecaster", "variant": "security", "fromSide": "right", "toSide": "left" },
+    { "id": "fc-to-xai", "from": "forecaster", "to": "explainability", "variant": "emphasis", "fromSide": "bottom", "toSide": "top" },
+    { "id": "xai-to-api", "from": "explainability", "to": "api_gateway", "label": "SHAP values", "variant": "dashed", "fromSide": "bottom", "toSide": "top", "labelDy": 22 },
+    { "id": "ml-to-db", "from": "ml_worker", "to": "db_ts", "fromSide": "bottom", "toSide": "top" },
+    { "id": "db-to-api", "from": "db_ts", "to": "api_gateway", "label": "SQL queries", "fromSide": "right", "toSide": "left", "labelDy": -28 },
+    { "id": "api-to-ui", "from": "api_gateway", "to": "dashboard", "variant": "emphasis", "fromSide": "right", "toSide": "left" },
+    { "id": "analyst-to-ui", "from": "analyst", "to": "dashboard", "variant": "emphasis", "fromSide": "bottom", "toSide": "top" }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Predictive World Model",
+      "items": [
+        "Learns P(S_{t+1} | S_t) state transitions instead of static point-in-time classification",
+        "Performs K-step forward simulation (K=5) to anticipate cyber kill chain progression",
+        "Generates early infiltration warnings before the attacker completes lateral movement"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Hybrid GNN + Temporal Modeling",
+      "items": [
+        "Dynamic graph nodes represent IP endpoints; edges represent directional network flows",
+        "Combines TGAT (Temporal Graph Attention) with EvolveGCN recurrent dynamics",
+        "Preserves causal topology and inter-arrival packet timing information"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Air-Gapped Sovereign Deployment",
+      "items": [
+        "100% offline execution without cloud APIs or third-party telemetry dependencies",
+        "Interpretable explanations powered by local SHAP values and Captum attention matrices",
+        "Tailored for NTRO & Critical Information Infrastructure (CII) security operations"
+      ]
+    }
+  ]
+}

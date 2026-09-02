@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "NetSentinel AI — Attack Forecasting Lifecycle Workflow",
+    "animation": "trace",
+    "quality_profile": "showcase",
+    "output": "assets/attack-forecasting-flow.html",
+    "views": [
+      {
+        "id": "full-lifecycle",
+        "label": "Full Forecasting Lifecycle",
+        "focus": ["pcap_upload", "parse_flows", "extract_features", "state_encoder", "world_model_sim", "mitre_classifier", "threat_eval", "alert_dispatch"],
+        "note": "Complete execution sequence from traffic ingestion to proactive defense actions."
+      },
+      {
+        "id": "simulation-core",
+        "label": "World Model Rollout",
+        "focus": ["state_encoder", "world_model_sim", "mitre_classifier", "shap_attribution"],
+        "note": "Recursive forward simulation predicting attack steps 1 to 5."
+      },
+      {
+        "id": "triage-mitigation",
+        "label": "Triage & Mitigation",
+        "focus": ["threat_eval", "alert_dispatch", "quarantine"],
+        "note": "Proactive automated containment before compromise."
+      }
+    ]
+  },
+  "lanes": [
+    { "id": "telemetry", "label": "Telemetry & Parsing" },
+    { "id": "world_model", "label": "World Model Simulation" },
+    { "id": "intelligence", "label": "Intelligence & Explainability" },
+    { "id": "defense", "label": "Defense & Mitigation", "variant": "exception" }
+  ],
+  "phases": [
+    { "id": "ingestion", "label": "Ingestion & Features", "fromCol": 0, "toCol": 1 },
+    { "id": "modeling", "label": "Dynamic World Model", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "decision", "label": "Triage & Defense", "fromCol": 4, "toCol": 5, "variant": "security" }
+  ],
+  "groups": [
+    { "id": "features_grp", "label": "Feature extraction", "lane": "telemetry", "fromCol": 0, "toCol": 1 },
+    { "id": "sim_grp", "label": "Forward simulation", "lane": "world_model", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "defense_grp", "label": "Active response", "lane": "defense", "fromCol": 4, "toCol": 5, "variant": "security" }
+  ],
+  "mainPath": ["pcap_upload", "parse_flows", "extract_features", "state_encoder", "world_model_sim", "mitre_classifier", "threat_eval", "alert_dispatch"],
+  "nodes": [
+    { "id": "pcap_upload", "lane": "telemetry", "col": 0, "type": "external", "label": "Telemetry Ingest", "sublabel": "PCAP / NetFlow CSV", "width": 132 },
+    { "id": "parse_flows", "lane": "telemetry", "col": 1, "type": "backend", "label": "Flow Aggregator", "sublabel": "60s Time Windows", "tag": "Zeek/Scapy", "width": 132 },
+    { "id": "extract_features", "lane": "world_model", "col": 1, "type": "backend", "label": "Feature Vectorizer", "sublabel": "31 Flow Features", "tag": "Normalized", "width": 132 },
+    { "id": "state_encoder", "lane": "world_model", "col": 2, "type": "security", "label": "State Encoder", "sublabel": "S_t State Matrix", "tag": "TGAT Graph", "width": 132 },
+    { "id": "world_model_sim", "lane": "world_model", "col": 3, "type": "security", "label": "K-Step Simulator", "sublabel": "P(S_t+1 | S_t) Rollout", "tag": "Horizon K=5", "width": 132 },
+    { "id": "shap_attribution", "lane": "intelligence", "col": 3, "type": "backend", "label": "SHAP Attributor", "sublabel": "Feature Impact Scores", "width": 132 },
+    { "id": "mitre_classifier", "lane": "intelligence", "col": 4, "type": "backend", "label": "MITRE Stage Map", "sublabel": "Recon → Lateral Mov", "tag": "Tactics", "width": 132 },
+    { "id": "threat_eval", "lane": "defense", "col": 4, "type": "security", "label": "Risk Evaluator", "sublabel": "P(Infiltrate) > 0.70", "tag": "Gate", "width": 132 },
+    { "id": "alert_dispatch", "lane": "defense", "col": 5, "type": "security", "label": "SOC Alerting", "sublabel": "Real-time Notification", "tag": "Critical", "width": 132 },
+    { "id": "quarantine", "lane": "defense", "col": 3, "type": "security", "label": "ACL Containment", "sublabel": "Null-route / Block", "tag": "Mitigation", "width": 132 }
+  ],
+  "edges": [
+    { "id": "e1", "from": "pcap_upload", "to": "parse_flows", "variant": "default" },
+    { "id": "e2", "from": "parse_flows", "to": "extract_features", "label": "flow records", "variant": "emphasis" },
+    { "id": "e3", "from": "extract_features", "to": "state_encoder", "variant": "default" },
+    { "id": "e4", "from": "state_encoder", "to": "world_model_sim", "label": "simulate", "variant": "emphasis" },
+    { "id": "e5", "from": "world_model_sim", "to": "shap_attribution", "variant": "dashed" },
+    { "id": "e6", "from": "world_model_sim", "to": "mitre_classifier", "label": "forecast S_t+K", "variant": "emphasis" },
+    { "id": "e7", "from": "mitre_classifier", "to": "threat_eval", "variant": "security" },
+    { "id": "e8", "from": "threat_eval", "to": "alert_dispatch", "label": "high threat", "variant": "security" },
+    { "id": "e10", "from": "threat_eval", "to": "quarantine", "label": "auto-block", "variant": "dashed", "fromSide": "bottom", "toSide": "bottom", "route": "bottom-channel" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Continuous Flow Ingestion",
+      "items": [
+        "Network packets are structured into sliding 60-second operational windows",
+        "Extracts 31 temporal and packet-level features per bidirectional conversation"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Predictive World Model Dynamics",
+      "items": [
+        "Forecasts trajectory 5 time-steps ahead via P(S_{t+1}|S_t) state transitions",
+        "Calculates exact attribution scores using integrated SHAP explainability"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Proactive Defense Intervention",
+      "items": [
+        "Alerts SOC analysts during early reconnaissance or initial probe phases",
+        "Enables automated IP quarantine before lateral movement and exfiltration complete"
+      ]
+    }
+  ]
+}
