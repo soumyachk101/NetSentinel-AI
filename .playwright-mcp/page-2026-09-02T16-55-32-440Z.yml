@@ -1,0 +1,150 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e5]:
+      - navigation [ref=e7]:
+        - link [ref=e8] [cursor=pointer]:
+          - /url: https://sih.gov.in/
+      - navigation [ref=e12]:
+        - list [ref=e13]:
+          - listitem [ref=e14]:
+            - link "MIC Alumni" [ref=e15] [cursor=pointer]:
+              - /url: https://alumni.mic.gov.in/
+          - listitem [ref=e16]:
+            - link "SIH Login" [ref=e17] [cursor=pointer]:
+              - /url: /signin
+    - navigation [ref=e18]:
+      - generic [ref=e19]:
+        - text: 
+        - list [ref=e21]:
+          - listitem [ref=e22]:
+            - link "Home (current)" [ref=e23] [cursor=pointer]:
+              - /url: https://sih.gov.in
+              - text: Home
+              - generic [ref=e24]: (current)
+          - listitem [ref=e25]:
+            - button "About SIH" [ref=e26] [cursor=pointer]
+          - listitem [ref=e27]:
+            - button "Guidelines" [ref=e28] [cursor=pointer]
+          - listitem [ref=e29]:
+            - link "Problem Statements" [ref=e30] [cursor=pointer]:
+              - /url: /sih2026PS
+          - listitem [ref=e31]:
+            - link "Know Your SPOC" [ref=e32] [cursor=pointer]:
+              - /url: /know-your-spoc
+          - listitem [ref=e33]:
+            - link "Project Implementation" [ref=e34] [cursor=pointer]:
+              - /url: /projectImplementation
+          - listitem [ref=e35]:
+            - link "FAQs" [ref=e36] [cursor=pointer]:
+              - /url: /faqs
+          - listitem [ref=e37]:
+            - link "Contact us" [ref=e38] [cursor=pointer]:
+              - /url: /contactUs
+  - text: chevron_right chevron_right
+  - generic [ref=e41]:
+    - img "Slide One" [ref=e42]
+    - heading "Problem Statements" [level=3] [ref=e44]
+  - generic [ref=e50]:
+    - heading "Total Problem Statements" [level=3] [ref=e53]
+    - generic [ref=e55]:
+      - heading "55" [level=3] [ref=e56]
+      - paragraph [ref=e57]: Hardware
+    - generic [ref=e59]:
+      - heading "176" [level=3] [ref=e60]
+      - paragraph [ref=e61]: Software
+    - generic [ref=e63]:
+      - generic [ref=e65]:
+        - heading "17" [level=3] [ref=e66]
+        - paragraph [ref=e67]:
+          - link "Hardware Themes" [ref=e68] [cursor=pointer]:
+            - /url: /#sihthemes
+      - generic [ref=e70]:
+        - heading "17" [level=3] [ref=e71]
+        - paragraph [ref=e72]:
+          - link "Software Themes" [ref=e73] [cursor=pointer]:
+            - /url: /#sihthemes
+  - generic [ref=e77]:
+    - generic [ref=e78]:
+      - generic [ref=e81]:
+        - text: Show
+        - combobox "Show entries" [ref=e82]:
+          - option "10" [selected]
+          - option "25"
+          - option "50"
+          - option "100"
+        - text: entries
+      - generic [ref=e85]:
+        - text: "Search:"
+        - searchbox "Search:" [active] [ref=e86]: "26153"
+    - grid [ref=e89]:
+      - rowgroup [ref=e90]:
+        - row [ref=e91]:
+          - 'columnheader "S.No.: activate to sort column descending" [ref=e92] [cursor=pointer]': ↑ S.No. ↓
+          - 'columnheader "Organization: activate to sort column ascending" [ref=e93] [cursor=pointer]': ↑ Organization ↓
+          - 'columnheader "Problem Statement Title: activate to sort column ascending" [ref=e94] [cursor=pointer]': ↑ Problem Statement Title ↓
+          - 'columnheader "Category: activate to sort column ascending" [ref=e95] [cursor=pointer]': ↑ Category ↓
+          - 'columnheader "PS Number: activate to sort column ascending" [ref=e96] [cursor=pointer]': ↑ PS Number ↓
+          - 'columnheader "Submitted Idea(s) Count: activate to sort column ascending" [ref=e97] [cursor=pointer]': ↑ Submitted Idea(s) Count ↓
+          - 'columnheader "Theme: activate to sort column ascending" [ref=e98] [cursor=pointer]': ↑ Theme ↓
+          - 'columnheader "Deadline for Idea Submission: activate to sort column ascending" [ref=e99] [cursor=pointer]': ↑ Deadline for Idea Submission ↓
+      - rowgroup [ref=e100]:
+        - row [ref=e247]:
+          - gridcell "153" [ref=e248]
+          - gridcell "National Technical Research Organisation (NTRO)" [ref=e249]
+          - gridcell "AI based Network Attack Forecasting from Network Traffic Data" [ref=e250]
+          - gridcell "Software" [ref=e251]
+          - gridcell "SIH26153" [ref=e252]
+          - gridcell "0/500" [ref=e253]
+          - gridcell "Blockchain & Cybersecurity" [ref=e254]
+          - gridcell "20 September 2026" [ref=e255]
+    - list [ref=e256]:
+      - listitem [ref=e257]:
+        - link "Previous":
+          - /url: "#"
+      - listitem [ref=e258] [cursor=pointer]:
+        - link "1" [ref=e259]:
+          - /url: "#"
+      - listitem [ref=e260]:
+        - link "Next":
+          - /url: "#"
+  - contentinfo [ref=e212]:
+    - generic [ref=e214]:
+      - generic [ref=e216]:
+        - heading "Follow Us" [level=3] [ref=e217]
+        - list [ref=e218]:
+          - listitem [ref=e219]:
+            - link "" [ref=e220] [cursor=pointer]:
+              - /url: https://www.facebook.com/mhrdInnovation/
+          - listitem [ref=e222]:
+            - link [ref=e223] [cursor=pointer]:
+              - /url: https://www.instagram.com/mhrd.innovationcell/
+              - generic [aria-hidden] [ref=e224]: 
+          - listitem [ref=e225]:
+            - link "" [ref=e226] [cursor=pointer]:
+              - /url: https://x.com/SIH2025
+          - listitem [ref=e228]:
+            - link "" [ref=e229] [cursor=pointer]:
+              - /url: https://in.linkedin.com/company/moe-innovation-cell
+        - paragraph [ref=e231]: © 2025-26 Smart India Hackathon. All rights reserved
+      - generic [ref=e233]:
+        - heading "Contact Us" [level=3] [ref=e234]
+        - list [ref=e235]:
+          - listitem [ref=e236]:
+            - generic [ref=e237]: 
+            - text: "For any queries write to:"
+            - link "sih@aicte-india.org" [ref=e238] [cursor=pointer]:
+              - /url: mailto:sih@aicte-india.org
+          - listitem [ref=e239]:
+            - generic [aria-hidden] [ref=e240]: 
+            - link "011 29581222," [ref=e241] [cursor=pointer]:
+              - /url: tel:+91  11 29581222
+            - link "011 29581223," [ref=e242] [cursor=pointer]:
+              - /url: tel:+91 11 29581223
+            - link "011 29581239," [ref=e243] [cursor=pointer]:
+              - /url: tel:+91 11 29581240
+            - link "011 29581240," [ref=e244] [cursor=pointer]:
+              - /url: tel:+91 11 29581240
+            - link "011 29581241," [ref=e245] [cursor=pointer]:
+              - /url: tel:+91 11 29581241
+            - link "011 29581319." [ref=e246] [cursor=pointer]:
+              - /url: tel:+91 11 29581319
