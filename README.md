@@ -5,7 +5,7 @@
   <img src="https://img.shields.io/badge/Organization-NTRO-red?style=for-the-badge&logo=target" alt="NTRO" />
   <img src="https://img.shields.io/badge/Category-Software-orange?style=for-the-badge" alt="Software" />
   <img src="https://img.shields.io/badge/Theme-Blockchain%20%26%20Cybersecurity-purple?style=for-the-badge&logo=lock" alt="Cybersecurity" />
-  <img src="https://img.shields.io/badge/Architecture-World%20Models-emerald?style=for-the-badge&logo=openai" alt="World Models" />
+  <img src="https://img.shields.io/badge/Architecture-World%20Models-emerald?style=for-the-badge" alt="World Models" />
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License" />
 </p>
 
@@ -21,7 +21,7 @@
   <a href="#system-architecture">Architecture</a> •
   <a href="#attack-forecasting-workflow">Workflow</a> •
   <a href="#inference--simulation-sequence">Sequence</a> •
-  <a href="#interactive-visualizations">Interactive Visualizers</a> •
+  <a href="#interactive-visualizations">Interactive Canvases</a> •
   <a href="#core-innovation">Core Innovation</a> •
   <a href="#tech-stack">Tech Stack</a> •
   <a href="#quick-start">Quick Start</a> •
@@ -47,15 +47,19 @@ By performing **K-step forward rollouts ($K=5$)**, NetSentinel forecasts the pro
 
 ## System Architecture
 
-The following validated system architecture diagram details the modular components across the telemetry ingest layer, Celery/Redis async queue, PyTorch Geometric World Model engine, FastAPI gateway, and SOC Command Center:
+The following system architecture diagram details the modular components across the telemetry ingest layer, Celery/Redis async queue, PyTorch Geometric World Model engine, FastAPI gateway, and SOC Command Center:
 
 <p align="center">
   <a href="assets/system-architecture.html">
-    <img src="assets/system-architecture.svg" alt="NetSentinel AI System Architecture" width="100%" />
+    <img src="assets/system-architecture.png" alt="NetSentinel AI System Architecture" width="100%" />
   </a>
 </p>
 
-> 💡 **Explore the Diagram:** Open the [Interactive Architecture Canvas (Standalone HTML)](assets/system-architecture.html) with dark/light themes, live guided views, relation tracing, pan/zoom, and SVG export.
+<p align="center">
+  <b>[ 🌐 <a href="assets/system-architecture.html">Open Interactive Architecture Canvas</a> ]</b> &nbsp;|&nbsp; <b>[ 📐 <a href="assets/system-architecture.svg">Raw Vector SVG</a> ]</b>
+</p>
+
+> 💡 **Interactive Canvas Features:** Full desktop reader mode, pan/zoom, dark/light theme switching, guided views, relation highlighting, and WebM/PNG exports.
 
 ### Key Architectural Pillars:
 1. **Air-Gapped Sovereign Deployment**: 100% offline execution without cloud APIs or third-party telemetry dependencies, purpose-built for **National Technical Research Organisation (NTRO)** and Critical Information Infrastructure (CII).
@@ -70,11 +74,15 @@ The end-to-end operational pipeline from raw PCAP/NetFlow ingestion to proactive
 
 <p align="center">
   <a href="assets/attack-forecasting-flow.html">
-    <img src="assets/attack-forecasting-flow.svg" alt="NetSentinel AI Attack Forecasting Flow" width="100%" />
+    <img src="assets/attack-forecasting-flow.png" alt="NetSentinel AI Attack Forecasting Flow" width="100%" />
   </a>
 </p>
 
-> 💡 **Explore the Workflow:** Open the [Interactive Workflow Canvas (Standalone HTML)](assets/attack-forecasting-flow.html) for guided phases, swimlane views, and state transitions.
+<p align="center">
+  <b>[ 🌐 <a href="assets/attack-forecasting-flow.html">Open Interactive Workflow Canvas</a> ]</b> &nbsp;|&nbsp; <b>[ 📐 <a href="assets/attack-forecasting-flow.svg">Raw Vector SVG</a> ]</b>
+</p>
+
+> 💡 **Interactive Canvas Features:** Swimlane isolation, phase highlights, and step-by-step state verification.
 
 ### Workflow Phases:
 - **Phase 1: Ingestion & Feature Engineering**: Zeek and CICFlowMeter extract 31 flow-level and packet-level features over continuous 60-second sliding windows.
@@ -90,23 +98,27 @@ The exact message exchange protocol between SOC analysts, FastAPI gateway, Celer
 
 <p align="center">
   <a href="assets/inference-sequence.html">
-    <img src="assets/inference-sequence.svg" alt="NetSentinel AI Inference Sequence" width="100%" />
+    <img src="assets/inference-sequence.png" alt="NetSentinel AI Inference Sequence" width="100%" />
   </a>
 </p>
 
-> 💡 **Explore the Sequence:** Open the [Interactive Sequence Diagram (Standalone HTML)](assets/inference-sequence.html) with timeline scrubbing, activation tracing, and step-by-step inspections.
+<p align="center">
+  <b>[ 🌐 <a href="assets/inference-sequence.html">Open Interactive Sequence Canvas</a> ]</b> &nbsp;|&nbsp; <b>[ 📐 <a href="assets/inference-sequence.svg">Raw Vector SVG</a> ]</b>
+</p>
+
+> 💡 **Interactive Canvas Features:** Timeline scrubbing, message tracing, and asynchronous activation inspection.
 
 ---
 
 ## Interactive Visualizations
 
-All system diagrams are compiled using the **Archify** engine with zero external runtime dependencies. Click to open and interact:
+All system diagrams are compiled using the **Archify** engine with zero external runtime dependencies:
 
-| Diagram | Type | Interactive HTML | Standalone Vector | Description |
+| Diagram | Type | Interactive Canvas | High-Res PNG | Standalone Vector |
 |---|---|---|---|---|
-| **System Architecture** | Component Topology | [View Interactive HTML](assets/system-architecture.html) | [system-architecture.svg](assets/system-architecture.svg) | Full system runtime, Docker cluster boundaries, data buses, and SOC monitoring |
-| **Forecasting Workflow** | Multi-Lane Workflow | [View Interactive HTML](assets/attack-forecasting-flow.html) | [attack-forecasting-flow.svg](assets/attack-forecasting-flow.svg) | Step-by-step ingestion, PyG state graph generation, forward simulation, and auto-quarantine |
-| **Inference Sequence** | API & Async Protocol | [View Interactive HTML](assets/inference-sequence.html) | [inference-sequence.svg](assets/inference-sequence.svg) | Asynchronous PCAP processing, recursive rollout execution, SHAP attribution, and WebSockets |
+| **System Architecture** | Component Topology | [Interactive HTML](assets/system-architecture.html) | [system-architecture.png](assets/system-architecture.png) | [system-architecture.svg](assets/system-architecture.svg) |
+| **Forecasting Workflow** | Multi-Lane Workflow | [Interactive HTML](assets/attack-forecasting-flow.html) | [attack-forecasting-flow.png](assets/attack-forecasting-flow.png) | [attack-forecasting-flow.svg](assets/attack-forecasting-flow.svg) |
+| **Inference Sequence** | API & Async Protocol | [Interactive HTML](assets/inference-sequence.html) | [inference-sequence.png](assets/inference-sequence.png) | [inference-sequence.svg](assets/inference-sequence.svg) |
 
 ---
 
