@@ -6,7 +6,7 @@ from typing import List, Optional
 from fastapi import APIRouter, UploadFile, File, HTTPException, status, Depends
 from fastapi.responses import JSONResponse
 
-from configs.schemas import (
+from api.schemas import (
     AnalysisRequest,
     PredictionResponse,
     PredictionItem,
@@ -14,8 +14,8 @@ from configs.schemas import (
     SessionStatus,
     ErrorResponse,
 )
-from configs.database import DatabaseManager
-from configs.models import Session, Prediction
+from db.session import DatabaseManager
+from db.models import Session, Prediction
 
 logger = logging.getLogger(__name__)
 

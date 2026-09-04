@@ -27,9 +27,8 @@ WORKDIR /app
 
 
 # ---- Dependencies ----
-COPY requirements.txt requirements-dashboard.txt ./
-RUN pip install --no-cache-dir -r requirements.txt \
- && pip install --no-cache-dir -r requirements-dashboard.txt
+COPY requirements-dashboard.txt ./
+RUN pip install --no-cache-dir -r requirements-dashboard.txt
 
 
 # ---- Production ----

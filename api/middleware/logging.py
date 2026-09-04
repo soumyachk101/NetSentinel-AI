@@ -3,7 +3,7 @@ import sys
 import time
 from pathlib import Path
 from logging.handlers import RotatingFileHandler
-from configs.settings import settings
+from configs.app_config import settings
 
 
 def setup_logging():

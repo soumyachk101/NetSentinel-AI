@@ -10,6 +10,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from api.middleware.logging import setup_logging
 from api.routes import analysis, datasets, health, status
 
 
@@ -17,6 +18,7 @@ from api.routes import analysis, datasets, health, status
 async def lifespan(app: FastAPI):
     """Application lifespan events."""
     # Startup
+    setup_logging()
     os.makedirs("uploads/raw", exist_ok=True)
     os.makedirs("uploads/processed", exist_ok=True)
     os.makedirs("uploads/results", exist_ok=True)

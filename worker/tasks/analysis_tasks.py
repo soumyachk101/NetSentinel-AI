@@ -73,8 +73,8 @@ def _parse_session_uuid(session_id: str):
 def _update_session(session_id: str, **fields) -> None:
     """Update Session row; never raises (logs instead)."""
     try:
-        from configs.database import DatabaseManager
-        from configs.models import Session
+        from db.session import DatabaseManager
+        from db.models import Session
 
         db = DatabaseManager()
         with db.get_session() as session:
@@ -396,8 +396,8 @@ def save_results(
     total_flows: Optional[int] = None,
 ) -> None:
     """Persist Prediction rows and mark Session completed (lazy imports)."""
-    from configs.database import DatabaseManager
-    from configs.models import Prediction
+    from db.session import DatabaseManager
+    from db.models import Prediction
 
     if total_flows is None:
         total_flows = len(predictions)

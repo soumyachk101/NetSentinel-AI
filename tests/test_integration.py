@@ -82,3 +82,35 @@ def test_forecast_e2e_synthetic(sample_flows_df):
         "command_and_control",
         "exfiltration",
     )
+
+
+def test_database_architecture_and_reexports():
+    """Verify canonical db package and backward-compatible configs re-exports."""
+    from db.models import Session, Prediction, Alert, FlowRecord
+    from db.session import Base, DatabaseManager
+    import configs.models as legacy_models
+    import configs.database as legacy_db
+
+    assert legacy_models.Session is Session
+    assert legacy_models.Prediction is Prediction
+    assert legacy_models.Alert is Alert
+    assert legacy_db.Base is Base
+    assert legacy_db.DatabaseManager is DatabaseManager
+
+
+def test_api_schemas_canonical_and_reexports():
+    """Verify canonical api.schemas package and configs.schemas re-exports."""
+    from api.schemas import FlowFeatures, AnalysisRequest, PredictionResponse
+    import configs.schemas as legacy_schemas
+
+    assert legacy_schemas.FlowFeatures is FlowFeatures
+    assert legacy_schemas.AnalysisRequest is AnalysisRequest
+    assert legacy_schemas.PredictionResponse is PredictionResponse
+
+
+def test_middleware_logging_wiring():
+    """Verify API middleware setup_logging works properly."""
+    from api.middleware.logging import setup_logging
+
+    logger = setup_logging()
+    assert logger is not None

@@ -11,8 +11,8 @@ from alembic import context
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from configs.database import Base
-from configs.models import Session, Prediction, MITRETechnique, Alert
+from db.session import Base
+from db.models import Session, Prediction, MITRETechnique, Alert
 
 config = context.config
 

@@ -7,8 +7,8 @@ from typing import Optional
 from fastapi import APIRouter
 from fastapi.responses import JSONResponse
 
-from configs.database import DatabaseManager
-from configs.schemas import HealthResponse
+from db.session import DatabaseManager
+from api.schemas import HealthResponse
 
 logger = logging.getLogger(__name__)
 
