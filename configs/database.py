@@ -1,10 +1,11 @@
 """Database configuration and session management."""
 
 import logging
+import os
 from contextlib import contextmanager
 from typing import Generator, Optional
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker, Session, declarative_base
 from sqlalchemy.pool import StaticPool
 
@@ -43,7 +44,9 @@ def get_db() -> Generator[Session, None, None]:
 
 class DatabaseManager:
     def __init__(self, database_url: Optional[str] = None):
-        self.database_url = database_url or "sqlite:///netsentinel.db"
+        self.database_url = database_url or os.getenv(
+            "DATABASE_URL", "sqlite:///netsentinel.db"
+        )
         init_db(self.database_url)
 
     @contextmanager
@@ -61,7 +64,7 @@ class DatabaseManager:
     def health_check(self) -> dict:
         try:
             with self.get_session() as session:
-                session.execute("SELECT 1")
+                session.execute(text("SELECT 1"))
             return {"status": "healthy", "database": "connected"}
         except Exception as exc:
             logger.error(f"Database health check failed: {exc}")

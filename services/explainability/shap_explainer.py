@@ -12,17 +12,17 @@ from typing import Any, Optional, Union
 
 import numpy as np
 import pandas as pd
+import torch
 
 logger = logging.getLogger(__name__)
 
 _SHAP_AVAILABLE = False
 try:
 	import shap
-	import torch
 	_SHAP_AVAILABLE = True
 except ImportError:
 	logger.warning(
-		"SHAP or torch is not installed. "
+		"SHAP is not installed. "
 		"ExplanationEngine will return synthetic explanations."
 	)
 

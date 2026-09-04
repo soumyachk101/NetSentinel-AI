@@ -205,7 +205,7 @@ Host Nodes (H₁…Hₙ) → TGAT Attention (time-decay)
 - Detects lateral movement through graph attention weight analysis.
 
 <p align="center">
- <b>[ 📐 <a href="assets/model-architecture-diagram.svg">View Full Model Architecture Diagram</a> ]</b>
+ <b>[ 📐 <a href="assets/model-architecture-diagram.png">View Full Model Architecture Diagram</a> ]</b>
 </p>
 
 ---
@@ -234,7 +234,7 @@ NetSentinel AI maps forecasted attack trajectories across all **14 MITRE ATT&CK 
 **K-Step Forecasting Advantage**: NetSentinel predicts attack progression 5 steps ahead, catching lateral movement before exfiltration occurs. Alert threshold at P > 0.70 triggers instant SDN quarantine rule deployment.
 
 <p align="center">
- <b>[ 📐 <a href="assets/mitre-killchain-diagram.svg">View Full MITRE Kill Chain Diagram</a> ]</b>
+ <b>[ 📐 <a href="assets/mitre-killchain-diagram.png">View Full MITRE Kill Chain Diagram</a> ]</b>
 </p>
 
 ---
@@ -255,6 +255,12 @@ The FastAPI Gateway exposes a comprehensive REST API for SOC integration:
 | `GET` | `/api/v1/shap/{forecast_id}` | Get SHAP feature attribution for forecast |
 | `GET` | `/api/v1/topology` | Current network host graph snapshot |
 | `GET` | `/api/v1/health` | Service health check |
+
+> **Note:** the `/upload`, `/forecast`, `/alerts`, `/shap`, `/topology` rows
+> above are aspirational SOC-integration surface. Actually implemented routes
+> are `POST /api/v1/analyze`, `GET /api/v1/status/{session_id}`,
+> `GET /api/v1/results/{session_id}`, `GET /api/v1/health`, `GET /api/v1/ready`,
+> and `GET /datasets` (see `api/routes/` and `docs/ARCHITECTURE.md`).
 
 ### Response Schema
 
@@ -338,8 +344,8 @@ NetSentinel AI is trained and evaluated on the following datasets:
 ### 1. Clone & Configure
 
 ```bash
-git clone https://github.com/Subhadip-Paul2006/GoromMasla.git
-cd GoromMasla
+git clone https://github.com/netsentinel-ai/netsentinel-ai.git
+cd netsentinel-ai
 cp .env.example .env
 ```
 
@@ -544,7 +550,7 @@ All system diagrams are compiled using the **Archify** engine with zero external
 | **Attack Forecasting** | End-to-End Pipeline | [Interactive HTML](assets/attack-forecasting-flow.html) | [attack-forecasting-flow.png](assets/attack-forecasting-flow.png) | [attack-forecasting-flow.svg](assets/attack-forecasting-flow.svg) | [attack-forecasting-flow-premium.svg](assets/attack-forecasting-flow-premium.svg) |
 | **Inference Sequence** | API & Async Protocol | [Interactive HTML](assets/inference-sequence.html) | [inference-sequence.png](assets/inference-sequence.png) | [inference-sequence.svg](assets/inference-sequence.svg) | [inference-sequence-premium.svg](assets/inference-sequence-premium.svg) |
 | **Data Flow** | End-to-End Pipeline | — | — | [data-flow-diagram.svg](assets/data-flow-diagram.svg) | [data-flow-premium.svg](assets/data-flow-premium.svg) |
-| **Model Architecture** | ML Architecture | — | — | [model-architecture-diagram.svg](assets/model-architecture-diagram.svg) | [model-architecture-premium.svg](assets/model-architecture-premium.svg) |
+| **Model Architecture** | ML Architecture | — | — | [model-architecture-diagram.svg](assets/model-architecture-diagram.png) | [model-architecture-premium.svg](assets/model-architecture-premium.svg) |
 | **MITRE Kill Chain** | Attack Progression | — | — | [mitre-killchain-diagram.svg](assets/mitre-killchain-diagram.svg) | [mitre-killchain-premium.svg](assets/mitre-killchain-premium.svg) |
 
 ---

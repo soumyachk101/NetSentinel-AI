@@ -22,6 +22,13 @@ os.environ.setdefault("SECRET_KEY", "test-secret-key")
 os.environ.setdefault("DEBUG", "true")
 
 
+def pytest_configure(config):
+    """Register custom markers (pyproject uses --strict-markers)."""
+    config.addinivalue_line(
+        "markers", "slow: marks tests as slow (model forward passes, e2e)."
+    )
+
+
 @pytest.fixture
 def sample_flows_df():
  np.random.seed(42)

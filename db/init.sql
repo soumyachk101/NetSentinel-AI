@@ -101,7 +101,10 @@ CREATE TABLE IF NOT EXISTS packet_features (
  port_scan_score FLOAT DEFAULT 0.0
 );
 
-SELECT create_hypertable('packet_features', NULL, if_not_exists => TRUE, create_index => FALSE);
+-- packet_features is plain table (no time col)
+-- NOTE: packet_features has no timestamp column, so it must NOT be a
+-- TimescaleDB hypertable (create_hypertable requires a time column).
+-- Kept as a plain table with FK to flow_records + index below.
 
 CREATE INDEX IF NOT EXISTS idx_packet_features_flow_id ON packet_features(flow_id);
 
@@ -224,6 +227,11 @@ CREATE TABLE IF NOT EXISTS ml_models (
 CREATE UNIQUE INDEX IF NOT EXISTS idx_ml_models_name_version ON ml_models(model_name, model_version);
 
 -- Predictions (comprehensive, from section 9)
+-- NOTE: named `ml_predictions` (not `predictions`) to avoid collision with
+-- the §5 `predictions` table (per-session time-window infiltration results).
+-- `ml_predictions` stores per-model registry-linked anomaly classifications;
+-- `alerts.prediction_id` FK points here (BIGINT), whereas the §5 alerts-style
+-- API flow uses the UUID `predictions` table. Keep both names distinct.
 CREATE TABLE IF NOT EXISTS ml_predictions (
  prediction_id BIGSERIAL PRIMARY KEY,
  model_id INT REFERENCES ml_models(model_id),

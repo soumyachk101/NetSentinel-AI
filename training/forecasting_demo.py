@@ -3,7 +3,10 @@
 import logging
 import numpy as np
 import torch
-from models import LSTMDynamicsModel, TransformerDynamicsModel
+from services.world_model.lstm_model import LSTMDynamicsModel
+from services.world_model.transformer_model import (
+    TemporalTransformerModel as TransformerDynamicsModel,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -11,9 +14,9 @@ logger = logging.getLogger(__name__)
 def load_model(model_path: str, model_type: str = "lstm", input_dim: int = 32):
     """Load a trained model from disk."""
     if model_type == "lstm":
-        model = LSTMDynamicsModel(input_dim=input_dim)
+        model = LSTMDynamicsModel(state_dim=input_dim)
     elif model_type == "transformer":
-        model = TransformerDynamicsModel(input_dim=input_dim)
+        model = TransformerDynamicsModel(state_dim=input_dim)
     else:
         raise ValueError(f"Unknown model type: {model_type}")
 

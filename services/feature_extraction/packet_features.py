@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 from scapy.layers.inet import IP, TCP, UDP
 from scapy.layers.inet6 import IPv6
-from scapy.packets.packet import Packet
+from scapy.packet import Packet
 
 logger = logging.getLogger(__name__)
 
@@ -175,7 +175,7 @@ class PacketFeatureExtractor:
 
 		if pkt.haslayer(TCP) and bool(pkt[TCP].flags.A):
 			ack_val = int(pkt[TCP].ack)
-			if "last_ack" in group["last_ack"] == ack_val:
+			if group.get("last_ack") == ack_val:
 				group["duplicate_ack_count"] += 1
 			group["last_ack"] = ack_val
 

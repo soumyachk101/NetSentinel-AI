@@ -15,7 +15,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 from scapy.layers.inet import IP, TCP, UDP
-from scapy.packets.packet import Packet
+from scapy.packet import Packet
 
 logger = logging.getLogger(__name__)
 

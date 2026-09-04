@@ -13,6 +13,7 @@ from typing import Optional, Tuple
 
 import torch
 import torch.nn as nn
+import pandas as pd
 from torch_geometric.data import Data
 from torch_geometric.nn import GATConv, global_mean_pool
 

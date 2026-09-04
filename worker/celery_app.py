@@ -4,20 +4,22 @@ from celery import Celery
 
 logger = logging.getLogger(__name__)
 
-BROKER_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
-RESULT_BACKEND = os.getenv("REDIS_URL", "redis://localhost:6379/0")
+BROKER_URL = os.getenv("REDIS_URL", os.getenv("CELERY_BROKER_URL", "redis://localhost:6379/0"))
+RESULT_BACKEND = os.getenv("REDIS_URL", os.getenv("CELERY_RESULT_BACKEND", "redis://localhost:6379/0"))
 
 app = Celery(
     "netsentinel",
     broker=BROKER_URL,
     backend=RESULT_BACKEND,
+    include=["worker.tasks.analysis_tasks"],
 )
 
-# Task routing
+# Autodiscover tasks in worker.tasks
+app.autodiscover_tasks(["worker.tasks"])
+
+# Task routing — single canonical task name
 app.conf.task_routes = {
-    "worker.tasks.analysis_tasks.analyze_traffic": {"queue": "analysis"},
-    "worker.tasks.analysis_tasks.process_pcap": {"queue": "processing"},
-    "worker.tasks.analysis_tasks.run_inference": {"queue": "inference"},
+    "worker.tasks.analysis_tasks.analyze_traffic_task": {"queue": "analysis"},
 }
 
 # Serialization
@@ -32,12 +34,12 @@ app.conf.update(
     worker_prefetch_multiplier=1,
 )
 
-# Beat schedule: optional periodic model retraining check
+# Beat schedule: periodic hook referencing the canonical task signature
 app.conf.beat_schedule = {
     "check-model-retraining": {
-    "task": "worker.tasks.analysis_tasks.run_inference",
-    "schedule": 3600.0,
-    "kwargs": {"features_path": None, "session_id": None},
+        "task": "worker.tasks.analysis_tasks.analyze_traffic_task",
+        "schedule": 3600.0,
+        "kwargs": {"file_path": "", "session_id": ""},
     },
 }
 

@@ -108,7 +108,7 @@ dashboard = [
  "requests>=2.31.0",
 ]
 gpu = [
- "torch --index-url https://download.pytorch.org/whl/cu121",
+ "torch>=2.0.0",
 ]
 all = [
  "netsentinel-ai[dev,dashboard,gpu]",

@@ -21,7 +21,7 @@ def _get_db_manager() -> DatabaseManager:
     global _db_manager
     if _db_manager is None:
         _db_manager = DatabaseManager()
-        return _db_manager
+    return _db_manager
 
 
 def _check_redis() -> str:
@@ -43,7 +43,7 @@ def _check_model_loaded() -> bool:
     )
 
 
-@router.get("/api/v1/health", response_model=HealthResponse)
+@router.get("/health", response_model=HealthResponse)
 async def health_check():
     """Health check endpoint verifying DB, Redis, and model status."""
     db = _get_db_manager()
@@ -66,7 +66,7 @@ async def health_check():
     )
 
 
-@router.get("/api/v1/ready")
+@router.get("/ready")
 async def readiness_probe():
     """Kubernetes readiness probe."""
     db = _get_db_manager()
