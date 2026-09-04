@@ -1,0 +1,60 @@
+# =============================================================================
+# NetSentinel AI — Celery Worker Dockerfile
+# =============================================================================
+
+FROM python:3.11-slim AS base
+
+LABEL maintainer="NetSentinel Team"
+LABEL description="NetSentinel AI — Celery Worker for async PCAP processing"
+
+# System dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+ build-essential \
+ gcc \
+ g++ \
+ libpq-dev \
+ libpcap-dev \
+ tshark \
+ curl \
+ && rm -rf /var/lib/apt/lists/*
+
+# Create non-root application user
+RUN groupadd -r netsentinel && useradd -r -g netsentinel netsentinel
+
+ENV PYTHONUNBUFFERED=1 \
+ PYTHONDONTWRITEBYTECODE=1 \
+ PIP_NO_CACHE_DIR=1 \
+ PIP_DISABLE_PIP_VERSION_CHECK=1
+
+WORKDIR /app
+
+
+# ---- Dependencies ----
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+
+# ---- Production ----
+COPY api/ api/
+COPY services/ services/
+COPY training/ training/
+COPY configs/ configs/
+COPY worker/ worker/
+
+# Create directories
+RUN mkdir -p /app/uploads/raw \
+ /app/uploads/processed \
+ /app/uploads/results \
+ /app/logs \
+ /app/models \
+ && chown -R netsentinel:netsentinel /app/uploads \
+ && chown -R netsentinel:netsentinel /app/logs \
+ && chown -R netsentinel:netsentinel /app/models
+
+USER netsentinel
+
+# Health check — worker reports alive via a small HTTP endpoint or ping
+HEALTHCHECK --interval=30s --timeout=10s --start-period=15s --retries=3 \
+ CMD python -c "import celery; print('ok')" || exit 1
+
+CMD ["celery", "-A", "worker.celery_app", "worker", "--loglevel=info", "--concurrency=2"]

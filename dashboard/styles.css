@@ -1,0 +1,856 @@
+"""
+Custom CSS for NetSentinel AI SOC Command Center Dashboard.
+Injected via st.markdown in app.py.
+"""
+
+import streamlit as st
+from dashboard.config import (
+ BACKGROUND,
+ SURFACE,
+ SURFACE_HOVER,
+ BORDER,
+ BORDER_LIGHT,
+ TEXT_PRIMARY,
+ TEXT_SECONDARY,
+ TEXT_MUTED,
+ ACCENT_BLUE,
+ ACCENT_BLUE_DIM,
+ SAFE_GREEN,
+ WARNING_YELLOW,
+ THREAT_ORANGE,
+ CRITICAL_RED,
+ MITRE_PURPLE,
+ CHART_COLORS,
+)
+
+
+def inject_css() -> None:
+ """Inject all custom CSS into the Streamlit app."""
+ css = f"""
+ /* ============================================
+ ROOT VARIABLES
+ ============================================ */
+ :root {{
+ --bg-primary: {BACKGROUND};
+ --bg-surface: {SURFACE};
+ --bg-surface-hover: {SURFACE_HOVER};
+ --border-color: {BORDER};
+ --border-light: {BORDER_LIGHT};
+ --text-primary: {TEXT_PRIMARY};
+ --text-secondary: {TEXT_SECONDARY};
+ --text-muted: {TEXT_MUTED};
+ --accent-blue: {ACCENT_BLUE};
+ --accent-blue-dim: {ACCENT_BLUE_DIM};
+ --safe-green: {SAFE_GREEN};
+ --warning-yellow: {WARNING_YELLOW};
+ --threat-orange: {THREAT_ORANGE};
+ --critical-red: {CRITICAL_RED};
+ --mitre-purple: {MITRE_PURPLE};
+ }}
+
+ /* ============================================
+ GLOBAL RESET & BASE
+ ============================================ */
+ .stApp {{
+ background-color: {BACKGROUND};
+ color: {TEXT_PRIMARY};
+ }}
+
+ /* Force dark background on all major containers */
+ .stApp [data-testid="stAppViewContainer"] {{
+ background: {BACKGROUND};
+ }}
+
+ .stApp [data-testid="stHeader"] {{
+ background-color: {BACKGROUND};
+ border-bottom: 1px solid {BORDER};
+ }}
+
+ .stApp [data-testid="stSidebar"] {{
+ background-color: {SURFACE};
+ border-right: 1px solid {BORDER};
+ }}
+
+ /* ============================================
+ SCROLLBAR STYLING
+ ============================================ */
+ ::-webkit-scrollbar {{
+ width: 8px;
+ height: 8px;
+ }}
+ ::-webkit-scrollbar-track {{
+ background: {BACKGROUND};
+ }}
+ ::-webkit-scrollbar-thumb {{
+ background: {BORDER_LIGHT};
+ border-radius: 4px;
+ }}
+ ::-webkit-scrollbar-thumb:hover {{
+ background: {ACCENT_BLUE};
+ }}
+
+ /* ============================================
+ HEADER
+ ============================================ */
+ .netsentinel-header {{
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ padding: 1rem 1.5rem;
+ background: linear-gradient(135deg, {SURFACE} 0%, {BACKGROUND} 100%);
+ border-bottom: 1px solid {BORDER};
+ border-radius: 0.75rem;
+ margin-bottom: 1.5rem;
+ }}
+
+ .netsentinel-header .logo-section {{
+ display: flex;
+ align-items: center;
+ gap: 0.75rem;
+ }}
+
+ .netsentinel-header .logo-icon {{
+ font-size: 2rem;
+ line-height: 1;
+ }}
+
+ .netsentinel-header .logo-text {{
+ font-size: 1.5rem;
+ font-weight: 700;
+ color: {TEXT_PRIMARY};
+ letter-spacing: -0.02em;
+ }}
+
+ .netsentinel-header .logo-text span {{
+ color: {ACCENT_BLUE};
+ }}
+
+ .netsentinel-header .logo-subtitle {{
+ font-size: 0.75rem;
+ color: {TEXT_MUTED};
+ text-transform: uppercase;
+ letter-spacing: 0.1em;
+ margin-top: -2px;
+ }}
+
+ .netsentinel-header .header-actions {{
+ display: flex;
+ align-items: center;
+ gap: 0.75rem;
+ }}
+
+ /* ============================================
+ KPI CARDS
+ ============================================ */
+ .kpi-grid {{
+ display: grid;
+ grid-template-columns: repeat(5, 1fr);
+ gap: 1rem;
+ margin-bottom: 1.5rem;
+ }}
+
+ @media (max-width: 1200px) {{
+ .kpi-grid {{
+ grid-template-columns: repeat(3, 1fr);
+ }}
+ }}
+
+ @media (max-width: 768px) {{
+ .kpi-grid {{
+ grid-template-columns: 1fr 1fr;
+ }}
+ }}
+
+ .kpi-card {{
+ background: {SURFACE};
+ border: 1px solid {BORDER};
+ border-radius: 0.75rem;
+ padding: 1.25rem;
+ transition: all 0.3s ease;
+ position: relative;
+ overflow: hidden;
+ }}
+
+ .kpi-card:hover {{
+ border-color: {ACCENT_BLUE};
+ transform: translateY(-2px);
+ box-shadow: 0 4px 20px rgba(59, 130, 246, 0.1);
+ }}
+
+ .kpi-card::before {{
+ content: '';
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ height: 3px;
+ border-radius: 0.75rem 0.75rem 0 0;
+ }}
+
+ .kpi-card.kpi-threat::before {{ background: linear-gradient(90deg, {CRITICAL_RED}, {THREAT_ORANGE}); }}
+ .kpi-card.kpi-flows::before {{ background: linear-gradient(90deg, {ACCENT_BLUE}, {MITRE_PURPLE}); }}
+ .kpi-card.kpi-stage::before {{ background: linear-gradient(90deg, {WARNING_YELLOW}, {THREAT_ORANGE}); }}
+ .kpi-card.kpi-conf::before {{ background: linear-gradient(90deg, {SAFE_GREEN}, {ACCENT_BLUE}); }}
+ .kpi-card.kpi-data::before {{ background: linear-gradient(90deg, {MITRE_PURPLE}, {ACCENT_BLUE}); }}
+
+ .kpi-card .kpi-icon {{
+ font-size: 1.5rem;
+ margin-bottom: 0.5rem;
+ }}
+
+ .kpi-card .kpi-label {{
+ font-size: 0.7rem;
+ font-weight: 600;
+ text-transform: uppercase;
+ letter-spacing: 0.08em;
+ color: {TEXT_SECONDARY};
+ margin-bottom: 0.25rem;
+ }}
+
+ .kpi-card .kpi-value {{
+ font-size: 1.75rem;
+ font-weight: 700;
+ color: {TEXT_PRIMARY};
+ line-height: 1.2;
+ }}
+
+ .kpi-card .kpi-trend {{
+ font-size: 0.75rem;
+ margin-top: 0.25rem;
+ }}
+
+ .kpi-card .kpi-trend.up {{ color: {SAFE_GREEN}; }}
+ .kpi-card .kpi-trend.down {{ color: {CRITICAL_RED}; }}
+ .kpi-card .kpi-trend.neutral {{ color: {TEXT_MUTED}; }}
+
+ /* ============================================
+ SECTION CARDS
+ ============================================ */
+ .section-card {{
+ background: {SURFACE};
+ border: 1px solid {BORDER};
+ border-radius: 0.75rem;
+ padding: 1.25rem;
+ transition: border-color 0.3s ease;
+ }}
+
+ .section-card:hover {{
+ border-color: {BORDER_LIGHT};
+ }}
+
+ .section-card .section-title {{
+ font-size: 0.85rem;
+ font-weight: 600;
+ text-transform: uppercase;
+ letter-spacing: 0.06em;
+ color: {TEXT_SECONDARY};
+ margin-bottom: 1rem;
+ display: flex;
+ align-items: center;
+ gap: 0.5rem;
+ }}
+
+ .section-card .section-title .title-icon {{
+ font-size: 1rem;
+ }}
+
+ .section-card .section-title .title-dot {{
+ width: 8px;
+ height: 8px;
+ border-radius: 50%;
+ display: inline-block;
+ animation: pulse-dot 2s ease-in-out infinite;
+ }}
+
+ @keyframes pulse-dot {{
+ 0%, 100% {{ opacity: 1; transform: scale(1); }}
+ 50% {{ opacity: 0.5; transform: scale(0.8); }}
+ }}
+
+ /* ============================================
+ THREAT GAUGE
+ ============================================ */
+ .threat-gauge-container {{
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ padding: 1rem;
+ }}
+
+ .threat-gauge-label {{
+ font-size: 0.8rem;
+ font-weight: 600;
+ text-transform: uppercase;
+ letter-spacing: 0.1em;
+ margin-top: 0.75rem;
+ padding: 0.25rem 1rem;
+ border-radius: 999px;
+ }}
+
+ .threat-gauge-label.safe {{ background: rgba(34,197,94,0.15); color: {SAFE_GREEN}; }}
+ .threat-gauge-label.warning {{ background: rgba(234,179,8,0.15); color: {WARNING_YELLOW}; }}
+ .threat-gauge-label.threat {{ background: rgba(249,115,22,0.15); color: {THREAT_ORANGE}; }}
+ .threat-gauge-label.critical {{
+ background: rgba(239,68,68,0.15);
+ color: {CRITICAL_RED};
+ animation: pulse-critical 1.5s ease-in-out infinite;
+ }}
+
+ @keyframes pulse-critical {{
+ 0%, 100% {{ box-shadow: 0 0 0 0 rgba(239,68,68,0.4); }}
+ 50% {{ box-shadow: 0 0 0 8px rgba(239,68,68,0); }}
+ }}
+
+ /* ============================================
+ MITRE TIMELINE
+ ============================================ */
+ .mitre-timeline {{
+ display: flex;
+ flex-direction: column;
+ gap: 0.5rem;
+ }}
+
+ .mitre-stage-row {{
+ display: flex;
+ align-items: center;
+ gap: 0.75rem;
+ padding: 0.5rem 0.75rem;
+ border-radius: 0.5rem;
+ background: rgba(255,255,255,0.02);
+ border: 1px solid transparent;
+ transition: all 0.2s ease;
+ }}
+
+ .mitre-stage-row.active {{
+ background: rgba(255,255,255,0.04);
+ border-color: {ACCENT_BLUE};
+ }}
+
+ .mitre-stage-row.predicted {{
+ background: rgba(255,255,255,0.03);
+ border-color: {BORDER_LIGHT};
+ }}
+
+ .mitre-stage-indicator {{
+ width: 12px;
+ height: 12px;
+ border-radius: 50%;
+ flex-shrink: 0;
+ }}
+
+ .mitre-stage-name {{
+ font-size: 0.8rem;
+ font-weight: 500;
+ color: {TEXT_PRIMARY};
+ flex: 1;
+ }}
+
+ .mitre-techniques {{
+ font-size: 0.7rem;
+ color: {TEXT_MUTED};
+ font-family: 'SF Mono', 'Fira Code', monospace;
+ }}
+
+ .mitre-stage-bar {{
+ width: 100%;
+ height: 6px;
+ border-radius: 3px;
+ background: {BORDER};
+ overflow: hidden;
+ margin-top: 0.5rem;
+ }}
+
+ .mitre-stage-bar-fill {{
+ height: 100%;
+ border-radius: 3px;
+ transition: width 0.8s ease;
+ }}
+
+ /* ============================================
+ UPLOAD ZONE
+ ============================================ */
+ .upload-zone {{
+ border: 2px dashed {BORDER_LIGHT};
+ border-radius: 1rem;
+ padding: 2.5rem;
+ text-align: center;
+ transition: all 0.3s ease;
+ background: rgba(59,130,246,0.02);
+ cursor: pointer;
+ }}
+
+ .upload-zone:hover {{
+ border-color: {ACCENT_BLUE};
+ background: {ACCENT_BLUE_DIM};
+ }}
+
+ .upload-zone .upload-icon {{
+ font-size: 3rem;
+ margin-bottom: 1rem;
+ }}
+
+ .upload-zone .upload-title {{
+ font-size: 1.1rem;
+ font-weight: 600;
+ color: {TEXT_PRIMARY};
+ margin-bottom: 0.5rem;
+ }}
+
+ .upload-zone .upload-subtitle {{
+ font-size: 0.85rem;
+ color: {TEXT_SECONDARY};
+ margin-bottom: 1rem;
+ }}
+
+ .upload-zone .upload-formats {{
+ display: flex;
+ justify-content: center;
+ gap: 0.75rem;
+ flex-wrap: wrap;
+ }}
+
+ .format-badge {{
+ display: inline-flex;
+ align-items: center;
+ gap: 0.3rem;
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.75rem;
+ font-weight: 600;
+ background: {BORDER};
+ color: {TEXT_SECONDARY};
+ }}
+
+ /* ============================================
+ FLAGGED FLOWS TABLE
+ ============================================ */
+ .flows-table-container {{
+ border-radius: 0.75rem;
+ overflow: hidden;
+ border: 1px solid {BORDER};
+ }}
+
+ /* Streamlit dataframe overrides for dark theme */
+ .stDataFrame {{
+ border: 1px solid {BORDER};
+ border-radius: 0.75rem;
+ overflow: hidden;
+ }}
+
+ .stDataFrame table {{
+ color: {TEXT_PRIMARY};
+ }}
+
+ .stDataFrame thead tr {{
+ background: {SURFACE_HOVER};
+ border-bottom: 1px solid {BORDER};
+ }}
+
+ .stDataFrame thead th {{
+ color: {TEXT_SECONDARY};
+ font-size: 0.75rem;
+ font-weight: 600;
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
+ padding: 0.75rem 1rem;
+ }}
+
+ .stDataFrame tbody tr {{
+ border-bottom: 1px solid {BORDER};
+ }}
+
+ .stDataFrame tbody tr:hover {{
+ background: {SURFACE_HOVER};
+ }}
+
+ .stDataFrame tbody td {{
+ color: {TEXT_PRIMARY};
+ font-size: 0.8rem;
+ padding: 0.6rem 1rem;
+ }}
+
+ /* ============================================
+ PROGRESS / LOADING
+ ============================================ */
+ .analysis-progress {{
+ display: flex;
+ flex-direction: column;
+ gap: 0.75rem;
+ padding: 1.5rem;
+ background: {SURFACE};
+ border: 1px solid {BORDER};
+ border-radius: 0.75rem;
+ }}
+
+ .progress-step {{
+ display: flex;
+ align-items: center;
+ gap: 0.75rem;
+ padding: 0.75rem 1rem;
+ border-radius: 0.5rem;
+ background: rgba(255,255,255,0.02);
+ border: 1px solid {BORDER};
+ transition: all 0.3s ease;
+ }}
+
+ .progress-step.active {{
+ border-color: {ACCENT_BLUE};
+ background: {ACCENT_BLUE_DIM};
+ }}
+
+ .progress-step.completed {{
+ border-color: {SAFE_GREEN};
+ background: rgba(34,197,94,0.05);
+ }}
+
+ .progress-step-icon {{
+ font-size: 1.25rem;
+ width: 2rem;
+ text-align: center;
+ }}
+
+ .progress-step-label {{
+ font-size: 0.85rem;
+ font-weight: 500;
+ color: {TEXT_PRIMARY};
+ flex: 1;
+ }}
+
+ .progress-step-status {{
+ font-size: 0.7rem;
+ font-weight: 600;
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
+ }}
+
+ .progress-step.completed .progress-step-status {{
+ color: {SAFE_GREEN};
+ }}
+
+ .progress-step.active .progress-step-status {{
+ color: {ACCENT_BLUE};
+ }}
+
+ /* ============================================
+ SIDEBAR NAV
+ ============================================ */
+ .netsentinel-header {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ padding: 1rem 1.5rem;
+ background: linear-gradient(135deg, #131a2b 0%, #0a0e17 100%);
+ border-bottom: 1px solid #1e2a3a;
+ border-radius: 0.75rem;
+ margin-bottom: 1.5rem;
+ }
+
+ .netsentinel-header .logo-section {
+ display: flex;
+ align-items: center;
+ gap: 0.75rem;
+ }
+
+ .netsentinel-header .logo-icon {
+ font-size: 2rem;
+ line-height: 1;
+ }
+
+ .netsentinel-header .logo-text {
+ font-size: 1.5rem;
+ font-weight: 700;
+ color: #e2e8f0;
+ letter-spacing: -0.02em;
+ }
+
+ .netsentinel-header .logo-text span {
+ color: #3b82f6;
+ }
+
+ .netsentinel-header .logo-subtitle {
+ font-size: 0.75rem;
+ color: #64748b;
+ text-transform: uppercase;
+ letter-spacing: 0.1em;
+ margin-top: -2px;
+ }
+
+ .netsentinel-header .header-actions {
+ display: flex;
+ align-items: center;
+ gap: 0.75rem;
+ }
+
+ /* ============================================
+ SIDEBAR NAV
+ ============================================ */
+ .nav-section {{
+ margin-bottom: 1.5rem;
+ }}
+
+ .nav-section-title {{
+ font-size: 0.65rem;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.12em;
+ color: {TEXT_MUTED};
+ padding: 0 0.75rem;
+ margin-bottom: 0.5rem;
+ }}
+
+ .nav-item {{
+ display: flex;
+ align-items: center;
+ gap: 0.75rem;
+ padding: 0.6rem 0.75rem;
+ border-radius: 0.5rem;
+ color: {TEXT_SECONDARY};
+ font-size: 0.85rem;
+ font-weight: 500;
+ cursor: pointer;
+ transition: all 0.2s ease;
+ text-decoration: none;
+ margin-bottom: 0.25rem;
+ }}
+
+ .nav-item:hover {{
+ background: {SURFACE_HOVER};
+ color: {TEXT_PRIMARY};
+ }}
+
+ .nav-item.active {{
+ background: {ACCENT_BLUE_DIM};
+ color: {ACCENT_BLUE};
+ border: 1px solid rgba(59,130,246,0.2);
+ }}
+
+ .nav-item .nav-icon {{
+ font-size: 1.1rem;
+ width: 1.5rem;
+ text-align: center;
+ }}
+
+ .nav-item .nav-badge {{
+ margin-left: auto;
+ font-size: 0.65rem;
+ font-weight: 700;
+ padding: 0.1rem 0.5rem;
+ border-radius: 999px;
+ background: {CRITICAL_RED};
+ color: white;
+ }}
+
+ /* ============================================
+ SESSION CARDS (History page)
+ ============================================ */
+ .session-card {{
+ background: {SURFACE};
+ border: 1px solid {BORDER};
+ border-radius: 0.75rem;
+ padding: 1rem 1.25rem;
+ transition: all 0.3s ease;
+ cursor: pointer;
+ }}
+
+ .session-card:hover {{
+ border-color: {ACCENT_BLUE};
+ transform: translateY(-1px);
+ box-shadow: 0 2px 12px rgba(59,130,246,0.08);
+ }}
+
+ .session-card .session-header {{
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-start;
+ margin-bottom: 0.5rem;
+ }}
+
+ .session-card .session-filename {{
+ font-weight: 600;
+ color: {TEXT_PRIMARY};
+ font-size: 0.9rem;
+ }}
+
+ .session-card .session-meta {{
+ display: flex;
+ gap: 1rem;
+ font-size: 0.75rem;
+ color: {TEXT_MUTED};
+ }}
+
+ .session-card .session-meta span {{
+ display: flex;
+ align-items: center;
+ gap: 0.3rem;
+ }}
+
+ /* ============================================
+ TECHNIQUE CARDS (Explain page)
+ ============================================ */
+ .technique-card {{
+ background: {SURFACE};
+ border: 1px solid {BORDER};
+ border-radius: 0.5rem;
+ padding: 1rem;
+ transition: all 0.2s ease;
+ }}
+
+ .technique-card:hover {{
+ border-color: {MITRE_PURPLE};
+ }}
+
+ .technique-card .technique-id {{
+ font-family: 'SF Mono', 'Fira Code', monospace;
+ font-size: 0.75rem;
+ font-weight: 700;
+ color: {MITRE_PURPLE};
+ margin-bottom: 0.25rem;
+ }}
+
+ .technique-card .technique-name {{
+ font-size: 0.85rem;
+ font-weight: 600;
+ color: {TEXT_PRIMARY};
+ margin-bottom: 0.25rem;
+ }}
+
+ .technique-card .technique-desc {{
+ font-size: 0.75rem;
+ color: {TEXT_SECONDARY};
+ }}
+
+ /* ============================================
+ MISC UTILITIES
+ ============================================ */
+ .divider {{
+ border: none;
+ border-top: 1px solid {BORDER};
+ margin: 1.5rem 0;
+ }}
+
+ .text-safe {{ color: {SAFE_GREEN} !important; }}
+ .text-warning {{ color: {WARNING_YELLOW} !important; }}
+ .text-threat {{ color: {THREAT_ORANGE} !important; }}
+ .text-critical {{ color: {CRITICAL_RED} !important; }}
+ .text-accent {{ color: {ACCENT_BLUE} !important; }}
+ .text-muted {{ color: {TEXT_MUTED} !important; }}
+ .text-secondary {{ color: {TEXT_SECONDARY} !important; }}
+
+ .badge {{
+ display: inline-flex;
+ align-items: center;
+ padding: 0.15rem 0.6rem;
+ border-radius: 999px;
+ font-size: 0.7rem;
+ font-weight: 600;
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
+ }}
+
+ .badge-safe {{ background: rgba(34,197,94,0.15); color: {SAFE_GREEN}; }}
+ .badge-warning {{ background: rgba(234,179,8,0.15); color: {WARNING_YELLOW}; }}
+ .badge-threat {{ background: rgba(249,115,22,0.15); color: {THREAT_ORANGE}; }}
+ .badge-critical {{ background: rgba(239,68,68,0.15); color: {CRITICAL_RED}; }}
+
+ /* Hide Streamlit default elements that clash */
+ .stDeployButton {{ display: none !important; }}
+ #MainMenu {{ visibility: hidden; }}
+ footer {{ visibility: hidden; }}
+
+ /* Override Streamlit default button colors */
+ .stButton>button {{
+ border: 1px solid {BORDER};
+ background: {SURFACE};
+ color: {TEXT_PRIMARY};
+ border-radius: 0.5rem;
+ transition: all 0.2s ease;
+ }}
+
+ .stButton>button:hover {{
+ border-color: {ACCENT_BLUE};
+ background: {ACCENT_BLUE_DIM};
+ color: {ACCENT_BLUE};
+ }}
+
+ /* Primary action button */
+ .stButton>button[kind="primary"] {{
+ background: {ACCENT_BLUE};
+ color: white;
+ border: none;
+ }}
+
+ .stButton>button[kind="primary"]:hover {{
+ background: #2563eb;
+ }}
+
+ /* Metric overrides */
+ [data-testid="stMetric"] {{
+ background: {SURFACE};
+ border: 1px solid {BORDER};
+ border-radius: 0.5rem;
+ padding: 0.75rem;
+ }}
+
+ [data-testid="stMetricValue"] {{
+ color: {TEXT_PRIMARY};
+ font-size: 1.5rem;
+ font-weight: 700;
+ }}
+
+ [data-testid="stMetricLabel"] {{
+ color: {TEXT_SECONDARY};
+ font-size: 0.75rem;
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
+ }}
+
+ /* Selectbox and input overrides */
+ .stSelectbox>div>div {{
+ background: {SURFACE};
+ border: 1px solid {BORDER};
+ color: {TEXT_PRIMARY};
+ border-radius: 0.5rem;
+ }}
+
+ .stTextInput>div>div>input {{
+ background: {SURFACE};
+ border: 1px solid {BORDER};
+ color: {TEXT_PRIMARY};
+ border-radius: 0.5rem;
+ }}
+
+ .stFileUploader>div {{
+ background: {SURFACE};
+ border: 1px solid {BORDER};
+ border-radius: 0.5rem;
+ }}
+
+ /* Tabs */
+ .stTabs [data-baseweb="tab-list"] {{
+ gap: 0.5rem;
+ border-bottom: 1px solid {BORDER};
+ }}
+
+ .stTabs [data-baseweb="tab"] {{
+ background: transparent;
+ color: {TEXT_SECONDARY};
+ border-radius: 0.5rem 0.5rem 0 0;
+ padding: 0.5rem 1rem;
+ }}
+
+ .stTabs [aria-selected="true"] {{
+ color: {ACCENT_BLUE};
+ border-bottom: 2px solid {ACCENT_BLUE};
+ }}
+
+ /* Alert / info boxes */
+ .stAlert {{
+ background: {SURFACE};
+ border: 1px solid {BORDER};
+ border-radius: 0.5rem;
+ color: {TEXT_PRIMARY};
+ }}
+ """
+
+ st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)

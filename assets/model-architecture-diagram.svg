@@ -1,0 +1,279 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 820" width="100%" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+ <defs>
+ <linearGradient id="bgGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+ <stop offset="0%" style="stop-color:#0f172a;stop-opacity:1" />
+ <stop offset="100%" style="stop-color:#1e293b;stop-opacity:1" />
+ </linearGradient>
+ <linearGradient id="lstmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:0.2" />
+ <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:0.05" />
+ </linearGradient>
+ <linearGradient id="transGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#10b981;stop-opacity:0.2" />
+ <stop offset="100%" style="stop-color:#10b981;stop-opacity:0.05" />
+ </linearGradient>
+ <linearGradient id="gnnGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:0.2" />
+ <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0.05" />
+ </linearGradient>
+ <linearGradient id="sharedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#f59f0b;stop-opacity:0.2" />
+ <stop offset="100%" style="stop-color:#f59f0b;stop-opacity:0.05" />
+ </linearGradient>
+ <pattern id="grid2" width="30" height="30" patternUnits="userSpaceOnUse">
+ <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1e293b" stroke-width="0.5" opacity="0.5"/>
+ </pattern>
+ <filter id="glow">
+ <feGaussianBlur stdDeviation="4" result="blur" />
+ <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+ </filter>
+ <filter id="shadow2">
+ <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.4"/>
+ </filter>
+ <marker id="arrCyan" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+ <polygon points="0 0, 10 3.5, 0 7" fill="#06b6d4"/>
+ </marker>
+ <marker id="arrEmerald" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+ <polygon points="0 0, 10 3.5, 0 7" fill="#10b981"/>
+ </marker>
+ <marker id="arrPurple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+ <polygon points="0 0, 10 3.5, 0 7" fill="#8b5cf6"/>
+ </marker>
+ <marker id="arrAmber" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+ <polygon points="0 0, 10 3.5, 0 7" fill="#f59f0b"/>
+ </marker>
+ </defs>
+
+ <rect width="1400" height="820" fill="url(#bgGrad2)"/>
+ <rect width="1400" height="820" fill="url(#grid2)"/>
+
+ <!-- Title -->
+ <text x="700" y="38" text-anchor="middle" fill="#e2e8f0" font-size="22" font-weight="700" letter-spacing="1">NETSENTINEL AI — MODEL ARCHITECTURE COMPARISON</text>
+ <text x="700" y="60" text-anchor="middle" fill="#94a3b8" font-size="12" letter-spacing="2">THREE DYNAMIC MODELS · ENSEMBLE FORECASTING</text>
+
+ <!-- Shared Input Section -->
+ <rect x="30" y="80" width="1340" height="100" rx="14" fill="#1e293b" stroke="#f59f0b" stroke-width="1.5" filter="url(#shadow2)"/>
+ <rect x="30" y="80" width="1340" height="4" rx="2" fill="#f59f0b"/>
+ <text x="700" y="110" text-anchor="middle" fill="#f59f0b" font-size="14" font-weight="600">SHARED INPUT: 32-Dimensional State Vector Sₜ + Graph Snapshot Gₜ</text>
+
+ <text x="80" y="138" fill="#94a3b8" font-size="11" font-weight="600">Input Features (46 total):</text>
+ <text x="250" y="138" fill="#64748b" font-size="11">Flow (11) · Packet (12) · Time (8) · Byte (15)</text>
+ <text x="80" y="158" fill="#94a3b8" font-size="11">Window:</text>
+ <text x="150" y="158" fill="#64748b" font-size="11">60-second sliding window · 32D normalized embedding</text>
+ <text x="80" y="178" fill="#94a3b8" font-size="11">Graph:</text>
+ <text x="150" y="178" fill="#64748b" font-size="11">Host nodes · Edge weights (bytes/flows) · Temporal edges</text>
+
+ <!-- Divider -->
+ <line x1="30" y1="200" x2="1370" y2="200" stroke="#334155" stroke-width="1" stroke-dasharray="4,4"/>
+
+ <!-- LSTM Column -->
+ <g transform="translate(40, 220)">
+ <rect x="0" y="0" width="400" height="540" rx="14" fill="url(#lstmGrad)" stroke="#06b6d4" stroke-width="1.5" filter="url(#shadow2)"/>
+ <rect x="0" y="0" width="400" height="4" rx="2" fill="#06b6d4"/>
+
+ <!-- Header -->
+ <rect x="0" y="0" width="400" height="50" rx="14" fill="#06b6d4" opacity="0.15"/>
+ <rect x="0" y="36" width="400" height="14" rx="0" fill="#06b6d4" opacity="0.15"/>
+ <text x="200" y="32" text-anchor="middle" fill="#06b6d4" font-size="15" font-weight="700">LSTM</text>
+ <text x="200" y="48" text-anchor="middle" fill="#06b6d4" font-size="10" opacity="0.8">2-Layer Recurrent Network</text>
+
+ <!-- Architecture -->
+ <text x="20" y="80" fill="#e2e8f0" font-size="12" font-weight="600">Architecture</text>
+
+ <rect x="20" y="90" width="100" height="40" rx="8" fill="#0f172a" stroke="#06b6d4" stroke-width="1"/>
+ <text x="70" y="108" text-anchor="middle" fill="#06b6d4" font-size="10" font-weight="600">Input Layer</text>
+ <text x="70" y="122" text-anchor="middle" fill="#94a3b8" font-size="9">32D</text>
+
+ <line x1="70" y1="130" x2="70" y2="150" stroke="#06b6d4" stroke-width="1.5" marker-end="url(#arrCyan)"/>
+
+ <rect x="20" y="150" width="100" height="50" rx="8" fill="#0f172a" stroke="#06b6d4" stroke-width="1.5"/>
+ <text x="70" y="170" text-anchor="middle" fill="#06b6d4" font-size="11" font-weight="600">LSTM Layer 1</text>
+ <text x="70" y="186" text-anchor="middle" fill="#94a3b8" font-size="9">128 hidden units</text>
+ <text x="70" y="198" text-anchor="middle" fill="#64748b" font-size="9">BatchNorm · Dropout 0.3</text>
+
+ <line x1="70" y1="200" x2="70" y2="220" stroke="#06b6d4" stroke-width="1.5" marker-end="url(#arrCyan)"/>
+
+ <rect x="20" y="220" width="100" height="50" rx="8" fill="#0f172a" stroke="#06b6d4" stroke-width="1.5"/>
+ <text x="70" y="240" text-anchor="middle" fill="#06b6d4" font-size="11" font-weight="600">LSTM Layer 2</text>
+ <text x="70" y="256" text-anchor="middle" fill="#94a3b8" font-size="9">128 → 32 units</text>
+ <text x="70" y="268" text-anchor="middle" fill="#64748b" font-size="9">Seq2Seq · Last hidden</text>
+
+ <line x1="70" y1="270" x2="70" y2="290" stroke="#06b6d4" stroke-width="1.5" marker-end="url(#arrCyan)"/>
+
+ <rect x="20" y="290" width="100" height="40" rx="8" fill="#0f172a" stroke="#06b6d4" stroke-width="1"/>
+ <text x="70" y="308" text-anchor="middle" fill="#06b6d4" font-size="10" font-weight="600">FC Layer</text>
+ <text x="70" y="322" text-anchor="middle" fill="#94a3b8" font-size="9">32D output</text>
+
+ <line x1="120" y1="310" x2="200" y2="310" stroke="#06b6d4" stroke-width="1.5" marker-end="url(#arrCyan)"/>
+
+ <!-- Key Metrics -->
+ <text x="20" y="360" fill="#e2e8f0" font-size="12" font-weight="600">Key Characteristics</text>
+ <text x="20" y="380" fill="#94a3b8" font-size="11">• Sequential temporal modeling</text>
+ <text x="20" y="398" fill="#94a3b8" font-size="11">• Captures short-range patterns</text>
+ <text x="20" y="416" fill="#94a3b8" font-size="11">• Efficient on CPU inference</text>
+ <text x="20" y="434" fill="#94a3b8" font-size="11">• Good for rhythmic traffic</text>
+ <text x="20" y="452" fill="#94a3b8" font-size="11">• Hidden state carries context</text>
+
+ <!-- Performance Box -->
+ <rect x="20" y="470" width="360" height="55" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+ <text x="200" y="492" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">Performance Profile</text>
+ <text x="40" y="510" fill="#06b6d4" font-size="10">Inference: ~2.1s per 10k flows</text>
+ <text x="40" y="524" fill="#94a3b8" font-size="10">Memory: Low · Best for: Sequential attacks</text>
+ </g>
+
+ <!-- Transformer Column -->
+ <g transform="translate(480, 220)">
+ <rect x="0" y="0" width="400" height="540" rx="14" fill="url(#transGrad)" stroke="#10b981" stroke-width="1.5" filter="url(#shadow2)"/>
+ <rect x="0" y="0" width="400" height="4" rx="2" fill="#10b981"/>
+
+ <rect x="0" y="0" width="400" height="50" rx="14" fill="#10b981" opacity="0.15"/>
+ <rect x="0" y="36" width="400" height="14" rx="0" fill="#10b981" opacity="0.15"/>
+ <text x="200" y="32" text-anchor="middle" fill="#10b981" font-size="15" font-weight="700">Transformer</text>
+ <text x="200" y="48" text-anchor="middle" fill="#10b981" font-size="10" opacity="0.8">256-dim Attention Network</text>
+
+ <text x="20" y="80" fill="#e2e8f0" font-size="12" font-weight="600">Architecture</text>
+
+ <rect x="20" y="90" width="100" height="40" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
+ <text x="70" y="108" text-anchor="middle" fill="#10b981" font-size="10" font-weight="600">Input Embed</text>
+ <text x="70" y="122" text-anchor="middle" fill="#94a3b8" font-size="9">32 → 256D</text>
+
+ <line x1="70" y1="130" x2="70" y2="155" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrEmerald)"/>
+
+ <rect x="20" y="155" width="120" height="50" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+ <text x="80" y="175" text-anchor="middle" fill="#10b981" font-size="11" font-weight="600">Positional Encoding</text>
+ <text x="80" y="191" text-anchor="middle" fill="#94a3b8" font-size="9">Sinusoidal · Learned</text>
+ <text x="80" y="203" text-anchor="middle" fill="#64748b" font-size="9">Sequence position aware</text>
+
+ <line x1="80" y1="205" x2="80" y2="225" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrEmerald)"/>
+
+ <rect x="20" y="225" width="120" height="60" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+ <text x="80" y="245" text-anchor="middle" fill="#10b981" font-size="11" font-weight="600">Multi-Head Attention</text>
+ <text x="80" y="261" text-anchor="middle" fill="#94a3b8" font-size="9">8 heads · d_k = 32</text>
+ <text x="80" y="275" text-anchor="middle" fill="#94a3b8" font-size="9">Query · Key · Value</text>
+ <text x="80" y="287" text-anchor="middle" fill="#64748b" font-size="9">Scaled Dot-Product</text>
+
+ <line x1="80" y1="285" x2="80" y2="305" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrEmerald)"/>
+
+ <rect x="20" y="305" width="120" height="50" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+ <text x="80" y="325" text-anchor="middle" fill="#10b981" font-size="11" font-weight="600">Feed-Forward</text>
+ <text x="80" y="341" text-anchor="middle" fill="#94a3b8" font-size="9">256 → 512 → 256</text>
+ <text x="80" y="353" text-anchor="middle" fill="#64748b" font-size="9">ReLU · LayerNorm</text>
+
+ <line x1="80" y1="355" x2="80" y2="375" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrEmerald)"/>
+
+ <rect x="20" y="375" width="100" height="40" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
+ <text x="70" y="393" text-anchor="middle" fill="#10b981" font-size="10" font-weight="600">Output</text>
+ <text x="70" y="407" text-anchor="middle" fill="#94a3b8" font-size="9">256D → 32D</text>
+
+ <text x="20" y="445" fill="#e2e8f0" font-size="12" font-weight="600">Key Characteristics</text>
+ <text x="20" y="465" fill="#94a3b8" font-size="11">• Long-range dependencies</text>
+ <text x="20" y="483" fill="#94a3b8" font-size="11">• Parallelizable attention</text>
+ <text x="20" y="501" fill="#94a3b8" font-size="11">• Global context awareness</text>
+ <text x="20" y="519" fill="#94a3b8" font-size="11">• Complex attack chains</text>
+
+ <rect x="20" y="470" width="360" height="55" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+ <text x="200" y="492" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">Performance Profile</text>
+ <text x="40" y="510" fill="#10b981" font-size="10">Inference: ~3.4s per 10k flows</text>
+ <text x="40" y="524" fill="#94a3b8" font-size="10">Memory: Medium · Best for: Complex chains</text>
+ </g>
+
+ <!-- GNN Column -->
+ <g transform="translate(920, 220)">
+ <rect x="0" y="0" width="420" height="540" rx="14" fill="url(#gnnGrad)" stroke="#8b5cf6" stroke-width="1.5" filter="url(#shadow2)"/>
+ <rect x="0" y="0" width="420" height="4" rx="2" fill="#8b5cf6"/>
+
+ <rect x="0" y="0" width="420" height="50" rx="14" fill="#8b5cf6" opacity="0.15"/>
+ <rect x="0" y="36" width="420" height="14" rx="0" fill="#8b5cf6" opacity="0.15"/>
+ <text x="210" y="32" text-anchor="middle" fill="#8b5cf6" font-size="15" font-weight="700">GNN / TGAT</text>
+ <text x="210" y="48" text-anchor="middle" fill="#8b5cf6" font-size="10" opacity="0.8">Temporal Graph Attention Network</text>
+
+ <text x="20" y="80" fill="#e2e8f0" font-size="12" font-weight="600">Architecture</text>
+
+ <!-- Graph visualization -->
+ <rect x="20" y="90" width="380" height="100" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+
+ <!-- Host nodes -->
+ <circle cx="80" cy="140" r="16" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+ <text x="80" y="144" text-anchor="middle" fill="#8b5cf6" font-size="9" font-weight="600">H1</text>
+
+ <circle cx="160" cy="120" r="16" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+ <text x="160" y="124" text-anchor="middle" fill="#8b5cf6" font-size="9" font-weight="600">H2</text>
+
+ <circle cx="240" cy="160" r="16" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+ <text x="240" y="164" text-anchor="middle" fill="#8b5cf6" font-size="9" font-weight="600">H3</text>
+
+ <circle cx="320" cy="130" r="16" fill="#1e293b" stroke="#f43f5e" stroke-width="2"/>
+ <text x="320" y="134" text-anchor="middle" fill="#f43f5e" font-size="9" font-weight="600">H4</text>
+
+ <circle cx="130" cy="175" r="12" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"/>
+ <text x="130" y="179" text-anchor="middle" fill="#8b5cf6" font-size="8">H5</text>
+
+ <circle cx="280" cy="110" r="12" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"/>
+ <text x="280" y="114" text-anchor="middle" fill="#8b5cf6" font-size="8">H6</text>
+
+ <!-- Edges -->
+ <line x1="94" y1="134" x2="144" y2="126" stroke="#8b5cf6" stroke-width="1.5" opacity="0.6"/>
+ <line x1="176" y1="124" x2="224" y2="154" stroke="#8b5cf6" stroke-width="1.5" opacity="0.6"/>
+ <line x1="256" y1="158" x2="304" y2="136" stroke="#8b5cf6" stroke-width="1.5" opacity="0.6"/>
+ <line x1="304" y1="126" x2="280" y2="118" stroke="#8b5cf6" stroke-width="1.5" opacity="0.6"/>
+ <line x1="142" y1="176" x2="224" y2="162" stroke="#8b5cf6" stroke-width="1" opacity="0.4"/>
+ <line x1="94" y1="146" x2="142" y2="169" stroke="#8b5cf6" stroke-width="1" opacity="0.4"/>
+
+ <!-- Attention highlight -->
+ <circle cx="240" cy="160" r="22" fill="none" stroke="#f43f5e" stroke-width="1" stroke-dasharray="3,2" opacity="0.7">
+ <animate attributeName="r" values="18;24;18" dur="2s" repeatCount="indefinite"/>
+ <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
+ </circle>
+
+ <text x="350" y="145" fill="#f43f5e" font-size="9" font-weight="600">Target</text>
+ <text x="350" y="157" fill="#94a3b8" font-size="8">Node Attention</text>
+
+ <!-- TGAT Layer -->
+ <rect x="20" y="210" width="380" height="40" rx="8" fill="#0f172a" stroke="#8b5cf6" stroke-width="1.5"/>
+ <text x="210" y="225" text-anchor="middle" fill="#8b5cf6" font-size="11" font-weight="600">TGAT: Temporal Graph Attention</text>
+ <text x="210" y="240" text-anchor="middle" fill="#94a3b8" font-size="9">Time-decay attention · Dynamic edges</text>
+
+ <line x1="210" y1="250" x2="210" y2="270" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arrPurple)"/>
+
+ <!-- EvolveGCN Layer -->
+ <rect x="20" y="270" width="380" height="40" rx="8" fill="#0f172a" stroke="#8b5cf6" stroke-width="1.5"/>
+ <text x="210" y="285" text-anchor="middle" fill="#8b5cf6" font-size="11" font-weight="600">EvolveGCN: Graph Evolution</text>
+ <text x="210" y="300" text-anchor="middle" fill="#94a3b8" font-size="9">RNN-based weight updates · Temporal GCN</text>
+
+ <line x1="210" y1="310" x2="210" y2="330" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arrPurple)"/>
+
+ <!-- Node Aggregation -->
+ <rect x="20" y="330" width="380" height="40" rx="8" fill="#0f172a" stroke="#8b5cf6" stroke-width="1"/>
+ <text x="210" y="345" text-anchor="middle" fill="#8b5cf6" font-size="11" font-weight="600">Node Aggregation</text>
+ <text x="210" y="360" text-anchor="middle" fill="#94a3b8" font-size="9">Mean pool → 32D host embedding</text>
+
+ <line x1="210" y1="370" x2="210" y2="390" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arrPurple)"/>
+
+ <!-- Output -->
+ <rect x="20" y="390" width="380" height="40" rx="8" fill="#0f172a" stroke="#8b5cf6" stroke-width="1"/>
+ <text x="210" y="405" text-anchor="middle" fill="#8b5cf6" font-size="11" font-weight="600">Graph-Level Prediction</text>
+ <text x="210" y="420" text-anchor="middle" fill="#94a3b8" font-size="9">P(Sₜ₊₁ … Sₜ₊₅) per host</text>
+
+ <text x="20" y="460" fill="#e2e8f0" font-size="12" font-weight="600">Key Characteristics</text>
+ <text x="20" y="480" fill="#94a3b8" font-size="11">• Preserves network topology</text>
+ <text x="20" y="498" fill="#94a3b8" font-size="11">• Host-to-host causal links</text>
+ <text x="20" y="516" fill="#94a3b8" font-size="11">• Lateral movement detection</text>
+ <text x="20" y="534" fill="#94a3b8" font-size="11">• Dynamic graph evolution</text>
+
+ <rect x="20" y="470" width="380" height="55" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+ <text x="210" y="492" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">Performance Profile</text>
+ <text x="40" y="510" fill="#8b5cf6" font-size="10">Inference: ~3.0s per 10k flows</text>
+ <text x="40" y="524" fill="#94a3b8" font-size="10">Memory: High · Best for: Lateral movement</text>
+ </g>
+
+ <!-- Ensemble Output -->
+ <rect x="40" y="780" width="1320" height="60" rx="12" fill="#1e293b" stroke="#f43f5e" stroke-width="1.5" filter="url(#shadow2)"/>
+ <rect x="40" y="780" width="1320" height="4" rx="2" fill="#f43f5e"/>
+ <text x="700" y="810" text-anchor="middle" fill="#f43f5e" font-size="14" font-weight="600">ENSEMBLE FORECAST — Weighted Model Output → Risk Score + MITRE Tactic + SHAP Attribution</text>
+ <text x="700" y="828" text-anchor="middle" fill="#94a3b8" font-size="10">LSTM weight: 0.35 · Transformer weight: 0.35 · GNN weight: 0.30</text>
+
+ <!-- Arrows from models to ensemble -->
+ <line x1="240" y1="760" x2="240" y2="780" stroke="#06b6d4" stroke-width="2" marker-end="url(#arrCyan)"/>
+ <line x1="680" y1="760" x2="680" y2="780" stroke="#10b981" stroke-width="2" marker-end="url(#arrEmerald)"/>
+ <line x1="1130" y1="760" x2="1130" y2="780" stroke="#8b5cf6" stroke-width="2" marker-end="url(#arrPurple)"/>
+</svg>

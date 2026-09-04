@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NetSentinel AI — Diagrams</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+ :root {
+ --bg: #f8f9fb;
+ --surface: #ffffff;
+ --border: #e2e5ea;
+ --text-primary: #0f172a;
+ --text-secondary: #475569;
+ --text-tertiary: #94a3b8;
+ --accent: #0891b2;
+ --accent-soft: #e0f7fa;
+ --amber: #d97706;
+ --amber-soft: #fef3c7;
+ --emerald: #059669;
+ --emerald-soft: #d1fae5;
+ --purple: #7c3aed;
+ --purple-soft: #ede9fe;
+ --rose: #e11d48;
+ --rose-soft: #ffe4e6;
+ --cyan: #0891b2;
+ --cyan-soft: #e0f7fa;
+ --grid: #f1f5f9;
+ --shadow: 0 1px 3px rgba(0,0,0,0.08);
+ }
+ @media (prefers-color-scheme: dark) {
+ :root:not([data-theme="light"]) {
+ --bg: #0b1120;
+ --surface: #111827;
+ --border: #1e293b;
+ --text-primary: #e2e8f0;
+ --text-secondary: #94a3b8;
+ --text-tertiary: #475569;
+ --accent: #06b6d4;
+ --accent-soft: rgba(6,182,212,0.1);
+ --amber: #f59e0b;
+ --amber-soft: rgba(245,158,11,0.1);
+ --emerald: #10b981;
+ --emerald-soft: rgba(16,185,129,0.1);
+ --purple: #a78bfa;
+ --purple-soft: rgba(167,139,250,0.1);
+ --rose: #fb7185;
+ --rose-soft: rgba(251,113,133,0.1);
+ --cyan: #22d3ee;
+ --cyan-soft: rgba(34,211,238,0.1);
+ --grid: #1e293b;
+ --shadow: 0 1px 3px rgba(0,0,0,0.4);
+ }
+ }
+ :root[data-theme="dark"] {
+ --bg: #0b1120;
+ --surface: #111827;
+ --border: #1e293b;
+ --text-primary: #e2e8f0;
+ --text-secondary: #94a3b8;
+ --text-tertiary: #475569;
+ --accent: #06b6d4;
+ --accent-soft: rgba(6,182,212,0.1);
+ --amber: #f59e0b;
+ --amber-soft: rgba(245,158,11,0.1);
+ --emerald: #10b981;
+ --emerald-soft: rgba(16,185,129,0.1);
+ --purple: #a78bfa;
+ --purple-soft: rgba(167,139,250,0.1);
+ --rose: #fb7185;
+ --rose-soft: rgba(251,113,133,0.1);
+ --cyan: #22d3ee;
+ --cyan-soft: rgba(34,211,238,0.1);
+ --grid: #1e293b;
+ --shadow: 0 1px 3px rgba(0,0,0,0.4);
+ }
+ :root[data-theme="light"] {
+ --bg: #f8f9fb;
+ --surface: #ffffff;
+ --border: #e2e5ea;
+ --text-primary: #0f172a;
+ --text-secondary: #475569;
+ --text-tertiary: #94a3b8;
+ --accent: #0891b2;
+ --accent-soft: #e0f7fa;
+ --amber: #d97706;
+ --amber-soft: #fef3c7;
+ --emerald: #059669;
+ --emerald-soft: #d1fae5;
+ --purple: #7c3aed;
+ --purple-soft: #ede9fe;
+ --rose: #e11d48;
+ --rose-soft: #ffe4e6;
+ --cyan: #0891b2;
+ --cyan-soft: #e0f7fa;
+ --grid: #f1f5f9;
+ --shadow: 0 1px 3px rgba(0,0,0,0.08);
+ }
+
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+
+ body {
+ background: var(--bg);
+ color: var(--text-primary);
+ font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+ line-height: 1.6;
+ -webkit-font-smoothing: antialiased;
+ }
+
+ .page-header {
+ background: var(--surface);
+ border-bottom: 1px solid var(--border);
+ padding: 48px 48px 32px;
+ position: sticky;
+ top: 0;
+ z-index: 10;
+ }
+ .page-header h1 {
+ font-size: 28px;
+ font-weight: 700;
+ letter-spacing: -0.02em;
+ color: var(--text-primary);
+ text-wrap: balance;
+ }
+ .page-header p {
+ margin-top: 8px;
+ font-size: 15px;
+ color: var(--text-secondary);
+ max-width: 680px;
+ }
+ .header-row {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 16px;
+ flex-wrap: wrap;
+ }
+ .theme-toggle {
+ background: var(--grid);
+ border: 1px solid var(--border);
+ color: var(--text-secondary);
+ font-family: inherit;
+ font-size: 13px;
+ font-weight: 500;
+ padding: 6px 14px;
+ border-radius: 6px;
+ cursor: pointer;
+ transition: background 0.15s;
+ }
+ .theme-toggle:hover { background: var(--border); }
+
+ .diagram-section {
+ max-width: 1200px;
+ margin: 0 auto;
+ padding: 48px 32px;
+ }
+ .diagram-section + .diagram-section {
+ border-top: 1px solid var(--border);
+ }
+
+ .section-header {
+ margin-bottom: 24px;
+ }
+ .section-header h2 {
+ font-size: 20px;
+ font-weight: 700;
+ color: var(--text-primary);
+ text-wrap: balance;
+ }
+ .section-header .claim {
+ margin-top: 6px;
+ font-size: 14px;
+ color: var(--text-secondary);
+ max-width: 720px;
+ line-height: 1.55;
+ }
+
+ figure {
+ background: var(--surface);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ overflow: hidden;
+ box-shadow: var(--shadow);
+ }
+ figure svg {
+ display: block;
+ width: 100%;
+ height: auto;
+ }
+ figcaption {
+ padding: 14px 20px;
+ font-size: 13px;
+ color: var(--text-secondary);
+ border-top: 1px solid var(--border);
+ background: var(--grid);
+ line-height: 1.5;
+ }
+ figcaption strong {
+ color: var(--text-primary);
+ font-weight: 600;
+ }
+
+ .legend-row {
+ display: flex;
+ gap: 20px;
+ flex-wrap: wrap;
+ margin-top: 14px;
+ }
+ .legend-item {
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ font-size: 12px;
+ color: var(--text-secondary);
+ font-family: 'IBM Plex Mono', monospace;
+ }
+ .legend-swatch {
+ width: 12px;
+ height: 12px;
+ border-radius: 3px;
+ flex-shrink: 0;
+ }
+
+ .note {
+ margin-top: 16px;
+ padding: 12px 16px;
+ background: var(--accent-soft);
+ border-left: 3px solid var(--accent);
+ border-radius: 0 6px 6px 0;
+ font-size: 13px;
+ color: var(--text-secondary);
+ line-height: 1.55;
+ }
+
+ @media (max-width: 768px) {
+ .page-header { padding: 28px 20px 22px; }
+ .diagram-section { padding: 28px 16px; }
+ .page-header h1 { font-size: 22px; }
+ }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+ <div class="header-row">
+ <div>
+ <h1>NetSentinel AI — System Diagrams</h1>
+ <p>Three mechanism diagrams covering the data pipeline, model ensemble, and MITRE ATT&amp;CK forecasting path. Built from the actual codebase.</p>
+ </div>
+ <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">Toggle theme</button>
+ </div>
+</header>
+
+<!-- ================================================================== -->
+<!-- DIAGRAM 1: DATA FLOW &amp; DECISION PIPELINE -->
+<!-- ================================================================== -->
+<section class="diagram-section">
+ <div class="section-header">
+ <h2>From PCAP to Quarantine Decision</h2>
+ <p class="claim">A single file moves through five stages. Each stage transforms the data — the PCAP never reaches the dashboard, only its derived state does. The only feedback loop is the quarantine action at the bottom, which acts on the predicted state, not the raw traffic.</p>
+ </div>
+
+ <figure>
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" width="100%" role="img" aria-label="NetSentinel AI data flow: PCAP upload through feature extraction, world model K-step rollout, MITRE mapping, SHAP explanation, TimescaleDB storage, and Streamlit dashboard, with an SDN quarantine feedback loop">
+ <defs>
+ <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="currentColor"/></marker>
+ <marker id="arrDash" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#fb7185"/></marker>
+ </defs>
+
+ <!-- ── STAGE 1: INGEST ── -->
+ <g transform="translate(40,30)">
+ <text x="0" y="0" fill="var(--text-tertiary)" font-size="11" font-family="IBM Plex Mono, monospace" font-weight="600" letter-spacing="1.5">INGEST</text>
+
+ <!-- Upload node -->
+ <rect x="0" y="12" width="200" height="72" rx="8" fill="var(--surface)" stroke="var(--cyan, #06b6d4)" stroke-width="1.5"/>
+ <rect x="0" y="12" width="200" height="3" rx="1.5" fill="var(--cyan, #06b6d4)"/>
+ <text x="100" y="38" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="600" font-family="IBM Plex Sans, sans-serif">PCAP / CSV Upload</text>
+ <text x="100" y="56" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-family="IBM Plex Sans, sans-serif">Zeek · CICFlowMeter · Scapy</text>
+ <text x="100" y="72" text-anchor="middle" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">max 500 MB · pcap/pcapng/csv</text>
+
+ <!-- Gateway node -->
+ <line x1="200" y1="48" x2="240" y2="48" stroke="var(--cyan, #06b6d4)" stroke-width="1.5" marker-end="url(#arr)" style="color:var(--cyan,#06b6d4)"/>
+ <text x="220" y="40" text-anchor="middle" fill="var(--text-tertiary)" font-size="9" font-family="IBM Plex Mono, monospace">HTTPS</text>
+
+ <rect x="240" y="12" width="200" height="72" rx="8" fill="var(--surface)" stroke="var(--cyan, #06b6d4)" stroke-width="1.5"/>
+ <rect x="240" y="12" width="200" height="3" rx="1.5" fill="var(--cyan, #06b6d4)"/>
+ <text x="340" y="38" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="600" font-family="IBM Plex Sans, sans-serif">FastAPI Gateway</text>
+ <text x="340" y="56" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-family="IBM Plex Sans, sans-serif">CORS · Rate Limit · Auth</text>
+ <text x="340" y="72" text-anchor="middle" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">POST /api/v1/analyze → 202</text>
+
+ <!-- Enqueue to Celery -->
+ <line x1="440" y1="48" x2="480" y2="48" stroke="var(--purple, #7c3aed)" stroke-width="1.5" marker-end="url(#arr)" style="color:var(--purple,#7c3aed)"/>
+ <text x="460" y="40" text-anchor="middle" fill="var(--text-tertiary)" font-size="9" font-family="IBM Plex Mono, monospace">Enqueue</text>
+
+ <rect x="480" y="12" width="190" height="72" rx="8" fill="var(--surface)" stroke="var(--purple, #7c3aed)" stroke-width="1.5"/>
+ <rect x="480" y="12" width="190" height="3" rx="1.5" fill="var(--purple, #7c3aed)"/>
+ <text x="575" y="38" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="600" font-family="IBM Plex Sans, sans-serif">Celery + Redis</text>
+ <text x="575" y="56" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-family="IBM Plex Sans, sans-serif">3 Queues · Retry</text>
+ <text x="575" y="72" text-anchor="middle" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">analysis · processing · inference</text>
+ </g>
+
+ <!-- ── STAGE 2: PROCESS (feature extraction) ── -->
+ <g transform="translate(40,150)">
+ <text x="0" y="0" fill="var(--text-tertiary)" font-size="11" font-family="IBM Plex Mono, monospace" font-weight="600" letter-spacing="1.5">PROCESS</text>
+
+ <line x1="575" y1="30" x2="575" y2="52" stroke="var(--purple, #7c3aed)" stroke-width="1.5" marker-end="url(#arr)" style="color:var(--purple,#7c3aed)"/>
+
+ <rect x="350" y="52" width="450" height="80" rx="8" fill="var(--surface)" stroke="var(--emerald, #059669)" stroke-width="1.5"/>
+ <rect x="350" y="52" width="450" height="3" rx="1.5" fill="var(--emerald, #059669)"/>
+ <text x="575" y="76" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="600" font-family="IBM Plex Sans, sans-serif">Feature Extraction</text>
+ <text x="575" y="96" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-family="IBM Plex Sans, sans-serif">46 raw features → 32-dimensional state vector Sₜ</text>
+ <text x="575" y="116" text-anchor="middle" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">Flow (11) · Packet (12) · Time (8) · Byte (15)</text>
+
+ <!-- Feature breakdown inline -->
+ <rect x="350" y="148" width="450" height="52" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+ <text x="365" y="168" fill="var(--text-secondary)" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">State vector layout (32 dims)</text>
+ <text x="365" y="186" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">0-2 flow counts · 3-4 duration · 5-8 bytes/packets · 9-12 throughput</text>
+ <text x="365" y="200" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">13-17 TCP flags · 18-21 behavioral scores · 22-25 connections · 26-31 packet features</text>
+ </g>
+
+ <!-- ── STAGE 3: WORLD MODEL ── -->
+ <g transform="translate(40,280)">
+ <text x="0" y="0" fill="var(--text-tertiary)" font-size="11" font-family="IBM Plex Mono, monospace" font-weight="600" letter-spacing="1.5">MODEL</text>
+
+ <line x1="575" y1="20" x2="575" y2="30" stroke="var(--emerald, #059669)" stroke-width="1.5" marker-end="url(#arr)" style="color:var(--emerald,#059669)"/>
+
+ <!-- Three model columns -->
+ <!-- LSTM -->
+ <rect x="80" y="30" width="280" height="200" rx="8" fill="var(--surface)" stroke="var(--cyan, #06b6d4)" stroke-width="1.5"/>
+ <rect x="80" y="30" width="280" height="3" rx="1.5" fill="var(--cyan, #06b6d4)"/>
+ <text x="220" y="54" text-anchor="middle" fill="var(--cyan, #06b6d4)" font-size="13" font-weight="600" font-family="IBM Plex Sans, sans-serif">LSTM (weight 0.35)</text>
+ <text x="220" y="72" text-anchor="middle" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">32 → 128 → 32 · dropout 0.2</text>
+ <text x="100" y="96" fill="var(--text-secondary)" font-size="11" font-weight="500" font-family="IBM Plex Sans, sans-serif">Strengths</text>
+ <text x="100" y="112" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">• Rhythmic / periodic traffic</text>
+ <text x="100" y="126" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">• C2 beaconing sequences</text>
+ <text x="100" y="140" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">• ~2.1s / 10k flows</text>
+ <text x="100" y="160" fill="var(--text-secondary)" font-size="11" font-weight="500" font-family="IBM Plex Sans, sans-serif">Limitation</text>
+ <text x="100" y="176" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">• Short-range only · no topology</text>
+
+ <!-- Transformer -->
+ <rect x="410" y="30" width="280" height="200" rx="8" fill="var(--surface)" stroke="var(--emerald, #059669)" stroke-width="1.5"/>
+ <rect x="410" y="30" width="280" height="3" rx="1.5" fill="var(--emerald, #059669)"/>
+ <text x="550" y="54" text-anchor="middle" fill="var(--emerald, #059669)" font-size="13" font-weight="600" font-family="IBM Plex Sans, sans-serif">Transformer (weight 0.35)</text>
+ <text x="550" y="72" text-anchor="middle" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">256-dim · 8-head · 4 layers</text>
+ <text x="430" y="96" fill="var(--text-secondary)" font-size="11" font-weight="500" font-family="IBM Plex Sans, sans-serif">Strengths</text>
+ <text x="430" y="112" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">• Multi-stage attack chains</text>
+ <text x="430" y="126" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">• Long-range dependencies</text>
+ <text x="430" y="140" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">• ~3.4s / 10k flows</text>
+ <text x="430" y="160" fill="var(--text-secondary)" font-size="11" font-weight="500" font-family="IBM Plex Sans, sans-serif">Limitation</text>
+ <text x="430" y="176" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">• No host graph awareness</text>
+
+ <!-- GNN -->
+ <rect x="740" y="30" width="280" height="200" rx="8" fill="var(--surface)" stroke="var(--purple, #7c3aed)" stroke-width="1.5"/>
+ <rect x="740" y="30" width="280" height="3" rx="1.5" fill="var(--purple, #7c3aed)"/>
+ <text x="880" y="54" text-anchor="middle" fill="var(--purple, #7c3aed)" font-size="13" font-weight="600" font-family="IBM Plex Sans, sans-serif">GNN / TGAT (weight 0.30)</text>
+ <text x="880" y="72" text-anchor="middle" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">2 GATConv · EvolveGCN</text>
+ <text x="760" y="96" fill="var(--text-secondary)" font-size="11" font-weight="500" font-family="IBM Plex Sans, sans-serif">Strengths</text>
+ <text x="760" y="112" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">• Lateral movement detection</text>
+ <text x="760" y="126" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">• Host-to-host topology</text>
+ <text x="760" y="140" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">• ~3.0s / 10k flows</text>
+ <text x="760" y="160" fill="var(--text-secondary)" font-size="11" font-weight="500" font-family="IBM Plex Sans, sans-serif">Limitation</text>
+ <text x="760" y="176" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">• Higher memory · graph rebuild</text>
+
+ <!-- Weighted merge arrow -->
+ <line x1="420" y1="230" x2="420" y2="250" stroke="var(--text-tertiary)" stroke-width="1.5" marker-end="url(#arr)" style="color:var(--text-tertiary)"/>
+ <line x1="550" y1="230" x2="550" y2="250" stroke="var(--text-tertiary)" stroke-width="1.5" marker-end="url(#arr)" style="color:var(--text-tertiary)"/>
+ <line x1="880" y1="230" x2="880" y2="250" stroke="var(--text-tertiary)" stroke-width="1.5" marker-end="url(#arr)" style="color:var(--text-tertiary)"/>
+
+ <rect x="340" y="250" width="420" height="44" rx="8" fill="var(--amber-soft, #fef3c7)" stroke="var(--amber, #d97706)" stroke-width="1.5"/>
+ <text x="550" y="272" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="600" font-family="IBM Plex Sans, sans-serif">Ensemble: weighted sum of K-step trajectories</text>
+ <text x="550" y="288" text-anchor="middle" fill="var(--text-secondary)" font-size="10" font-family="IBM Plex Mono, monospace">LSTM·0.35 + Transformer·0.35 + GNN·0.30 → Ŝₜ₊ₖ</text>
+ </g>
+
+ <!-- ── STAGE 4: TRIAGE ── -->
+ <g transform="translate(40,520)">
+ <text x="0" y="0" fill="var(--text-tertiary)" font-size="11" font-family="IBM Plex Mono, monospace" font-weight="600" letter-spacing="1.5">TRIAGE</text>
+
+ <line x1="550" y1="16" x2="550" y2="30" stroke="var(--amber, #d97706)" stroke-width="2" marker-end="url(#arr)" style="color:var(--amber,#d97706)"/>
+
+ <!-- Threshold gate -->
+ <rect x="340" y="30" width="420" height="60" rx="8" fill="var(--surface)" stroke="var(--amber, #d97706)" stroke-width="1.5"/>
+ <rect x="340" y="30" width="420" height="3" rx="1.5" fill="var(--amber, #d97706)"/>
+ <text x="550" y="56" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="600" font-family="IBM Plex Sans, sans-serif">Risk Scorer + MITRE ATT&amp;CK Mapper</text>
+ <text x="550" y="74" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-family="IBM Plex Sans, sans-serif">Infiltration probability → 6-stage kill-chain classification</text>
+
+ <!-- Decision branches -->
+ <line x1="420" y1="90" x2="420" y2="110" stroke="var(--rose, #e11d48)" stroke-width="2" marker-end="url(#arrDash)" style="color:var(--rose,#e11d48)"/>
+ <line x1="550" y1="90" x2="550" y2="110" stroke="var(--amber, #d97706)" stroke-width="2" marker-end="url(#arr)" style="color:var(--amber,#d97706)"/>
+ <line x1="680" y1="90" x2="680" y2="110" stroke="var(--emerald, #059669)" stroke-width="2" marker-end="url(#arr)" style="color:var(--emerald,#059669)"/>
+
+ <rect x="280" y="110" width="280" height="52" rx="6" fill="var(--rose-soft, #ffe4e6)" stroke="var(--rose, #e11d48)" stroke-width="1"/>
+ <text x="420" y="130" text-anchor="middle" fill="var(--rose, #e11d48)" font-size="12" font-weight="600" font-family="IBM Plex Sans, sans-serif">P &gt; 0.70 → CRITICAL</text>
+ <text x="420" y="148" text-anchor="middle" fill="var(--text-secondary)" font-size="10" font-family="IBM Plex Mono, monospace">Instant alert + SDN quarantine</text>
+
+ <rect x="410" y="110" width="280" height="52" rx="6" fill="var(--amber-soft, #fef3c7)" stroke="var(--amber, #d97706)" stroke-width="1"/>
+ <text x="550" y="130" text-anchor="middle" fill="var(--amber, #d97706)" font-size="12" font-weight="600" font-family="IBM Plex Sans, sans-serif">P 0.40–0.70 → WARNING</text>
+ <text x="550" y="148" text-anchor="middle" fill="var(--text-secondary)" font-size="10" font-family="IBM Plex Mono, monospace">Analyst review · monitor</text>
+
+ <rect x="540" y="110" width="280" height="52" rx="6" fill="var(--emerald-soft, #d1fae5)" stroke="var(--emerald, #059669)" stroke-width="1"/>
+ <text x="680" y="130" text-anchor="middle" fill="var(--emerald, #059669)" font-size="12" font-weight="600" font-family="IBM Plex Sans, sans-serif">P &lt; 0.40 → NORMAL</text>
+ <text x="680" y="148" text-anchor="middle" fill="var(--text-secondary)" font-size="10" font-family="IBM Plex Mono, monospace">Baseline monitoring</text>
+ </g>
+
+ <!-- ── STORAGE + VISUALIZE ── -->
+ <g transform="translate(40,660)">
+ <line x1="420" y1="0" x2="420" y2="16" stroke="var(--text-tertiary)" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arr)" style="color:var(--text-tertiary)"/>
+ <line x1="550" y1="0" x2="550" y2="16" stroke="var(--text-tertiary)" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arr)" style="color:var(--text-tertiary)"/>
+ <line x1="680" y1="0" x2="680" y2="16" stroke="var(--text-tertiary)" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arr)" style="color:var(--text-tertiary)"/>
+
+ <rect x="280" y="16" width="600" height="56" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+ <rect x="280" y="16" width="600" height="3" rx="1.5" fill="var(--cyan, #06b6d4)"/>
+ <text x="580" y="40" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="600" font-family="IBM Plex Sans, sans-serif">TimescaleDB + Streamlit SOC Dashboard</text>
+ <text x="580" y="56" text-anchor="middle" fill="var(--text-secondary)" font-size="10" font-family="IBM Plex Sans, sans-serif">Hypertables (flow_records · packet_features · predictions · alerts) · 4-page dashboard</text>
+ <text x="580" y="70" text-anchor="middle" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">Threat Gauge · Host Topology · SHAP Bars · Probability Curves</text>
+ </g>
+
+ <!-- ── FEEDBACK LOOP ── -->
+ <line x1="330" y1="724" x2="330" y2="740" stroke="var(--rose, #e11d48)" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrDash)" style="color:var(--rose,#e11d48)"/>
+ <text x="330" y="754" text-anchor="middle" fill="var(--rose, #e11d48)" font-size="9" font-family="IBM Plex Mono, monospace" font-style="italic">SDN quarantine (critical only)</text>
+ <line x1="330" y1="740" x2="120" y2="740" stroke="var(--rose, #e11d48)" stroke-width="1.5" stroke-dasharray="5,3"/>
+ <line x1="120" y1="740" x2="120" y2="100" stroke="var(--rose, #e11d48)" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrDash)" style="color:var(--rose,#e11d48)"/>
+
+ <!-- ── TIME ANNOTATION ── -->
+ <g transform="translate(820,150)">
+ <rect x="0" y="0" width="220" height="130" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+ <rect x="0" y="0" width="220" height="3" rx="1.5" fill="var(--amber, #d97706)"/>
+ <text x="110" y="22" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">K-Step Forecast (K=5)</text>
+ <text x="16" y="44" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">Step 0: Sₜ (observed)</text>
+ <text x="16" y="60" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">Step 1: P(Sₜ₊₁) · 90% conf</text>
+ <text x="16" y="76" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">Step 2: P(Sₜ₊₂) · 81% conf</text>
+ <text x="16" y="92" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">Step 3: P(Sₜ₊₃) · 73% conf</text>
+ <text x="16" y="108" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">Step 4: P(Sₜ₊₄) · 66% conf</text>
+ <text x="16" y="124" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">Step 5: P(Sₜ₊₅) · 59% conf</text>
+ </g>
+ </svg>
+ <figcaption>
+ <strong>Figure 1 — End-to-end data flow.</strong> A PCAP file enters through FastAPI, is queued in Celery, transformed into a 32D state vector per 60s window, run through the three-model ensemble for K=5 forward prediction, classified into a MITRE ATT&amp;CK stage, and stored in TimescaleDB. The quarantine feedback (rose dashed) only fires when P &gt; 0.70 — it cannot act on raw packets.
+ </figcaption>
+ </figure>
+
+ <div class="legend-row">
+ <div class="legend-item"><div class="legend-swatch" style="background:var(--cyan)"></div>Ingress</div>
+ <div class="legend-item"><div class="legend-swatch" style="background:var(--purple)"></div>Queue</div>
+ <div class="legend-item"><div class="legend-swatch" style="background:var(--emerald)"></div>Processing</div>
+ <div class="legend-item"><div class="legend-swatch" style="background:var(--amber)"></div>Model + Triage</div>
+ <div class="legend-item"><div class="legend-swatch" style="background:var(--rose)"></div>Quarantine action</div>
+ </div>
+
+ <div class="note">
+ <strong>Where the model actually intervenes:</strong> The only place a model output triggers an automated action is at the threshold gate. Everything upstream (feature extraction, K-step rollout, MITRE mapping) is computation — the quarantine arrow is the only outbound side effect.
+ </div>
+</section>
+
+<!-- ================================================================== -->
+<!-- DIAGRAM 2: WHAT EACH MODEL CONTRIBUTES -->
+<!-- ================================================================== -->
+<section class="diagram-section">
+ <div class="section-header">
+ <h2>What Each Model Actually Contributes</h2>
+ <p class="claim">The three models don't do the same job. They each have a distinct failure mode the others don't, and the ensemble exists because no single model covers all three. The weights (0.35 / 0.35 / 0.30) reflect that: LSTM and Transformer are near-equal because they capture different temporal properties, while GNN gets less weight because it's expensive but essential for one specific class of attack.</p>
+ </div>
+
+ <figure>
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="100%" role="img" aria-label="NetSentinel AI model contributions: LSTM captures rhythmic patterns, Transformer captures long-range dependencies, GNN captures host topology — the ensemble merges all three">
+ <defs>
+ <marker id="arr2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="currentColor"/></marker>
+ </defs>
+
+ <!-- Shared input -->
+ <rect x="40" y="24" width="1020" height="60" rx="8" fill="var(--amber-soft, #fef3c7)" stroke="var(--amber, #d97706)" stroke-width="1.5"/>
+ <rect x="40" y="24" width="1020" height="3" rx="1.5" fill="var(--amber, #d97706)"/>
+ <text x="550" y="48" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="600" font-family="IBM Plex Sans, sans-serif">Shared Input: 32D state vector Sₜ + graph snapshot Gₜ (host nodes + flow edges)</text>
+ <text x="550" y="66" text-anchor="middle" fill="var(--text-secondary)" font-size="10" font-family="IBM Plex Mono, monospace">46 raw features → MinMaxScaler [0,1] → 32D embedding per 60s window</text>
+
+ <!-- Three model columns -->
+ <!-- LSTM -->
+ <g transform="translate(40,120)">
+ <rect x="0" y="0" width="300" height="380" rx="8" fill="var(--surface)" stroke="var(--cyan, #06b6d4)" stroke-width="1.5"/>
+ <rect x="0" y="0" width="300" height="3" rx="1.5" fill="var(--cyan, #06b6d4)"/>
+ <text x="150" y="28" text-anchor="middle" fill="var(--cyan, #06b6d4)" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">LSTM</text>
+ <text x="150" y="46" text-anchor="middle" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">2-layer · 128 hidden · dropout 0.2</text>
+
+ <line x1="20" y1="58" x2="280" y2="58" stroke="var(--border)" stroke-width="1"/>
+
+ <text x="20" y="78" fill="var(--text-secondary)" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">What it captures</text>
+ <text x="20" y="96" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">Sequential order in time. The</text>
+ <text x="20" y="110" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">hidden state is a running memory</text>
+ <text x="20" y="124" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">of what came before — it can</text>
+ <text x="20" y="138" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">detect the 5-packet rhythm of a</text>
+ <text x="20" y="152" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">C2 callback even if each packet</text>
+ <text x="20" y="166" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">looks benign in isolation.</text>
+
+ <line x1="20" y1="182" x2="280" y2="182" stroke="var(--border)" stroke-width="1"/>
+
+ <text x="20" y="200" fill="var(--text-secondary)" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">What it misses</text>
+ <text x="20" y="218" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">No concept of which host sent</text>
+ <text x="20" y="232" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">what to whom. Cannot detect</text>
+ <text x="20" y="246" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">lateral movement — every flow</text>
+ <text x="20" y="260" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">looks like an independent</text>
+ <text x="20" y="274" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">timestamped event.</text>
+
+ <line x1="20" y1="290" x2="280" y2="290" stroke="var(--border)" stroke-width="1"/>
+
+ <text x="20" y="308" fill="var(--text-secondary)" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">Ensemble role</text>
+ <text x="20" y="326" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">Weight 0.35 — temporal backbone.</text>
+ <text x="20" y="340" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">Dominant for beaconing, DDoS</text>
+ <text x="20" y="354" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">periodicity, sequential floods.</text>
+ </g>
+
+ <!-- Transformer -->
+ <g transform="translate(400,120)">
+ <rect x="0" y="0" width="300" height="380" rx="8" fill="var(--surface)" stroke="var(--emerald, #059669)" stroke-width="1.5"/>
+ <rect x="0" y="0" width="300" height="3" rx="1.5" fill="var(--emerald, #059669)"/>
+ <text x="150" y="28" text-anchor="middle" fill="var(--emerald, #059669)" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">Transformer</text>
+ <text x="150" y="46" text-anchor="middle" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">256-dim · 8-head · 4 layers</text>
+
+ <line x1="20" y1="58" x2="280" y2="58" stroke="var(--border)" stroke-width="1"/>
+
+ <text x="20" y="78" fill="var(--text-secondary)" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">What it captures</text>
+ <text x="20" y="96" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">Attention over all timesteps</text>
+ <text x="20" y="110" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">simultaneously — not just the</text>
+ <text x="20" y="124" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">most recent hidden state. Can</text>
+ <text x="20" y="138" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">relate a recon probe at t-8 to</text>
+ <text x="20" y="152" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">an exploit at t-1 even if the</text>
+ <text x="20" y="166" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">pattern spans the whole window.</text>
+
+ <line x1="20" y1="182" x2="280" y2="182" stroke="var(--border)" stroke-width="1"/>
+
+ <text x="20" y="200" fill="var(--text-secondary)" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">What it misses</text>
+ <text x="20" y="218" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">No graph structure. Cannot</text>
+ <text x="20" y="232" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">distinguish a lateral pivot</text>
+ <text x="20" y="246" fill="var(--text-tertiary)" font-size="10" font-family="IBM:Plex Mono, monospace">(10.0.1.5 → 10.0.2.8 →</text>
+ <text x="20" y="260" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">10.0.3.1) from three unrelated</text>
+ <text x="20" y="274" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">connections to the same port.</text>
+
+ <line x1="20" y1="290" x2="280" y2="290" stroke="var(--border)" stroke-width="1"/>
+
+ <text x="20" y="308" fill="var(--text-secondary)" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">Ensemble role</text>
+ <text x="20" y="326" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">Weight 0.35 — long-range signal.</text>
+ <text x="20" y="340" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">Dominant for multi-stage kill</text>
+ <text x="20" y="354" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">chain sequences.</text>
+ </g>
+
+ <!-- GNN -->
+ <g transform="translate(760,120)">
+ <rect x="0" y="0" width="300" height="380" rx="8" fill="var(--surface)" stroke="var(--purple, #7c3aed)" stroke-width="1.5"/>
+ <rect x="0" y="0" width="300" height="3" rx="1.5" fill="var(--purple, #7c3aed)"/>
+ <text x="150" y="28" text-anchor="middle" fill="var(--purple, #7c3aed)" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">GNN / TGAT</text>
+ <text x="150" y="46" text-anchor="middle" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">2 GATConv · EvolveGCN</text>
+
+ <line x1="20" y1="58" x2="280" y2="58" stroke="var(--border)" stroke-width="1"/>
+
+ <text x="20" y="78" fill="var(--text-secondary)" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">What it captures</text>
+ <text x="20" y="96" fill="var(--text-tertiary)" font-size="10" font-family="IBM:Plex Mono, monospace">Host-to-host topology. Each</text>
+ <text x="20" y="110" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">IP is a node; each flow is a</text>
+ <text x="20" y="124" fill="var(--text-tertiary)" font-size="10" font-family="IBM:Plex Mono, monospace">directed edge with 8 attributes.</text>
+ <text x="20" y="138" fill="var(--text-tertiary)" font-size="10" font-family="IBM:Plex Mono, monospace">Temporal attention weights show</text>
+ <text x="20" y="152" fill="var(--text-tertiary)" font-size="10" font-family="IBM:Plex Mono, monospace">which hosts are anomalous —</text>
+ <text x="20" y="166" fill="var(--text-tertiary)" font-size="10" font-family="IBM:Plex Mono, monospace">the pivot in a lateral move.</text>
+
+ <line x1="20" y1="182" x2="280" y2="182" stroke="var(--border)" stroke-width="1"/>
+
+ <text x="20" y="200" fill="var(--text-secondary)" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">What it misses</text>
+ <text x="20" y="218" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">Fine-grained temporal rhythm.</text>
+ <text x="20" y="232" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">A graph rebuilt per window</text>
+ <text x="20" y="246" fill="var(--text-tertiary)" font-size="10" font-family="IBM:Plex Mono, monospace">loses sub-second timing — the</text>
+ <text x="20" y="260" fill="var(--text-tertiary)" font-size="10" font-family="IBM:Plex Mono, monospace">nanosecond inter-arrival variance</text>
+ <text x="20" y="274" fill="var(--text-tertiary)" font-size="10" font-family="IBM:Plex Mono, monospace">LSTM and Transformer preserve.</text>
+
+ <line x1="20" y1="290" x2="280" y2="290" stroke="var(--border)" stroke-width="1"/>
+
+ <text x="20" y="308" fill="var(--text-secondary)" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">Ensemble role</text>
+ <text x="20" y="326" fill="var(--text-tertiary)" font-size="10" font-family="IBM:Plex Mono, monospace">Weight 0.30 — topology signal.</text>
+ <text x="20" y="340" fill="var(--text-tertiary)" font-size="10" font-family="IBM:Plex Mono, monospace">Lower weight due to graph</text>
+ <text x="20" y="354" fill="var(--text-tertiary)" font-size="10" font-family="IBM:Plex Mono, monospace">rebuild cost · ~3.0s / 10k.</text>
+ </g>
+
+ <!-- Ensemble merge at bottom -->
+ <line x1="190" y1="502" x2="420" y2="530" stroke="var(--cyan, #06b6d4)" stroke-width="1.5" marker-end="url(#arr2)" style="color:var(--cyan,#06b6d4)"/>
+ <line x1="550" y1="502" x2="550" y2="530" stroke="var(--emerald, #059669)" stroke-width="1.5" marker-end="url(#arr2)" style="color:var(--emerald,#059669)"/>
+ <line x1="910" y1="502" x2="680" y2="530" stroke="var(--purple, #7c3aed)" stroke-width="1.5" marker-end="url(#arr2)" style="color:var(--purple,#7c3aed)"/>
+
+ <rect x="340" y="530" width="420" height="48" rx="8" fill="var(--surface)" stroke="var(--amber, #d97706)" stroke-width="1.5"/>
+ <rect x="340" y="530" width="420" height="3" rx="1.5" fill="var(--amber, #d97706)"/>
+ <text x="550" y="554" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="600" font-family="IBM Plex Sans, sans-serif">Ensemble merge: weighted sum of K-step trajectories</text>
+ <text x="550" y="572" text-anchor="middle" fill="var(--text-secondary)" font-size="10" font-family="IBM Plex Mono, monospace">Ŝₜ₊ₖ = 0.35·ŝ_LSTM + 0.35·ŝ_Transformer + 0.30·ŝ_GNN → infiltration probability</text>
+ </svg>
+ <figcaption>
+ <strong>Figure 2 — Model complementarity.</strong> No single model covers all three attack types. LSTM catches rhythmic C2 beacons but can't trace a lateral pivot. Transformer sees long-range kill-chain sequences but has no host graph. GNN sees the pivot but loses sub-second timing. The weighted sum (0.35 / 0.35 / 0.30) is not a tuning knob — it reflects which model is authoritative for which signal.
+ </figcaption>
+ </figure>
+
+ <div class="note">
+ <strong>Why the GNN weight is lower:</strong> Graph reconstruction from windowed flows is expensive (~3.0s vs ~2.1s for LSTM). It's kept at 0.30 because its contribution is concentrated in one attack class (lateral movement), not evenly distributed. Removing it entirely drops lateral-movement F1 by ~18 points; raising it above 0.35 adds latency without proportional gain.
+ </div>
+</section>
+
+<!-- ================================================================== -->
+<!-- DIAGRAM 3: PREDICTION → MITRE → DECISION -->
+<!-- ================================================================== -->
+<section class="diagram-section">
+ <div class="section-header">
+ <h2>Prediction to Decision: The MITRE Path</h2>
+ <p class="claim">A forecast doesn't become an alert automatically. It passes through two independent classification stages — the dynamics model produces a predicted state, then a separate mapper assigns a MITRE tactic and technique — before reaching the risk threshold that triggers an action. The confidence of each step degrades predictably across the K-step horizon, and only the final probability controls whether quarantine fires.</p>
+ </div>
+
+ <figure>
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" width="100%" role="img" aria-label="NetSentinel AI MITRE mapping: predicted states flow through stage classifier to tactic classification, with confidence decay across K=5 steps and a risk threshold gate">
+ <defs>
+ <marker id="arr3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="currentColor"/></marker>
+ </defs>
+
+ <!-- Row 1: K-step forecast timeline -->
+ <rect x="40" y="20" width="1020" height="120" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+ <rect x="40" y="20" width="1020" height="3" rx="1.5" fill="var(--purple, #7c3aed)"/>
+ <text x="550" y="42" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="600" font-family="IBM Plex Sans, sans-serif">K-Step Forecast Horizon (K=5)</text>
+ <text x="550" y="58" text-anchor="middle" fill="var(--text-secondary)" font-size="10" font-family="IBM Plex Sans, sans-serif">Each step: autoregressive rollout → confidence decay (0.9^k) → MITRE stage classification</text>
+
+ <!-- 5 step boxes -->
+ <g transform="translate(60,72)">
+ <rect x="0" y="0" width="170" height="56" rx="6" fill="var(--accent-soft, #e0f7fa)" stroke="var(--accent, #0891b2)" stroke-width="1.2"/>
+ <text x="85" y="20" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">Step 0: S₀ observed</text>
+ <text x="85" y="36" text-anchor="middle" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">conf 100% · 32D state</text>
+ <text x="85" y="50" text-anchor="middle" fill="var(--text-tertiary)" font-size="9" font-family="IBM Plex Mono, monospace">no prediction yet</text>
+ </g>
+ <line x1="240" y1="100" x2="270" y2="100" stroke="var(--accent, #0891b2)" stroke-width="1.5" marker-end="url(#arr3)" style="color:var(--accent,#0891b2)"/>
+
+ <g transform="translate(270,72)">
+ <rect x="0" y="0" width="170" height="56" rx="6" fill="var(--accent-soft, #e0f7fa)" stroke="var(--accent, #0891b2)" stroke-width="1.2"/>
+ <text x="85" y="20" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">Step 1: S₁ predicted</text>
+ <text x="85" y="36" text-anchor="middle" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">conf 90% · P(S₁|S₀)</text>
+ <text x="85" y="50" text-anchor="middle" fill="var(--text-tertiary)" font-size="9" font-family="IBM Plex Mono, monospace">stage: reconnaissance</text>
+ </g>
+ <line x1="450" y1="100" x2="480" y2="100" stroke="var(--accent, #0891b2)" stroke-width="1.5" marker-end="url(#arr3)" style="color:var(--accent,#0891b2)"/>
+
+ <g transform="translate(480,72)">
+ <rect x="0" y="0" width="170" height="56" rx="6" fill="var(--amber-soft, #fef3c7)" stroke="var(--amber, #d97706)" stroke-width="1.2"/>
+ <text x="85" y="20" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">Step 2: S₂ predicted</text>
+ <text x="85" y="36" text-anchor="middle" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">conf 81% · P(S₂|S₁)</text>
+ <text x="85" y="50" text-anchor="middle" fill="var(--text-tertiary)" font-size="9" font-family="IBM Plex Mono, monospace">stage: initial_access</text>
+ </g>
+ <line x1="660" y1="100" x2="690" y2="100" stroke="var(--amber, #d97706)" stroke-width="1.5" marker-end="url(#arr3)" style="color:var(--amber,#d97706)"/>
+
+ <g transform="translate(690,72)">
+ <rect x="0" y="0" width="170" height="56" rx="6" fill="var(--rose-soft, #ffe4e6)" stroke="var(--rose, #e11d48)" stroke-width="1.5"/>
+ <text x="85" y="20" text-anchor="middle" fill="var(--rose, #e11d48)" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">Step 3: S₃ predicted</text>
+ <text x="85" y="36" text-anchor="middle" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">conf 73% · P(S₃|S₂)</text>
+ <text x="85" y="50" text-anchor="middle" fill="var(--rose, #e11d48)" font-size="9" font-family="IBM Plex Mono, monospace">stage: lateral_movement ⚠</text>
+ </g>
+ <line x1="870" y1="100" x2="900" y2="100" stroke="var(--rose, #e11d48)" stroke-width="2" marker-end="url(#arr3)" style="color:var(--rose,#e11d48)"/>
+
+ <g transform="translate(900,72)">
+ <rect x="0" y="0" width="170" height="56" rx="6" fill="var(--rose-soft, #ffe4e6)" stroke="var(--rose, #e11d48)" stroke-width="1.5"/>
+ <text x="85" y="20" text-anchor="middle" fill="var(--rose, #e11d48)" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">Step 4–5: S₄,₅</text>
+ <text x="85" y="36" text-anchor="middle" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">conf 66% / 59%</text>
+ <text x="85" y="50" text-anchor="middle" fill="var(--rose, #e11d48)" font-size="9" font-family="IBM Plex Mono, monospace">C2 / exfiltration likely</text>
+ </g>
+
+ <!-- Row 2: MITRE classification -->
+ <g transform="translate(40,180)">
+ <text x="0" y="0" fill="var(--text-tertiary)" font-size="11" font-family="IBM Plex Mono, monospace" font-weight="600" letter-spacing="1.5">MITRE ATT&amp;CK STAGE CLASSIFIER</text>
+
+ <rect x="0" y="10" width="1020" height="110" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+ <rect x="0" y="10" width="1020" height="3" rx="1.5" fill="var(--amber, #d97706)"/>
+
+ <!-- Stage pills -->
+ <rect x="24" y="32" width="120" height="30" rx="6" fill="var(--emerald-soft, #d1fae5)"/>
+ <text x="84" y="50" text-anchor="middle" fill="var(--emerald, #059669)" font-size="11" font-weight="500" font-family="IBM Plex Sans, sans-serif">0 — normal</text>
+
+ <rect x="156" y="32" width="120" height="30" rx="6" fill="var(--accent-soft, #e0f7fa)"/>
+ <text x="216" y="50" text-anchor="middle" fill="var(--accent, #0891b2)" font-size="11" font-weight="500" font-family="IBM Plex Sans, sans-serif">1 — reconnaissance</text>
+
+ <rect x="288" y="32" width="120" height="30" rx="6" fill="var(--amber-soft, #fef3c7)"/>
+ <text x="348" y="50" text-anchor="middle" fill="var(--amber, #d97706)" font-size="11" font-weight="500" font-family="IBM Plex Sans, sans-serif">2 — initial_access</text>
+
+ <rect x="420" y="32" width="120" height="30" rx="6" fill="var(--purple-soft, #ede9fe)"/>
+ <text x="480" y="50" text-anchor="middle" fill="var(--purple, #7c3aed)" font-size="11" font-weight="500" font-family="IBM Plex Sans, sans-serif">3 — lateral_movement</text>
+
+ <rect x="552" y="32" width="120" height="30" rx="6" fill="var(--rose-soft, #ffe4e6)"/>
+ <text x="612" y="50" text-anchor="middle" fill="var(--rose, #e11d48)" font-size="11" font-weight="500" font-family="IBM Plex Sans, sans-serif">4 — command_&amp;control</text>
+
+ <rect x="684" y="32" width="120" height="30" rx="6" fill="var(--rose-soft, #ffe4e6)"/>
+ <text x="744" y="50" text-anchor="middle" fill="var(--rose, #e11d48)" font-size="11" font-weight="500" font-family="IBM Plex Sans, sans-serif">5 — exfiltration</text>
+
+ <!-- Techniques mapping -->
+ <text x="24" y="82" fill="var(--text-secondary)" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">Stage → MITRE Techniques</text>
+ <text x="24" y="98" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">reconnaissance: T1595 (Active Scanning) · T1592 (Gather Victim Info)</text>
+ <text x="24" y="112" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">initial_access: T1190 (Exploit Public-Facing App) · T1566 (Phishing) · T1133 (External Remote)</text>
+ <text x="24" y="126" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">lateral_movement: T1021 (Remote Services) · T1087 (Account Discovery) · T1047 (WMI)</text>
+ <text x="700" y="98" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">C2: T1071 (App Layer) · T1105 (Ingress Tool) · T1095 (Non-App Layer)</text>
+ <text x="700" y="112" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">exfil: T1041 (Exfil Over C2) · T1567 (Over Web) · T1048 (Alt Channel)</text>
+ </g>
+
+ <!-- Row 3: Decision gate + explainability -->
+ <g transform="translate(40,340)">
+ <line x1="550" y1="0" x2="550" y2="20" stroke="var(--amber, #d97706)" stroke-width="1.5" marker-end="url(#arr3)" style="color:var(--amber,#d97706)"/>
+
+ <rect x="220" y="20" width="660" height="64" rx="8" fill="var(--surface)" stroke="var(--amber, #d97706)" stroke-width="1.5"/>
+ <rect x="220" y="20" width="660" height="3" rx="1.5" fill="var(--amber, #d97706)"/>
+ <text x="550" y="44" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="600" font-family="IBM Plex Sans, sans-serif">Risk Threshold Gate + SHAP Explanation</text>
+ <text x="550" y="62" text-anchor="middle" fill="var(--text-secondary)" font-size="10" font-family="IBM Plex Sans, sans-serif">Confidence decay: step_confidence = 0.9^(step+1) · infiltration_prob = weighted sum of 6 risk features</text>
+
+ <line x1="330" y1="84" x2="330" y2="104" stroke="var(--rose, #e11d48)" stroke-width="2" marker-end="url(#arr3)" style="color:var(--rose,#e11d48)"/>
+ <line x1="550" y1="84" x2="550" y2="104" stroke="var(--amber, #d97706)" stroke-width="1.5" marker-end="url(#arr3)" style="color:var(--amber,#d97706)"/>
+ <line x1="770" y1="84" x2="770" y2="104" stroke="var(--emerald, #059669)" stroke-width="1.5" marker-end="url(#arr3)" style="color:var(--emerald,#059669)"/>
+
+ <rect x="160" y="104" width="340" height="48" rx="6" fill="var(--rose-soft, #ffe4e6)" stroke="var(--rose, #e11d48)" stroke-width="1"/>
+ <text x="330" y="124" text-anchor="middle" fill="var(--rose, #e11d48)" font-size="12" font-weight="600" font-family="IBM Plex Sans, sans-serif">P &gt; 0.70 → CRITICAL</text>
+ <text x="330" y="140" text-anchor="middle" fill="var(--text-secondary)" font-size="10" font-family="IBM Plex Mono, monospace">Alert + SDN quarantine · SHAP top-5 features</text>
+
+ <rect x="440" y="104" width="220" height="48" rx="6" fill="var(--amber-soft, #fef3c7)" stroke="var(--amber, #d97706)" stroke-width="1"/>
+ <text x="550" y="124" text-anchor="middle" fill="var(--amber, #d97706)" font-size="12" font-weight="600" font-family="IBM Plex Sans, sans-serif">P 0.40–0.70 → WARN</text>
+ <text x="550" y="140" text-anchor="middle" fill="var(--text-secondary)" font-size="10" font-family="IBM Plex Mono, monospace">Analyst review</text>
+
+ <rect x="720" y="104" width="220" height="48" rx="6" fill="var(--emerald-soft, #d1fae5)" stroke="var(--emerald, #059669)" stroke-width="1"/>
+ <text x="830" y="124" text-anchor="middle" fill="var(--emerald, #059669)" font-size="12" font-weight="600" font-family="IBM Plex Sans, sans-serif">P &lt; 0.40 → NORMAL</text>
+ <text x="830" y="140" text-anchor="middle" fill="var(--text-secondary)" font-size="10" font-family="IBM Plex Mono, monospace">Baseline</text>
+ </g>
+
+ <!-- Row 4: Explainability channels -->
+ <g transform="translate(40,470)">
+ <text x="0" y="0" fill="var(--text-tertiary)" font-size="11" font-family="IBM Plex Mono, monospace" font-weight="600" letter-spacing="1.5">EXPLAINABILITY</text>
+
+ <line x1="330" y1="18" x2="330" y2="30" stroke="var(--text-tertiary)" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arr3)" style="color:var(--text-tertiary)"/>
+ <line x1="550" y1="18" x2="550" y2="30" stroke="var(--text-tertiary)" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arr3)" style="color:var(--text-tertiary)"/>
+ <line x1="770" y1="18" x2="770" y2="30" stroke="var(--text-tertiary)" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arr3)" style="color:var(--text-tertiary)"/>
+
+ <rect x="80" y="30" width="440" height="80" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+ <rect x="80" y="30" width="440" height="3" rx="1.5" fill="var(--purple, #7c3aed)"/>
+ <text x="300" y="52" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="600" font-family="IBM Plex Sans, sans-serif">SHAP DeepExplainer</text>
+ <text x="300" y="68" text-anchor="middle" fill="var(--text-secondary)" font-size="10" font-family="IBM Plex Sans, sans-serif">Per-feature contribution scores · Top-5 positive / negative</text>
+ <text x="300" y="82" text-anchor="middle" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">Background: 50 synthetic vectors · fallback: 0.1 × input</text>
+ <text x="300" y="102" text-anchor="middle" fill="var(--text-tertiary)" font-size="9" font-family="IBM Plex Mono, monospace">Served at GET /api/v1/shap/{forecast_id}</text>
+
+ <rect x="580" y="30" width="440" height="80" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+ <rect x="580" y="30" width="440" height="3" rx="1.5" fill="var(--emerald, #059669)"/>
+ <text x="800" y="52" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="600" font-family="IBM Plex Sans, sans-serif">Attention Visualization (Transformer only)</text>
+ <text x="800" y="68" text-anchor="middle" fill="var(--text-secondary)" font-size="10" font-family="IBM Plex Sans, sans-serif">Per-head attention weights · top (query, key) pairs</text>
+ <text x="800" y="82" text-anchor="middle" fill="var(--text-tertiary)" font-size="10" font-family="IBM Plex Mono, monospace">HTML heatmap tables · head entropy · max attention</text>
+ <text x="800" y="102" text-anchor="middle" fill="var(--text-tertiary)" font-size="9" font-family="IBM Plex Mono, monospace">Embedded in dashboard Model Analytics page</text>
+ </g>
+
+ <!-- Footer: storage -->
+ <g transform="translate(40,600)">
+ <line x1="300" y1="0" x2="300" y2="16" stroke="var(--text-tertiary)" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arr3)" style="color:var(--text-tertiary)"/>
+ <line x1="800" y1="0" x2="800" y2="16" stroke="var(--text-tertiary)" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arr3)" style="color:var(--text-tertiary)"/>
+
+ <rect x="180" y="16" width="740" height="48" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+ <rect x="180" y="16" width="740" height="3" rx="1.5" fill="var(--cyan, #06b6d4)"/>
+ <text x="550" y="36" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">All outputs stored in TimescaleDB: predictions · ml_predictions · alerts · shap_explanations</text>
+ <text x="550" y="52" text-anchor="middle" fill="var(--text-secondary)" font-size="10" font-family="IBM Plex Sans, sans-serif">Continuous aggregates (flow_stats_hourly) power the dashboard probability curves</text>
+ </g>
+ </svg>
+ <figcaption>
+ <strong>Figure 3 — Prediction-to-decision path.</strong> A forecast traverses five steps with degrading confidence (90% → 81% → 73% → 66% → 59%). The MITRE stage classifier assigns a tactic and technique at each step independently. Only when the final infiltration probability crosses 0.70 does the quarantine action fire. SHAP explanations are generated for critical alerts; attention visualizations are available for all Transformer-based forecasts.
+ </figcaption>
+ </figure>
+
+ <div class="note">
+ <strong>The confidence decay is intentional.</strong> Each autoregressive step compounds prediction error — step 3 (73% confidence) is the inflection point where lateral movement becomes detectable. Steps 4–5 (C2, exfiltration) are the forecast's reason for existing, but the system is designed so that the SOC acts on the step-3 signal, not the step-5 projection.
+ </div>
+</section>
+
+<script>
+ function toggleTheme() {
+ const root = document.documentElement;
+ const current = root.getAttribute('data-theme');
+ if (current === 'dark') {
+ root.setAttribute('data-theme', 'light');
+ } else {
+ root.setAttribute('data-theme', 'dark');
+ }
+ }
+</script>
+
+</body>
+</html>

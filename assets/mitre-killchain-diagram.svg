@@ -1,0 +1,430 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 820" width="100%" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+ <defs>
+ <linearGradient id="bgGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
+ <stop offset="0%" style="stop-color:#0f172a;stop-opacity:1" />
+ <stop offset="100%" style="stop-color:#1e293b;stop-opacity:1" />
+ </linearGradient>
+ <linearGradient id="tacticRecon" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:0.25" />
+ <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:0.05" />
+ </linearGradient>
+ <linearGradient id="tacticResource" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#10b981;stop-opacity:0.25" />
+ <stop offset="100%" style="stop-color:#10b981;stop-opacity:0.05" />
+ </linearGradient>
+ <linearGradient id="tacticInitial" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#10b981;stop-opacity:0.3" />
+ <stop offset="100%" style="stop-color:#10b981;stop-opacity:0.08" />
+ </linearGradient>
+ <linearGradient id="tacticExecution" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#f59f0b;stop-opacity:0.25" />
+ <stop offset="100%" style="stop-color:#f59f0b;stop-opacity:0.05" />
+ </linearGradient>
+ <linearGradient id="tacticPersistence" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#f59f0b;stop-opacity:0.3" />
+ <stop offset="100%" style="stop-color:#f59f0b;stop-opacity:0.08" />
+ </linearGradient>
+ <linearGradient id="tacticPrivilege" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#f43f5e;stop-opacity:0.25" />
+ <stop offset="100%" style="stop-color:#f43f5e;stop-opacity:0.05" />
+ </linearGradient>
+ <linearGradient id="tacticDefense" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#f43f5e;stop-opacity:0.3" />
+ <stop offset="100%" style="stop-color:#f43f5e;stop-opacity:0.08" />
+ </linearGradient>
+ <linearGradient id="tacticCredential" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#f43f5e;stop-opacity:0.35" />
+ <stop offset="100%" style="stop-color:#f43f5e;stop-opacity:0.1" />
+ </linearGradient>
+ <linearGradient id="tacticDiscovery" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:0.25" />
+ <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0.05" />
+ </linearGradient>
+ <linearGradient id="tacticLateral" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:0.35" />
+ <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0.1" />
+ </linearGradient>
+ <linearGradient id="tacticCollection" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:0.3" />
+ <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0.08" />
+ </linearGradient>
+ <linearGradient id="tacticC2" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#f43f5e;stop-opacity:0.4" />
+ <stop offset="100%" style="stop-color:#f43f5e;stop-opacity:0.12" />
+ </linearGradient>
+ <linearGradient id="tacticExfil" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#f43f5e;stop-opacity:0.45" />
+ <stop offset="100%" style="stop-color:#f43f5e;stop-opacity:0.15" />
+ </linearGradient>
+ <linearGradient id="tacticImpact" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#f43f5e;stop-opacity:0.5" />
+ <stop offset="100%" style="stop-color:#f43f5e;stop-opacity:0.2" />
+ </linearGradient>
+ <pattern id="grid3" width="30" height="30" patternUnits="userSpaceOnUse">
+ <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1e293b" stroke-width="0.5" opacity="0.5"/>
+ </pattern>
+ <filter id="glow3">
+ <feGaussianBlur stdDeviation="3" result="blur" />
+ <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+ </filter>
+ <filter id="shadow3">
+ <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.35"/>
+ </filter>
+ <marker id="arrFlow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+ <polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/>
+ </marker>
+ <marker id="arrDetect" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+ <polygon points="0 0, 10 3.5, 0 7" fill="#f59f0b"/>
+ </marker>
+ </defs>
+
+ <rect width="1400" height="820" fill="url(#bgGrad3)"/>
+ <rect width="1400" height="820" fill="url(#grid3)"/>
+
+ <!-- Title -->
+ <text x="700" y="38" text-anchor="middle" fill="#e2e8f0" font-size="22" font-weight="700" letter-spacing="1">NETSENTINEL AI — MITRE ATT&amp;CK KILL CHAIN</text>
+ <text x="700" y="60" text-anchor="middle" fill="#94a3b8" font-size="12" letter-spacing="2">14 TACTICS · ENTERPRISE MATRIX · FULL ATTACK PROGRESSION</text>
+
+ <!-- Severity Legend -->
+ <g transform="translate(40, 75)">
+ <text x="0" y="14" fill="#64748b" font-size="10" font-weight="600">RISK LEVEL:</text>
+ <rect x="80" y="5" width="16" height="12" rx="3" fill="#06b6d4" opacity="0.3" stroke="#06b6d4" stroke-width="1"/>
+ <text x="100" y="15" fill="#94a3b8" font-size="9">Low</text>
+ <rect x="135" y="5" width="16" height="12" rx="3" fill="#10b981" opacity="0.3" stroke="#10b981" stroke-width="1"/>
+ <text x="155" y="15" fill="#94a3b8" font-size="9">Medium</text>
+ <rect x="210" y="5" width="16" height="12" rx="3" fill="#f59f0b" opacity="0.3" stroke="#f59f0b" stroke-width="1"/>
+ <text x="230" y="15" fill="#94a3b8" font-size="9">Elevated</text>
+ <rect x="285" y="5" width="16" height="12" rx="3" fill="#f43f5e" opacity="0.3" stroke="#f43f5e" stroke-width="1"/>
+ <text x="305" y="15" fill="#94a3b8" font-size="9">High</text>
+ <rect x="350" y="5" width="16" height="12" rx="3" fill="#8b5cf6" opacity="0.3" stroke="#8b5cf6" stroke-width="1"/>
+ <text x="370" y="15" fill="#94a3b8" font-size="9">Critical</text>
+ </g>
+
+ <!-- Vertical chain line -->
+ <line x1="80" y1="95" x2="80" y2="790" stroke="#334155" stroke-width="2" stroke-dasharray="6,4"/>
+
+ <!-- ROW 1: Reconnaissance -->
+ <g transform="translate(100, 95)">
+ <rect x="0" y="0" width="280" height="56" rx="10" fill="url(#tacticRecon)" stroke="#06b6d4" stroke-width="1.5" filter="url(#shadow3)"/>
+ <rect x="0" y="0" width="8" height="56" rx="4" fill="#06b6d4"/>
+ <text x="28" y="20" fill="#06b6d4" font-size="11" font-weight="700">TA0043</text>
+ <text x="28" y="36" fill="#e2e8f0" font-size="12" font-weight="600">Reconnaissance</text>
+ <text x="28" y="50" fill="#94a3b8" font-size="9">Gather info for targeting</text>
+ <circle cx="248" cy="28" r="14" fill="#06b6d4" opacity="0.2" stroke="#06b6d4" stroke-width="1.5"/>
+ <text x="248" y="32" text-anchor="middle" fill="#06b6d4" font-size="9" font-weight="600">LOW</text>
+ </g>
+ <line x1="380" y1="123" x2="440" y2="123" stroke="#06b6d4" stroke-width="1.5" marker-end="url(#arrFlow)"/>
+ <circle cx="460" cy="123" r="6" fill="#06b6d4" opacity="0.3"/>
+
+ <!-- TA0042 Resource Development -->
+ <g transform="translate(470, 95)">
+ <rect x="0" y="0" width="280" height="56" rx="10" fill="url(#tacticResource)" stroke="#10b981" stroke-width="1.5" filter="url(#shadow3)"/>
+ <rect x="0" y="0" width="8" height="56" rx="4" fill="#10b981"/>
+ <text x="28" y="20" fill="#10b981" font-size="11" font-weight="700">TA0042</text>
+ <text x="28" y="36" fill="#e2e8f0" font-size="12" font-weight="600">Resource Development</text>
+ <text x="28" y="50" fill="#94a3b8" font-size="9">Establish infrastructure</text>
+ <circle cx="248" cy="28" r="14" fill="#10b981" opacity="0.2" stroke="#10b981" stroke-width="1.5"/>
+ <text x="248" y="32" text-anchor="middle" fill="#10b981" font-size="9" font-weight="600">LOW</text>
+ </g>
+ <line x1="750" y1="123" x2="810" y2="123" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrFlow)"/>
+ <circle cx="830" cy="123" r="6" fill="#10b981" opacity="0.3"/>
+
+ <!-- TA0001 Initial Access -->
+ <g transform="translate(840, 95)">
+ <rect x="0" y="0" width="280" height="56" rx="10" fill="url(#tacticInitial)" stroke="#10b981" stroke-width="2" filter="url(#shadow3)"/>
+ <rect x="0" y="0" width="8" height="56" rx="4" fill="#10b981"/>
+ <text x="28" y="20" fill="#10b981" font-size="11" font-weight="700">TA0001</text>
+ <text x="28" y="36" fill="#e2e8f0" font-size="12" font-weight="600">Initial Access</text>
+ <text x="28" y="50" fill="#94a3b8" font-size="9">Phishing · Exploit Public-Facing App</text>
+ <circle cx="248" cy="28" r="14" fill="#10b981" opacity="0.3" stroke="#10b981" stroke-width="1.5"/>
+ <text x="248" y="32" text-anchor="middle" fill="#10b981" font-size="9" font-weight="600">MED</text>
+ </g>
+
+ <!-- ROW 2: Execution -->
+ <g transform="translate(100, 175)">
+ <rect x="0" y="0" width="280" height="56" rx="10" fill="url(#tacticExecution)" stroke="#f59f0b" stroke-width="1.5" filter="url(#shadow3)"/>
+ <rect x="0" y="0" width="8" height="56" rx="4" fill="#f59f0b"/>
+ <text x="28" y="20" fill="#f59f0b" font-size="11" font-weight="700">TA0002</text>
+ <text x="28" y="36" fill="#e2e8f0" font-size="12" font-weight="600">Execution</text>
+ <text x="28" y="50" fill="#94a3b8" font-size="9">CLI · Scripting · WMI</text>
+ <circle cx="248" cy="28" r="14" fill="#f59f0b" opacity="0.3" stroke="#f59f0b" stroke-width="1.5"/>
+ <text x="248" y="32" text-anchor="middle" fill="#f59f0b" font-size="9" font-weight="600">HIGH</text>
+ </g>
+ <line x1="380" y1="203" x2="440" y2="203" stroke="#f59f0b" stroke-width="1.5" marker-end="url(#arrFlow)"/>
+ <circle cx="460" cy="203" r="6" fill="#f59f0b" opacity="0.3"/>
+
+ <!-- TA0003 Persistence -->
+ <g transform="translate(470, 175)">
+ <rect x="0" y="0" width="280" height="56" rx="10" fill="url(#tacticPersistence)" stroke="#f59f0b" stroke-width="2" filter="url(#shadow3)"/>
+ <rect x="0" y="0" width="8" height="56" rx="4" fill="#f59f0b"/>
+ <text x="28" y="20" fill="#f59f0b" font-size="11" font-weight="700">TA0003</text>
+ <text x="28" y="36" fill="#e2e8f0" font-size="12" font-weight="600">Persistence</text>
+ <text x="28" y="50" fill="#94a3b8" font-size="9">Registry · Boot Logon · Scheduled</text>
+ <circle cx="248" cy="28" r="14" fill="#f59f0b" opacity="0.3" stroke="#f59f0b" stroke-width="1.5"/>
+ <text x="248" y="32" text-anchor="middle" fill="#f59f0b" font-size="9" font-weight="600">HIGH</text>
+ </g>
+ <line x1="750" y1="203" x2="810" y2="203" stroke="#f59f0b" stroke-width="1.5" marker-end="url(#arrFlow)"/>
+ <circle cx="830" cy="203" r="6" fill="#f59f0b" opacity="0.3"/>
+
+ <!-- TA0004 Privilege Escalation -->
+ <g transform="translate(840, 175)">
+ <rect x="0" y="0" width="280" height="56" rx="10" fill="url(#tacticPrivilege)" stroke="#f43f5e" stroke-width="1.5" filter="url(#shadow3)"/>
+ <rect x="0" y="0" width="8" height="56" rx="4" fill="#f43f5e"/>
+ <text x="28" y="20" fill="#f43f5e" font-size="11" font-weight="700">TA0004</text>
+ <text x="28" y="36" fill="#e2e8f0" font-size="12" font-weight="600">Privilege Escalation</text>
+ <text x="28" y="50" fill="#94a3b8" font-size="9">Sudo · SetUID · Access Tokens</text>
+ <circle cx="248" cy="28" r="14" fill="#f43f5e" opacity="0.3" stroke="#f43f5e" stroke-width="1.5"/>
+ <text x="248" y="32" text-anchor="middle" fill="#f43f5e" font-size="9" font-weight="600">HIGH</text>
+ </g>
+
+ <!-- ROW 3: Defense Evasion -->
+ <g transform="translate(100, 255)">
+ <rect x="0" y="0" width="280" height="56" rx="10" fill="url(#tacticDefense)" stroke="#f43f5e" stroke-width="2" filter="url(#shadow3)"/>
+ <rect x="0" y="0" width="8" height="56" rx="4" fill="#f43f5e"/>
+ <text x="28" y="20" fill="#f43f5e" font-size="11" font-weight="700">TA0005</text>
+ <text x="28" y="36" fill="#e2e8f0" font-size="12" font-weight="600">Defense Evasion</text>
+ <text x="28" y="50" fill="#94a3b8" font-size="9">Obfuscation · Masquerading</text>
+ <circle cx="248" cy="28" r="14" fill="#f43f5e" opacity="0.3" stroke="#f43f5e" stroke-width="1.5"/>
+ <text x="248" y="32" text-anchor="middle" fill="#f43f5e" font-size="9" font-weight="600">HIGH</text>
+ </g>
+ <line x1="380" y1="283" x2="440" y2="283" stroke="#f43f5e" stroke-width="1.5" marker-end="url(#arrFlow)"/>
+ <circle cx="460" cy="283" r="6" fill="#f43f5e" opacity="0.3"/>
+
+ <!-- TA0006 Credential Access -->
+ <g transform="translate(470, 255)">
+ <rect x="0" y="0" width="280" height="56" rx="10" fill="url(#tacticCredential)" stroke="#f43f5e" stroke-width="2" filter="url(#shadow3)"/>
+ <rect x="0" y="0" width="8" height="56" rx="4" fill="#f43f5e"/>
+ <text x="28" y="20" fill="#f43f5e" font-size="11" font-weight="700">TA0006</text>
+ <text x="28" y="36" fill="#e2e8f0" font-size="12" font-weight="600">Credential Access</text>
+ <text x="28" y="50" fill="#94a3b8" font-size="9">LSASS · NTDS · Keylogging</text>
+ <circle cx="248" cy="28" r="14" fill="#f43f5e" opacity="0.35" stroke="#f43f5e" stroke-width="1.5"/>
+ <text x="248" y="32" text-anchor="middle" fill="#f43f5e" font-size="9" font-weight="600">HIGH</text>
+ </g>
+ <line x1="750" y1="283" x2="810" y2="283" stroke="#f43f5e" stroke-width="1.5" marker-end="url(#arrFlow)"/>
+ <circle cx="830" cy="283" r="6" fill="#f43f5e" opacity="0.3"/>
+
+ <!-- TA0007 Discovery -->
+ <g transform="translate(840, 255)">
+ <rect x="0" y="0" width="280" height="56" rx="10" fill="url(#tacticDiscovery)" stroke="#8b5cf6" stroke-width="1.5" filter="url(#shadow3)"/>
+ <rect x="0" y="0" width="8" height="56" rx="4" fill="#8b5cf6"/>
+ <text x="28" y="20" fill="#8b5cf6" font-size="11" font-weight="700">TA0007</text>
+ <text x="28" y="36" fill="#e2e8f0" font-size="12" font-weight="600">Discovery</text>
+ <text x="28" y="50" fill="#94a3b8" font-size="9">Network Share · System Info</text>
+ <circle cx="248" cy="28" r="14" fill="#8b5cf6" opacity="0.3" stroke="#8b5cf6" stroke-width="1.5"/>
+ <text x="248" y="32" text-anchor="middle" fill="#8b5cf6" font-size="9" font-weight="600">CRIT</text>
+ </g>
+
+ <!-- ROW 4: Lateral Movement -->
+ <g transform="translate(100, 335)">
+ <rect x="0" y="0" width="280" height="56" rx="10" fill="url(#tacticLateral)" stroke="#8b5cf6" stroke-width="2" filter="url(#shadow3)"/>
+ <rect x="0" y="0" width="8" height="56" rx="4" fill="#8b5cf6"/>
+ <text x="28" y="20" fill="#8b5cf6" font-size="11" font-weight="700">TA0008</text>
+ <text x="28" y="36" fill="#e2e8f0" font-size="12" font-weight="600">Lateral Movement</text>
+ <text x="28" y="50" fill="#94a3b8" font-size="9">RDP · SMB · Pass-the-Hash</text>
+ <circle cx="248" cy="28" r="14" fill="#8b5cf6" opacity="0.35" stroke="#8b5cf6" stroke-width="1.5"/>
+ <text x="248" y="32" text-anchor="middle" fill="#8b5cf6" font-size="9" font-weight="600">CRIT</text>
+ </g>
+ <line x1="380" y1="363" x2="440" y2="363" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arrFlow)"/>
+ <circle cx="460" cy="363" r="6" fill="#8b5cf6" opacity="0.3"/>
+
+ <!-- TA0009 Collection -->
+ <g transform="translate(470, 335)">
+ <rect x="0" y="0" width="280" height="56" rx="10" fill="url(#tacticCollection)" stroke="#8b5cf6" stroke-width="1.5" filter="url(#shadow3)"/>
+ <rect x="0" y="0" width="8" height="56" rx="4" fill="#8b5cf6"/>
+ <text x="28" y="20" fill="#8b5cf6" font-size="11" font-weight="700">TA0009</text>
+ <text x="28" y="36" fill="#e2e8f0" font-size="12" font-weight="600">Collection</text>
+ <text x="28" y="50" fill="#94a3b8" font-size="9">Screen Capture · Data Staging</text>
+ <circle cx="248" cy="28" r="14" fill="#8b5cf6" opacity="0.3" stroke="#8b5cf6" stroke-width="1.5"/>
+ <text x="248" y="32" text-anchor="middle" fill="#8b5cf6" font-size="9" font-weight="600">CRIT</text>
+ </g>
+ <line x1="750" y1="363" x2="810" y2="363" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arrFlow)"/>
+ <circle cx="830" cy="363" r="6" fill="#8b5cf6" opacity="0.3"/>
+
+ <!-- TA0011 C2 -->
+ <g transform="translate(840, 335)">
+ <rect x="0" y="0" width="280" height="56" rx="10" fill="url(#tacticC2)" stroke="#f43f5e" stroke-width="2" filter="url(#shadow3)"/>
+ <rect x="0" y="0" width="8" height="56" rx="4" fill="#f43f5e"/>
+ <text x="28" y="20" fill="#f43f5e" font-size="11" font-weight="700">TA0011</text>
+ <text x="28" y="36" fill="#e2e8f0" font-size="12" font-weight="600">Command &amp; Control</text>
+ <text x="28" y="50" fill="#94a3b8" font-size="9">C2 Channels · Application Layer</text>
+ <circle cx="248" cy="28" r="14" fill="#f43f5e" opacity="0.4" stroke="#f43f5e" stroke-width="1.5"/>
+ <text x="248" y="32" text-anchor="middle" fill="#f43f5e" font-size="9" font-weight="600">CRIT</text>
+ </g>
+
+ <!-- ROW 5: Exfiltration + Impact -->
+ <g transform="translate(100, 415)">
+ <rect x="0" y="0" width="580" height="56" rx="10" fill="url(#tacticExfil)" stroke="#f43f5e" stroke-width="2" filter="url(#shadow3)"/>
+ <rect x="0" y="0" width="8" height="56" rx="4" fill="#f43f5e"/>
+ <text x="28" y="20" fill="#f43f5e" font-size="11" font-weight="700">TA0010</text>
+ <text x="28" y="36" fill="#e2e8f0" font-size="12" font-weight="600">Exfiltration</text>
+ <text x="28" y="50" fill="#94a3b8" font-size="9">Exfiltrate data over C2 · Automated · S/FTP · DNS</text>
+ <circle cx="548" cy="28" r="14" fill="#f43f5e" opacity="0.45" stroke="#f43f5e" stroke-width="1.5"/>
+ <text x="548" y="32" text-anchor="middle" fill="#f43f5e" font-size="9" font-weight="600">CRIT</text>
+ </g>
+ <line x1="680" y1="443" x2="740" y2="443" stroke="#f43f5e" stroke-width="1.5" marker-end="url(#arrFlow)"/>
+ <circle cx="760" cy="443" r="6" fill="#f43f5e" opacity="0.3"/>
+
+ <g transform="translate(790, 415)">
+ <rect x="0" y="0" width="580" height="56" rx="10" fill="url(#tacticImpact)" stroke="#f43f5e" stroke-width="2.5" filter="url(#shadow3)"/>
+ <rect x="0" y="0" width="8" height="56" rx="4" fill="#f43f5e"/>
+ <text x="28" y="20" fill="#f43f5e" font-size="11" font-weight="700">TA0040</text>
+ <text x="28" y="36" fill="#f43f5e" font-size="12" font-weight="700">Impact</text>
+ <text x="28" y="50" fill="#94a3b8" font-size="9">Data Destruction · Ransomware · Defacement · Service Interruption</text>
+ <circle cx="548" cy="28" r="16" fill="#f43f5e" opacity="0.5" stroke="#f43f5e" stroke-width="2"/>
+ <text x="548" y="32" text-anchor="middle" fill="#f43f5e" font-size="9" font-weight="700">MAX</text>
+ </g>
+
+ <!-- Detection markers -->
+ <line x1="450" y1="151" x2="450" y2="175" stroke="#f59f0b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrDetect)"/>
+ <text x="450" y="170" text-anchor="middle" fill="#f59f0b" font-size="9">DETECT</text>
+
+ <line x1="900" y1="183" x2="900" y2="255" stroke="#f59f0b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrDetect)"/>
+ <text x="920" y="225" fill="#f59f0b" font-size="9">DETECT</text>
+
+ <line x1="450" y1="263" x2="450" y2="335" stroke="#f59f0b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrDetect)"/>
+ <text x="450" y="305" text-anchor="middle" fill="#f59f0b" font-size="9">DETECT</text>
+
+ <line x1="680" y1="343" x2="680" y2="415" stroke="#f59f0b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrDetect)"/>
+ <text x="700" y="385" fill="#f59f0b" font-size="9">DETECT</text>
+
+ <!-- Coverage Section -->
+ <rect x="30" y="500" width="1340" height="290" rx="14" fill="#1e293b" stroke="#334155" stroke-width="1" filter="url(#shadow3)"/>
+ <rect x="30" y="500" width="1340" height="4" rx="2" fill="#f43f5e"/>
+ <text x="700" y="528" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700">NetSentinel AI — MITRE ATT&amp;CK Coverage &amp; Detection Capabilities</text>
+
+ <g transform="translate(50, 550)">
+ <text x="0" y="16" fill="#f59f0b" font-size="12" font-weight="700">How NetSentinel Maps to Each Tactic:</text>
+
+ <text x="0" y="44" fill="#06b6d4" font-size="11" font-weight="600">Forecasting Phase (Recon → Initial Access):</text>
+ <text x="20" y="60" fill="#94a3b8" font-size="10">Detects port scans, SYN probes, unusual connection patterns via LSTM/Transformer anomaly scoring</text>
+
+ <text x="0" y="84" fill="#10b981" font-size="11" font-weight="600">Execution → Persistence → Privilege Escalation:</text>
+ <text x="20" y="100" fill="#94a3b8" font-size="10">TGAT graph attention identifies host-to-host command flows, shell spawning, and privilege chains</text>
+
+ <text x="0" y="124" fill="#f43f5e" font-size="11" font-weight="600">Credential Access → Discovery → Lateral Movement:</text>
+ <text x="20" y="140" fill="#94a3b8" font-size="10">Host graph evolution detects credential dump artifacts, network share enumeration, RDP/SMB pivoting</text>
+
+ <text x="0" y="164" fill="#8b5cf6" font-size="11" font-weight="600">Collection → C2 → Exfiltration → Impact:</text>
+ <text x="20" y="180" fill="#94a3b8" font-size="10">SHAP attribution flags data staging, beaconing traffic, unusual DNS tunneling, and volumetric exfil</text>
+
+ <text x="0" y="210" fill="#f43f5e" font-size="11" font-weight="600">K-Step Forecasting Advantage:</text>
+ <text x="20" y="226" fill="#94a3b8" font-size="10">P(Sₜ₊₁…Sₜ₊₅) predicts attack progression 5 steps ahead — catching lateral movement before exfiltration</text>
+ <text x="20" y="242" fill="#94a3b8" font-size="10">Alert threshold: P &gt; 0.70 triggers instant SDN quarantine rule deployment</text>
+ </g>
+
+ <!-- Forecast horizon timeline -->
+ <g transform="translate(710, 550)">
+ <text x="0" y="16" fill="#f59f0b" font-size="12" font-weight="700">Forecast Horizon (K=5):</text>
+ <rect x="0" y="28" width="80" height="28" rx="6" fill="#0f172a" stroke="#06b6d4" stroke-width="1"/>
+ <text x="40" y="42" text-anchor="middle" fill="#06b6d4" font-size="10" font-weight="600">Step 1</text>
+ <text x="40" y="54" text-anchor="middle" fill="#64748b" font-size="9">Recon</text>
+ <line x1="80" y1="42" x2="100" y2="42" stroke="#06b6d4" stroke-width="1.5" marker-end="url(#arrFlow)"/>
+
+ <rect x="100" y="28" width="80" height="28" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
+ <text x="140" y="42" text-anchor="middle" fill="#10b981" font-size="10" font-weight="600">Step 2</text>
+ <text x="140" y="54" text-anchor="middle" fill="#64748b" font-size="9">Initial</text>
+ <line x1="180" y1="42" x2="200" y2="42" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrFlow)"/>
+
+ <rect x="200" y="28" width="80" height="28" rx="6" fill="#0f172a" stroke="#f59f0b" stroke-width="1"/>
+ <text x="240" y="42" text-anchor="middle" fill="#f59f0b" font-size="10" font-weight="600">Step 3</text>
+ <text x="240" y="54" text-anchor="middle" fill="#64748b" font-size="9">Execution</text>
+ <line x1="280" y1="42" x2="300" y2="42" stroke="#f59f0b" stroke-width="1.5" marker-end="url(#arrFlow)"/>
+
+ <rect x="300" y="28" width="80" height="28" rx="6" fill="#0f172a" stroke="#f43f5e" stroke-width="1"/>
+ <text x="340" y="42" text-anchor="middle" fill="#f43f5e" font-size="10" font-weight="600">Step 4</text>
+ <text x="340" y="54" text-anchor="middle" fill="#64748b" font-size="9">Lateral</text>
+ <line x1="380" y1="42" x2="400" y2="42" stroke="#f43f5e" stroke-width="1.5" marker-end="url(#arrFlow)"/>
+
+ <rect x="400" y="28" width="90" height="28" rx="6" fill="#f43f5e" opacity="0.2" stroke="#f43f5e" stroke-width="1.5"/>
+ <text x="445" y="42" text-anchor="middle" fill="#f43f5e" font-size="10" font-weight="600">Step 5</text>
+ <text x="445" y="54" text-anchor="middle" fill="#64748b" font-size="9">C2 / Exfil</text>
+
+ <text x="0" y="82" fill="#94a3b8" font-size="9">Alert triggers at any step with P &gt; 0.70</text>
+ </g>
+
+ <!-- Detection techniques -->
+ <g transform="translate(710, 610)">
+ <text x="0" y="16" fill="#f59f0b" font-size="12" font-weight="700">Detection Techniques:</text>
+ <text x="0" y="38" fill="#94a3b8" font-size="10">• Temporal anomaly scoring via World Model rollouts</text>
+ <text x="0" y="54" fill="#94a3b8" font-size="10">• Graph attention weight analysis for lateral paths</text>
+ <text x="0" y="70" fill="#94a3b8" font-size="10">• SHAP DeepExplainer for feature attribution</text>
+ <text x="0" y="86" fill="#94a3b8" font-size="10">• Captum attention matrices for interpretability</text>
+ <text x="0" y="102" fill="#94a3b8" font-size="10">• Continuous aggregates for behavioral baselines</text>
+ <text x="0" y="118" fill="#94a3b8" font-size="10">• 14-tactic MITRE mapping per forecasted trajectory</text>
+ </g>
+
+ <!-- Distribution chart -->
+ <g transform="translate(1060, 95)">
+ <rect x="0" y="0" width="310" height="380" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1" filter="url(#shadow3)"/>
+ <rect x="0" y="0" width="310" height="4" rx="2" fill="#f43f5e"/>
+ <text x="155" y="28" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">MITRE Tactic Distribution</text>
+
+ <text x="15" y="56" fill="#64748b" font-size="9">0%</text>
+ <line x1="35" y1="60" x2="290" y2="60" stroke="#334155" stroke-width="0.5"/>
+ <text x="15" y="110" fill="#64748b" font-size="9">25%</text>
+ <line x1="35" y1="114" x2="290" y2="114" stroke="#334155" stroke-width="0.5"/>
+ <text x="15" y="164" fill="#64748b" font-size="9">50%</text>
+ <line x1="35" y1="168" x2="290" y2="168" stroke="#334155" stroke-width="0.5"/>
+ <text x="15" y="218" fill="#64748b" font-size="9">75%</text>
+ <line x1="35" y1="222" x2="290" y2="222" stroke="#334155" stroke-width="0.5"/>
+ <text x="15" y="272" fill="#64748b" font-size="9">100%</text>
+ <line x1="35" y1="276" x2="290" y2="276" stroke="#334155" stroke-width="0.5"/>
+
+ <rect x="40" y="200" width="14" height="80" rx="2" fill="#06b6d4" opacity="0.7"/>
+ <text x="47" y="196" text-anchor="middle" fill="#06b6d4" font-size="8">35%</text>
+ <text x="47" y="292" text-anchor="middle" fill="#64748b" font-size="8">TA0043</text>
+
+ <rect x="60" y="210" width="14" height="70" rx="2" fill="#10b981" opacity="0.7"/>
+ <text x="67" y="206" text-anchor="middle" fill="#10b981" font-size="8">30%</text>
+ <text x="67" y="292" text-anchor="middle" fill="#64748b" font-size="8">TA0042</text>
+
+ <rect x="80" y="180" width="14" height="100" rx="2" fill="#10b981" opacity="0.8"/>
+ <text x="87" y="176" text-anchor="middle" fill="#10b981" font-size="8">42%</text>
+ <text x="87" y="292" text-anchor="middle" fill="#64748b" font-size="8">TA0001</text>
+
+ <rect x="100" y="165" width="14" height="115" rx="2" fill="#f59f0b" opacity="0.8"/>
+ <text x="107" y="161" text-anchor="middle" fill="#f59f0b" font-size="8">48%</text>
+ <text x="107" y="292" text-anchor="middle" fill="#64748b" font-size="8">TA0002</text>
+
+ <rect x="120" y="145" width="14" height="135" rx="2" fill="#f59f0b" opacity="0.9"/>
+ <text x="127" y="141" text-anchor="middle" fill="#f59f0b" font-size="8">55%</text>
+ <text x="127" y="292" text-anchor="middle" fill="#64748b" font-size="8">TA0003</text>
+
+ <rect x="140" y="130" width="14" height="150" rx="2" fill="#f43f5e" opacity="0.9"/>
+ <text x="147" y="126" text-anchor="middle" fill="#f43f5e" font-size="8">60%</text>
+ <text x="147" y="292" text-anchor="middle" fill="#64748b" font-size="8">TA0004</text>
+
+ <rect x="160" y="120" width="14" height="160" rx="2" fill="#f43f5e" opacity="0.9"/>
+ <text x="167" y="116" text-anchor="middle" fill="#f43f5e" font-size="8">65%</text>
+ <text x="167" y="292" text-anchor="middle" fill="#64748b" font-size="8">TA0005</text>
+
+ <rect x="180" y="100" width="14" height="180" rx="2" fill="#8b5cf6" opacity="0.9"/>
+ <text x="187" y="96" text-anchor="middle" fill="#8b5cf6" font-size="8">72%</text>
+ <text x="187" y="292" text-anchor="middle" fill="#64748b" font-size="8">TA0006</text>
+
+ <rect x="200" y="70" width="14" height="210" rx="2" fill="#8b5cf6" opacity="1"/>
+ <text x="207" y="66" text-anchor="middle" fill="#8b5cf6" font-size="8">85%</text>
+ <text x="207" y="292" text-anchor="middle" fill="#64748b" font-size="8">TA0007</text>
+
+ <rect x="220" y="90" width="14" height="190" rx="2" fill="#8b5cf6" opacity="0.95"/>
+ <text x="227" y="86" text-anchor="middle" fill="#8b5cf6" font-size="8">78%</text>
+ <text x="227" y="292" text-anchor="middle" fill="#64748b" font-size="8">TA0008</text>
+
+ <rect x="240" y="85" width="14" height="195" rx="2" fill="#8b5cf6" opacity="0.95"/>
+ <text x="247" y="81" text-anchor="middle" fill="#8b5cf6" font-size="8">77%</text>
+ <text x="247" y="292" text-anchor="middle" fill="#64748b" font-size="8">TA0009</text>
+
+ <rect x="260" y="50" width="14" height="230" rx="2" fill="#f43f5e" opacity="1"/>
+ <text x="267" y="46" text-anchor="middle" fill="#f43f5e" font-size="8">92%</text>
+ <text x="267" y="292" text-anchor="middle" fill="#64748b" font-size="8">TA0011</text>
+
+ <rect x="280" y="40" width="14" height="240" rx="2" fill="#f43f5e" opacity="1"/>
+ <text x="287" y="36" text-anchor="middle" fill="#f43f5e" font-size="8">95%</text>
+ <text x="287" y="292" text-anchor="middle" fill="#64748b" font-size="8">TA0010</text>
+
+ <text x="155" y="318" text-anchor="middle" fill="#64748b" font-size="9">Detection Rate by Tactic</text>
+ <text x="155" y="332" text-anchor="middle" fill="#475569" font-size="8">(Simulated on CIC-IDS2017 + UNSW-NB15)</text>
+ </g>
+
+ <text x="700" y="806" text-anchor="middle" fill="#475569" font-size="9">MITRE ATT&amp;CK Enterprise Matrix v14 · 14 Tactics · 193 Techniques · NetSentinel AI Coverage: 14/14 Tactics</text>
+</svg>

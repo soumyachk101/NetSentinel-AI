@@ -1,0 +1,127 @@
+name: Release
+
+on:
+ push:
+ tags:
+ - "v*.*.*"
+ workflow_dispatch:
+
+permissions:
+ contents: write
+ packages: write
+ id-token: write
+
+jobs:
+ build-and-push:
+ name: Build and Push Docker Image
+ runs-on: ubuntu-latest
+ steps:
+ - uses: actions/checkout@v4
+
+ - name: Set up Docker Buildx
+ uses: docker/setup-buildx-action@v3
+
+ - name: Log in to Docker Hub
+ uses: docker/login-action@v3
+ with:
+ username: ${{ secrets.DOCKERHUB_USERNAME }}
+ password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+ - name: Extract metadata
+ id: meta
+ run: |
+ IMAGE_NAME=${{ secrets.DOCKERHUB_USERNAME }}/netsentinel-ai
+ VERSION=${GITHUB_REF#refs/tags/}
+ echo "image_name=$IMAGE_NAME" >> $GITHUB_OUTPUT
+ echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+ - name: Build and push API image
+ uses: docker/build-push-action@v5
+ with:
+ context: .
+ file: Dockerfile
+ push: true
+ tags: |
+ ${{ steps.meta.outputs.image_name }}:api-${{ steps.meta.outputs.version }}
+ ${{ steps.meta.outputs.image_name }}:api-latest
+ labels: |
+ org.opencontainers.image.title=NetSentinel API
+ org.opencontainers.image.description=NetSentinel AI API Server
+ org.opencontainers.image.version=${{ steps.meta.outputs.version }}
+
+ - name: Build and push Worker image
+ uses: docker/build-push-action@v5
+ with:
+ context: .
+ file: Dockerfile.worker
+ push: true
+ tags: |
+ ${{ steps.meta.outputs.image_name }}:worker-${{ steps.meta.outputs.version }}
+ ${{ steps.meta.outputs.image_name }}:worker-latest
+
+ - name: Build and push Dashboard image
+ uses: docker/build-push-action@v5
+ with:
+ context: .
+ file: Dockerfile.dashboard
+ push: true
+ tags: |
+ ${{ steps.meta.outputs.image_name }}:dashboard-${{ steps.meta.outputs.version }}
+ ${{ steps.meta.outputs.image_name }}:dashboard-latest
+
+ create-github-release:
+ name: Create GitHub Release
+ runs-on: ubuntu-latest
+ needs: build-and-push
+ steps:
+ - uses: actions/checkout@v4
+ - name: Create Release
+ uses: softprops/action-gh-release@v1
+ with:
+ tag_name: ${{ github.ref_name }}
+ name: NetSentinel AI ${{ github.ref_name }}
+ body: |
+ ## NetSentinel AI — Release ${{ github.ref_name }}
+
+ ### Changes
+ See [CHANGELOG.md](https://github.com/netsentinel-ai/netsentinel-ai/blob/main/CHANGELOG.md) for details.
+
+ ### Quick Start
+ ```bash
+ git clone https://github.com/netsentinel-ai/netsentinel-ai.git
+ cd netsentinel-ai
+ cp .env.example .env
+ docker compose up --build
+ ```
+
+ ### Docker Images
+ - `netsentinel-ai/api:${{ github.ref_name }}`
+ - `netsentinel-ai/worker:${{ github.ref_name }}`
+ - `netsentinel-ai/dashboard:${{ github.ref_name }}`
+ generate_release_notes: true
+ draft: false
+ prerelease: ${{ contains(github.ref_name, '-alpha') || contains(github.ref_name, '-beta') }}
+ env:
+ GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+ benchmark:
+ name: Run Benchmark on Release
+ runs-on: ubuntu-latest
+ needs: build-and-push
+ steps:
+ - uses: actions/checkout@v4
+ - uses: actions/setup-python@v5
+ with:
+ python-version: "3.11"
+ cache: "pip"
+ - run: pip install -r requirements.txt -r requirements-dev.txt
+ - name: Run benchmark
+ run: python scripts/benchmark.py
+ - name: Upload benchmark results
+ uses: actions/upload-artifact@v4
+ with:
+ name: benchmark-report-${{ github.ref_name }}
+ path: |
+ scripts/benchmark_report.html
+ scripts/benchmark_report.json
+ retention-days: 30

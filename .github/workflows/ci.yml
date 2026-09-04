@@ -1,0 +1,105 @@
+name: CI
+
+on:
+ push:
+ branches: [main, develop]
+ pull_request:
+ branches: [main, develop]
+
+env:
+ PYTHON_VERSION: "3.11"
+ DATABASE_URL: postgresql://test:test@localhost:5432/test_netsentinel
+ REDIS_URL: redis://localhost:6379/1
+
+jobs:
+ lint:
+ name: Lint
+ runs-on: ubuntu-latest
+ steps:
+ - uses: actions/checkout@v4
+ - uses: actions/setup-python@v5
+ with:
+ python-version: ${{ env.PYTHON_VERSION }}
+ cache: "pip"
+ - run: pip install flake8 flake8-bugbear
+ - run: flake8 services/ api/ training/ scripts/ tests/ --max-line-length=100 --extend-ignore=E501,W503 --statistics
+
+ typecheck:
+ name: Type Check
+ runs-on: ubuntu-latest
+ steps:
+ - uses: actions/checkout@v4
+ - uses: actions/setup-python@v5
+ with:
+ python-version: ${{ env.PYTHON_VERSION }}
+ cache: "pip"
+ - run: pip install mypy
+ - run: pip install -r requirements.txt
+ - run: mypy services/ api/ training/ --ignore-missing-imports --no-error-summary || true
+
+ test:
+ name: Test Suite
+ runs-on: ubuntu-latest
+ services:
+ postgres:
+ image: timescale/timescaledb:latest-pg15
+ env:
+ POSTGRES_USER: test
+ POSTGRES_PASSWORD: test
+ POSTGRES_DB: test_netsentinel
+ ports:
+ - 5432:5432
+ options: >-
+ --health-cmd pg_isready -U test -d test_netsentinel
+ --health-interval 10s
+ --health-timeout 5s
+ --health-retries 5
+ redis:
+ image: redis:7-alpine
+ ports:
+ - 6379:6379
+ options: >-
+ --health-cmd "redis-cli ping"
+ --health-interval 10s
+ --health-timeout 5s
+ --health-retries 5
+ steps:
+ - uses: actions/checkout@v4
+ - uses: actions/setup-python@v5
+ with:
+ python-version: ${{ env.PYTHON_VERSION }}
+ cache: "pip"
+ - run: pip install -r requirements.txt -r requirements-dev.txt
+ - run: pip install pytest pytest-cov pytest-asyncio pytest-mock
+ - name: Create upload directories
+ run: mkdir -p uploads/raw uploads/processed uploads/results logs
+ - name: Run unit tests (no DB)
+ run: pytest tests/ -v --cov=services --cov=api --cov=training --cov-report=xml -k "not integration"
+ - name: Run integration tests
+ run: pytest tests/test_integration.py -v
+ env:
+ DATABASE_URL: ${{ env.DATABASE_URL }}
+ REDIS_URL: ${{ env.REDIS_URL }}
+
+ docker:
+ name: Docker Build
+ runs-on: ubuntu-latest
+ steps:
+ - uses: actions/checkout@v4
+ - run: docker compose build
+ - run: docker compose config --quiet
+ - run: docker compose ps
+
+ security:
+ name: Security Scan
+ runs-on: ubuntu-latest
+ steps:
+ - uses: actions/checkout@v4
+ - uses: actions/setup-python@v5
+ with:
+ python-version: ${{ env.PYTHON_VERSION }}
+ cache: "pip"
+ - name: Install safety
+ run: pip install safety
+ - name: Check dependencies for known vulnerabilities
+ run: safety check -r requirements.txt --ignore 70612 --ignore 70974 || true
