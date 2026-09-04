@@ -31,7 +31,8 @@
  <a href="#performance">Performance</a> •
  <a href="#testing">Testing</a> •
  <a href="#contributing">Contributing</a> •
- <a href="#documentation">Docs</a>
+ <a href="#interactive-visualizations">Visualizations</a> •
+ <a href="#documentation-index">Docs</a>
 </p>
 
 ---
@@ -123,6 +124,19 @@ NetSentinel AI operates in **5 sequential phases**, each building on the previou
 
 **Key Insight**: NetSentinel doesn't just classify the current state — it simulates the future. By predicting where the attack is headed, SOC teams gain precious time (minutes to hours) to intervene before damage occurs.
 
+<p align="center">
+  <a href="assets/diagrams.html">
+    <img src="assets/data-flow-premium.svg" alt="NetSentinel AI End-to-End Data Flow Pipeline" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <b>[ 🌐 <a href="assets/diagrams.html">Open Interactive Mechanism Diagrams</a> ]</b> &nbsp;|&nbsp;
+  <b>[ 🎨 <a href="assets/data-flow-premium.svg">Premium SVG</a> ]</b> &nbsp;|&nbsp;
+  <b>[ 📐 <a href="assets/data-flow-diagram.svg">Raw Vector SVG</a> ]</b> &nbsp;|&nbsp;
+  <b>[ 🖼️ <a href="assets/data-flow-diagram.png">High-Res PNG</a> ]</b>
+</p>
+
 ---
 
 ## Feature Breakdown
@@ -205,7 +219,16 @@ Host Nodes (H₁…Hₙ) → TGAT Attention (time-decay)
 - Detects lateral movement through graph attention weight analysis.
 
 <p align="center">
- <b>[ 📐 <a href="assets/model-architecture-diagram.png">View Full Model Architecture Diagram</a> ]</b>
+  <a href="assets/diagrams.html">
+    <img src="assets/model-architecture-premium.svg" alt="NetSentinel AI Model Ensemble Architecture" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <b>[ 🌐 <a href="assets/diagrams.html">Open Interactive Mechanism Diagrams</a> ]</b> &nbsp;|&nbsp;
+  <b>[ 🎨 <a href="assets/model-architecture-premium.svg">Premium SVG</a> ]</b> &nbsp;|&nbsp;
+  <b>[ 📐 <a href="assets/model-architecture-diagram.svg">Raw Vector SVG</a> ]</b> &nbsp;|&nbsp;
+  <b>[ 🖼️ <a href="assets/model-architecture-diagram.png">High-Res PNG</a> ]</b>
 </p>
 
 ---
@@ -234,7 +257,16 @@ NetSentinel AI maps forecasted attack trajectories across all **14 MITRE ATT&CK 
 **K-Step Forecasting Advantage**: NetSentinel predicts attack progression 5 steps ahead, catching lateral movement before exfiltration occurs. Alert threshold at P > 0.70 triggers instant SDN quarantine rule deployment.
 
 <p align="center">
- <b>[ 📐 <a href="assets/mitre-killchain-diagram.png">View Full MITRE Kill Chain Diagram</a> ]</b>
+  <a href="assets/diagrams.html">
+    <img src="assets/mitre-killchain-premium.svg" alt="NetSentinel AI MITRE Kill Chain Mapping" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <b>[ 🌐 <a href="assets/diagrams.html">Open Interactive Mechanism Diagrams</a> ]</b> &nbsp;|&nbsp;
+  <b>[ 🎨 <a href="assets/mitre-killchain-premium.svg">Premium SVG</a> ]</b> &nbsp;|&nbsp;
+  <b>[ 📐 <a href="assets/mitre-killchain-diagram.svg">Raw Vector SVG</a> ]</b> &nbsp;|&nbsp;
+  <b>[ 🖼️ <a href="assets/mitre-killchain-diagram.png">High-Res PNG</a> ]</b>
 </p>
 
 ---
@@ -473,16 +505,17 @@ See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for our community standards.
 The following system architecture diagram details the modular components across the telemetry ingest layer, Celery/Redis async queue, PyTorch Geometric World Model engine, FastAPI gateway, and SOC Command Center:
 
 <p align="center">
- <a href="assets/system-architecture.html">
- <img src="assets/system-architecture.png" alt="NetSentinel AI System Architecture" width="100%" />
- </a>
+  <a href="assets/system-architecture.html">
+    <img src="assets/system-architecture-premium.svg" alt="NetSentinel AI System Architecture" width="100%" />
+  </a>
 </p>
 
 <p align="center">
- <b>[ 🌐 <a href="assets/system-architecture.html">Open Interactive Architecture Canvas</a> ]</b> &nbsp;|&nbsp;
- <b>[ 🎨 <a href="assets/system-architecture-premium.svg">Premium SVG</a> ]</b> &nbsp;|&nbsp;
- <b>[ 📐 <a href="assets/system-architecture.svg">Raw Vector SVG</a> ]</b> &nbsp;|&nbsp;
- <b>[ 🔧 <a href="assets/diagrams.html">Mechanism Diagrams</a> ]</b>
+  <b>[ 🌐 <a href="assets/system-architecture.html">Open Interactive Architecture Canvas</a> ]</b> &nbsp;|&nbsp;
+  <b>[ 🎨 <a href="assets/system-architecture-premium.svg">Premium SVG</a> ]</b> &nbsp;|&nbsp;
+  <b>[ 📐 <a href="assets/system-architecture.svg">Raw Vector SVG</a> ]</b> &nbsp;|&nbsp;
+  <b>[ 🖼️ <a href="assets/system-architecture.png">High-Res PNG</a> ]</b> &nbsp;|&nbsp;
+  <b>[ 🔧 <a href="assets/diagrams.html">Mechanism Diagrams</a> ]</b>
 </p>
 
 > 💡 **Interactive Canvas Features:** Full desktop reader mode, pan/zoom, dark/light theme switching, guided views, relation highlighting, and WebM/PNG exports.
@@ -499,15 +532,16 @@ The following system architecture diagram details the modular components across 
 The end-to-end operational pipeline from raw PCAP/NetFlow ingestion to proactive firewall/ACL quarantine:
 
 <p align="center">
- <a href="assets/attack-forecasting-flow.html">
- <img src="assets/attack-forecasting-flow.png" alt="NetSentinel AI Attack Forecasting Flow" width="100%" />
- </a>
+  <a href="assets/attack-forecasting-flow.html">
+    <img src="assets/attack-forecasting-flow-premium.svg" alt="NetSentinel AI Attack Forecasting Flow" width="100%" />
+  </a>
 </p>
 
 <p align="center">
- <b>[ 🌐 <a href="assets/attack-forecasting-flow.html">Open Interactive Workflow Canvas</a> ]</b> &nbsp;|&nbsp;
- <b>[ 🎨 <a href="assets/attack-forecasting-flow-premium.svg">Premium SVG</a> ]</b> &nbsp;|&nbsp;
- <b>[ 📐 <a href="assets/attack-forecasting-flow.svg">Raw Vector SVG</a> ]</b>
+  <b>[ 🌐 <a href="assets/attack-forecasting-flow.html">Open Interactive Workflow Canvas</a> ]</b> &nbsp;|&nbsp;
+  <b>[ 🎨 <a href="assets/attack-forecasting-flow-premium.svg">Premium SVG</a> ]</b> &nbsp;|&nbsp;
+  <b>[ 📐 <a href="assets/attack-forecasting-flow.svg">Raw Vector SVG</a> ]</b> &nbsp;|&nbsp;
+  <b>[ 🖼️ <a href="assets/attack-forecasting-flow.png">High-Res PNG</a> ]</b>
 </p>
 
 > 💡 **Interactive Canvas Features:** Swimlane isolation, phase highlights, and step-by-step state verification.
@@ -525,15 +559,16 @@ The end-to-end operational pipeline from raw PCAP/NetFlow ingestion to proactive
 The exact message exchange protocol between SOC analysts, FastAPI gateway, Celery task broker, the World Model simulator, and TimescaleDB:
 
 <p align="center">
- <a href="assets/inference-sequence.html">
- <img src="assets/inference-sequence.png" alt="NetSentinel AI Inference Sequence" width="100%" />
- </a>
+  <a href="assets/inference-sequence.html">
+    <img src="assets/inference-sequence-premium.svg" alt="NetSentinel AI Inference Sequence" width="100%" />
+  </a>
 </p>
 
 <p align="center">
- <b>[ 🌐 <a href="assets/inference-sequence.html">Open Interactive Sequence Canvas</a> ]</b> &nbsp;|&nbsp;
- <b>[ 🎨 <a href="assets/inference-sequence-premium.svg">Premium SVG</a> ]</b> &nbsp;|&nbsp;
- <b>[ 📐 <a href="assets/inference-sequence.svg">Raw Vector SVG</a> ]</b>
+  <b>[ 🌐 <a href="assets/inference-sequence.html">Open Interactive Sequence Canvas</a> ]</b> &nbsp;|&nbsp;
+  <b>[ 🎨 <a href="assets/inference-sequence-premium.svg">Premium SVG</a> ]</b> &nbsp;|&nbsp;
+  <b>[ 📐 <a href="assets/inference-sequence.svg">Raw Vector SVG</a> ]</b> &nbsp;|&nbsp;
+  <b>[ 🖼️ <a href="assets/inference-sequence.png">High-Res PNG</a> ]</b>
 </p>
 
 > 💡 **Interactive Canvas Features:** Timeline scrubbing, message tracing, and asynchronous activation inspection.
@@ -549,9 +584,9 @@ All system diagrams are compiled using the **Archify** engine with zero external
 | **System Architecture** | Component Topology | [Interactive HTML](assets/system-architecture.html) | [system-architecture.png](assets/system-architecture.png) | [system-architecture.svg](assets/system-architecture.svg) | [system-architecture-premium.svg](assets/system-architecture-premium.svg) |
 | **Attack Forecasting** | End-to-End Pipeline | [Interactive HTML](assets/attack-forecasting-flow.html) | [attack-forecasting-flow.png](assets/attack-forecasting-flow.png) | [attack-forecasting-flow.svg](assets/attack-forecasting-flow.svg) | [attack-forecasting-flow-premium.svg](assets/attack-forecasting-flow-premium.svg) |
 | **Inference Sequence** | API & Async Protocol | [Interactive HTML](assets/inference-sequence.html) | [inference-sequence.png](assets/inference-sequence.png) | [inference-sequence.svg](assets/inference-sequence.svg) | [inference-sequence-premium.svg](assets/inference-sequence-premium.svg) |
-| **Data Flow** | End-to-End Pipeline | — | — | [data-flow-diagram.svg](assets/data-flow-diagram.svg) | [data-flow-premium.svg](assets/data-flow-premium.svg) |
-| **Model Architecture** | ML Architecture | — | — | [model-architecture-diagram.svg](assets/model-architecture-diagram.png) | [model-architecture-premium.svg](assets/model-architecture-premium.svg) |
-| **MITRE Kill Chain** | Attack Progression | — | — | [mitre-killchain-diagram.svg](assets/mitre-killchain-diagram.svg) | [mitre-killchain-premium.svg](assets/mitre-killchain-premium.svg) |
+| **Data Flow** | End-to-End Pipeline | [Mechanism Diagrams](assets/diagrams.html) | [data-flow-diagram.png](assets/data-flow-diagram.png) | [data-flow-diagram.svg](assets/data-flow-diagram.svg) | [data-flow-premium.svg](assets/data-flow-premium.svg) |
+| **Model Architecture** | ML Architecture | [Mechanism Diagrams](assets/diagrams.html) | [model-architecture-diagram.png](assets/model-architecture-diagram.png) | [model-architecture-diagram.svg](assets/model-architecture-diagram.svg) | [model-architecture-premium.svg](assets/model-architecture-premium.svg) |
+| **MITRE Kill Chain** | Attack Progression | [Mechanism Diagrams](assets/diagrams.html) | [mitre-killchain-diagram.png](assets/mitre-killchain-diagram.png) | [mitre-killchain-diagram.svg](assets/mitre-killchain-diagram.svg) | [mitre-killchain-premium.svg](assets/mitre-killchain-premium.svg) |
 
 ---
 
