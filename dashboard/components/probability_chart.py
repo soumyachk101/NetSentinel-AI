@@ -3,7 +3,19 @@
 import plotly.graph_objects as go
 import streamlit as st
 
-from dashboard.config import BACKGROUND, CHART_COLORS, CRITICAL_RED, SAFE_GREEN, SURFACE, TEXT_MUTED, TEXT_PRIMARY, THREAT_ORANGE, WARNING_YELLOW, THREAT_THRESHOLDS
+from dashboard.config import (
+    BACKGROUND,
+    CHART_COLORS,
+    CRITICAL_RED,
+    SAFE_GREEN,
+    SURFACE,
+    TEXT_MUTED,
+    TEXT_PRIMARY,
+    TEXT_SECONDARY,
+    THREAT_ORANGE,
+    WARNING_YELLOW,
+    THREAT_THRESHOLDS,
+)
 
 
 def render_probability_timeline(timeline: list) -> None:

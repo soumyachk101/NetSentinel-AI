@@ -80,7 +80,7 @@ services:
  - netsentinel
  restart: unless-stopped
 
- # ---- Streamlit Dashboard ----
+ # ---- Streamlit Dashboard (legacy) ----
  dashboard:
  build:
  context: .
@@ -92,6 +92,21 @@ services:
  <<: *db-env
  volumes:
  - ./logs:/app/logs
+ depends_on:
+ - api
+ networks:
+ - netsentinel
+ restart: unless-stopped
+
+ # ---- Next.js React Frontend ----
+ frontend:
+ build:
+ context: .
+ dockerfile: Dockerfile.frontend
+ ports:
+ - "3000:3000"
+ environment:
+ NEXT_PUBLIC_API_URL: http://localhost:8000
  depends_on:
  - api
  networks:

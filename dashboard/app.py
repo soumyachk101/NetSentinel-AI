@@ -8,8 +8,10 @@ import sys
 
 import streamlit as st
 
-# Ensure dashboard package is importable
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# Ensure project root is in sys.path so dashboard and configs are importable
+project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
 
 from dashboard.config import (
  LAYOUT,
@@ -35,8 +37,6 @@ st.set_page_config(
 )
 
 # ---- CSS Injection ----
-inject_css()
-
 # ---- Session State Initialization ----
 _defaults = {
     "current_page": "analyze",
@@ -47,32 +47,6 @@ _defaults = {
     "demo_mode": True,
     "processing": False,
 }
-
-for key, default in _defaults.items():
-    if key not in st.session_state:
-        st.session_state[key] = default
-
-# ---- Sidebar Navigation ----
-with st.sidebar:
-    _render_sidebar()
-
-# ---- Page Routing ----
-page = st.session_state.get("current_page", "analyze")
-
-if page == "analyze":
-    from dashboard.pages.analyze import render as render_analyze
-    render_analyze()
-elif page == "history":
-    from dashboard.pages.history import render as render_history
-    render_history()
-elif page == "explain":
-    from dashboard.pages.explain import render as render_explain
-    render_explain()
-elif page == "about":
-    from dashboard.pages.about import render as render_about
-    render_about()
-else:
-    st.error(f"Unknown page: {page}")
 
 
 def _render_sidebar() -> None:
@@ -151,3 +125,33 @@ def _render_sidebar() -> None:
         st.rerun()
 
     st.markdown("</div>", unsafe_allow_html=True)
+
+
+# ---- Initialize and Run ----
+inject_css()
+
+for key, default in _defaults.items():
+    if key not in st.session_state:
+        st.session_state[key] = default
+
+# ---- Sidebar Navigation ----
+with st.sidebar:
+    _render_sidebar()
+
+# ---- Page Routing ----
+page = st.session_state.get("current_page", "analyze")
+
+if page == "analyze":
+    from dashboard.pages.analyze import render as render_analyze
+    render_analyze()
+elif page == "history":
+    from dashboard.pages.history import render as render_history
+    render_history()
+elif page == "explain":
+    from dashboard.pages.explain import render as render_explain
+    render_explain()
+elif page == "about":
+    from dashboard.pages.about import render as render_about
+    render_about()
+else:
+    st.error(f"Unknown page: {page}")
