@@ -16,6 +16,8 @@ import {
 	ChevronDownIcon,
 	ArrowRightIcon,
 	RefreshCwIcon,
+	MenuIcon,
+	XIcon,
 } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 
@@ -32,7 +34,7 @@ const FORECAST_STEPS = [
 		leadTime: "T - 18m 40s",
 		entropy: "0.22",
 		nextState: "Port Sweep → SYN Probe Burst",
-		desc: "Adversary initiates asynchronous TCP SYN sweep across /24 CIDR block searching for open port 80/443/22.",
+		desc: "Adversary initiates asynchronous TCP SYN sweep across /24 CIDR block searching for open ports 80/443/22.",
 		latentVector: [0.12, 0.45, 0.88, 0.05, 0.19, 0.72, 0.33, 0.11, 0.94, 0.28, 0.61, 0.04, 0.52, 0.81, 0.15, 0.39],
 	},
 	{
@@ -257,19 +259,6 @@ export default function HomePage() {
 
 	const v1Ref = useRef<HTMLVideoElement>(null);
 	const v2Ref = useRef<HTMLVideoElement>(null);
-	const probeRef = useRef<HTMLDivElement>(null);
-
-	// Sync body class for mobile nav
-	useEffect(() => {
-		if (mobileMenuOpen) {
-			document.body.classList.add("nav-open");
-		} else {
-			document.body.classList.remove("nav-open");
-		}
-		return () => {
-			document.body.classList.remove("nav-open");
-		};
-	}, [mobileMenuOpen]);
 
 	// Video playback synchronization
 	useEffect(() => {
@@ -301,16 +290,14 @@ export default function HomePage() {
 		setActiveSimPreset(preset);
 		setTimeout(() => {
 			setSimulating(false);
-		}, 450);
+		}, 400);
 	};
 
 	const currentStep = FORECAST_STEPS[activeForecastStep];
 	const currentFeatureGroup = FEATURE_GROUPS.find((g) => g.id === activeFeatureTab) || FEATURE_GROUPS[0];
 
 	return (
-		<div className="screen">
-			<div className="probe" ref={probeRef} id="probe" />
-
+		<div className="relative min-h-screen bg-black text-white font-['Space_Grotesk',sans-serif] selection:bg-[#c81b1c] selection:text-white">
 			{/* SVG Color Grading Filter Definitions */}
 			<svg className="svgdefs" aria-hidden="true">
 				<defs>
@@ -351,32 +338,18 @@ export default function HomePage() {
 			</svg>
 
 			{/* ══════════════════════════════════════════════════════════
-			    STAGE HERO SECTION (Exact pixel-faithful reference stage)
+			    TOP NAVBAR (Fixed/Sticky Blur Navigation)
 			    ══════════════════════════════════════════════════════════ */}
-			<section className="stage-hero-screen" id="overview">
-				{/* Layer 1: Primary Graded Plate */}
-				<div className="bg">
-					<video ref={v1Ref} autoPlay muted loop playsInline preload="auto" src={VIDEO_URL} />
-				</div>
-
-				{/* Layer 2: Second Graded Lift Pass */}
-				<div className="bg2">
-					<video ref={v2Ref} autoPlay muted loop playsInline preload="auto" src={VIDEO_URL} />
-				</div>
-
-				{/* Layer 3: Responsive Scrim */}
-				<div className="scrim" />
-
-				{/* Layer 4: Stage UI Frame */}
-				<div className="stage-frame">
-					{/* Header */}
-					<header className="stage-header">
-						<Link href="/" className="logo-wrap" title="NetSentinel AI">
+			<header className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/80 backdrop-blur-md">
+				<div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+					{/* Brand Logo */}
+					<Link href="/" className="flex items-center gap-3 group">
+						<div className="w-9 h-9 flex items-center justify-center border border-white/20 bg-black group-hover:border-[#c81b1c] transition-colors">
 							<svg
-								className="logo-svg"
+								className="w-5 h-5 text-white group-hover:text-[#c81b1c] transition-colors"
 								viewBox="0 0 46 46"
 								fill="none"
-								stroke="#fff"
+								stroke="currentColor"
 								strokeWidth="3"
 								strokeLinecap="square"
 								strokeLinejoin="miter"
@@ -386,172 +359,249 @@ export default function HomePage() {
 								<g transform="rotate(180 23 23)"><path d="M23 0V19.5"/><path d="M14 10.2L23 19.2L32 10.2"/></g>
 								<g transform="rotate(270 23 23)"><path d="M23 0V19.5"/><path d="M14 10.2L23 19.2L32 10.2"/></g>
 							</svg>
+						</div>
+						<div className="flex flex-col">
+							<div className="flex items-center gap-2">
+								<span className="text-base font-bold tracking-tight text-white uppercase">
+									NetSentinel
+								</span>
+								<span className="font-mono text-[9px] px-1 py-0.2 bg-[#c81b1c] text-white tracking-widest font-bold">
+									AI
+								</span>
+							</div>
+							<span className="font-mono text-[10px] tracking-[0.2em] text-zinc-400 uppercase">
+								SOC Command
+							</span>
+						</div>
+					</Link>
+
+					{/* Desktop Navigation Links */}
+					<nav className="hidden lg:flex items-center gap-1 font-mono text-xs">
+						{[
+							{ href: "#overview", label: "Overview" },
+							{ href: "#forecasting", label: "Forecasting" },
+							{ href: "#pipeline", label: "Pipeline" },
+							{ href: "#mitre", label: "Kill Chain" },
+							{ href: "#xai", label: "XAI Engine" },
+							{ href: "#sandbox", label: "Sandbox" },
+						].map((item) => (
+							<a
+								key={item.href}
+								href={item.href}
+								className="px-3.5 py-2 text-zinc-300 hover:text-white hover:bg-white/[0.04] transition-colors uppercase tracking-wider"
+							>
+								{item.label}
+							</a>
+						))}
+					</nav>
+
+					{/* Action Buttons */}
+					<div className="flex items-center gap-3">
+						<Link
+							href="/analyze"
+							className="px-5 py-2.5 bg-[#c81b1c] hover:bg-[#b01617] text-white font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all shadow-[0_0_15px_rgba(200,27,28,0.35)]"
+						>
+							<span>Launch Console</span>
+							<ArrowRightIcon size={14} />
 						</Link>
 
-						<nav className="main-nav" aria-label="Main Navigation">
-							<Link href="#overview" className="stage-nav-link">Overview</Link>
-							<Link href="#forecasting" className="stage-nav-link">Forecasting</Link>
-							<Link href="#pipeline" className="stage-nav-link">Pipeline</Link>
-							<Link href="#mitre" className="stage-nav-link">Kill Chain</Link>
-							<Link href="#xai" className="stage-nav-link">XAI Engine</Link>
-							<Link href="#sandbox" className="stage-nav-link">Sandbox</Link>
-							<Link href="/analyze" className="stage-nav-link">Console</Link>
-						</nav>
-
+						{/* Mobile Hamburger */}
 						<button
 							type="button"
-							className="burger-btn"
-							aria-label="Open menu"
+							className="lg:hidden p-2 text-zinc-400 hover:text-white border border-white/10"
 							onClick={() => setMobileMenuOpen((prev) => !prev)}
+							aria-label="Toggle navigation"
 						>
-							<span className="b-bar b1" />
-							<span className="b-bar b2" />
-							<span className="b-bar b3" />
+							{mobileMenuOpen ? <XIcon size={20} /> : <MenuIcon size={20} />}
 						</button>
+					</div>
+				</div>
 
-						<Link href="/analyze" className="stage-btn stage-btn-top" aria-label="Launch Console">
-							<span>Launch Console</span>
-							<svg className="stage-btn-arrow" viewBox="0 0 21.5 18">
-								<path d="M0 9H20.1" />
-								<path d="M12.1 1L20.1 9L12.1 17" />
-							</svg>
-						</Link>
-					</header>
+				{/* Mobile Drawer */}
+				{mobileMenuOpen && (
+					<div className="lg:hidden border-t border-white/10 bg-black/95 p-6 space-y-4 font-mono text-xs">
+						<div className="flex flex-col space-y-2">
+							<a href="#overview" onClick={() => setMobileMenuOpen(false)} className="py-2 text-zinc-300 hover:text-white uppercase tracking-wider">
+								01 // Overview
+							</a>
+							<a href="#forecasting" onClick={() => setMobileMenuOpen(false)} className="py-2 text-zinc-300 hover:text-white uppercase tracking-wider">
+								02 // World Models Forecasting
+							</a>
+							<a href="#pipeline" onClick={() => setMobileMenuOpen(false)} className="py-2 text-zinc-300 hover:text-white uppercase tracking-wider">
+								03 // 46-Feature Ingestion Pipeline
+							</a>
+							<a href="#mitre" onClick={() => setMobileMenuOpen(false)} className="py-2 text-zinc-300 hover:text-white uppercase tracking-wider">
+								04 // MITRE ATT&CK Matrix
+							</a>
+							<a href="#xai" onClick={() => setMobileMenuOpen(false)} className="py-2 text-zinc-300 hover:text-white uppercase tracking-wider">
+								05 // Explainable AI (XAI)
+							</a>
+							<a href="#sandbox" onClick={() => setMobileMenuOpen(false)} className="py-2 text-zinc-300 hover:text-white uppercase tracking-wider">
+								06 // Live Simulator Sandbox
+							</a>
+						</div>
+						<div className="pt-4 border-t border-white/10">
+							<Link
+								href="/analyze"
+								onClick={() => setMobileMenuOpen(false)}
+								className="block w-full py-3 text-center bg-[#c81b1c] text-white font-bold uppercase tracking-wider"
+							>
+								Open Threat Console →
+							</Link>
+						</div>
+					</div>
+				)}
+			</header>
 
-					<div className="sp-a" />
+			{/* ══════════════════════════════════════════════════════════
+			    HERO SECTION (High-Impact Cybernetic Stage)
+			    ══════════════════════════════════════════════════════════ */}
+			<section id="overview" className="relative min-h-[calc(100vh-80px)] flex flex-col justify-between overflow-hidden">
+				{/* Background Video Atmosphere (Right-Aligned Plate with Grade Filters) */}
+				<div className="stage-video-backdrop">
+					<video
+						ref={v1Ref}
+						autoPlay
+						muted
+						loop
+						playsInline
+						preload="auto"
+						src={VIDEO_URL}
+						className="stage-video-layer v1"
+					/>
+					<video
+						ref={v2Ref}
+						autoPlay
+						muted
+						loop
+						playsInline
+						preload="auto"
+						src={VIDEO_URL}
+						className="stage-video-layer v2"
+					/>
+				</div>
 
-					{/* Hero Typography */}
-					<div className="stage-hero">
-						<h1 className="stage-hero-title">
-							<span className="ln"><span>Attack forecasting built into</span></span>
-							<span className="ln"><span>every network layer</span></span>
+				{/* Hero Typography & CTA Block */}
+				<div className="relative z-10 max-w-7xl w-full mx-auto px-6 lg:px-12 pt-12 lg:pt-24 pb-12 flex-1 flex flex-col justify-center">
+					<div className="max-w-3xl space-y-6">
+						{/* Tactical Badge */}
+						<div className="inline-flex items-center gap-2 px-3 py-1 bg-[#c81b1c]/10 border border-[#c81b1c]/30 text-[#c81b1c] font-mono text-[11px] uppercase tracking-widest">
+							<span className="w-1.5 h-1.5 bg-[#c81b1c] animate-ping" />
+							AUTONOMOUS ATTACK FORECASTING ENGINE // SIH 153
+						</div>
+
+						{/* Headline */}
+						<h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white uppercase leading-[1.06]">
+							Attack forecasting built into{" "}
+							<span className="text-[#c81b1c] block">every network layer.</span>
 						</h1>
 
-						<p className="stage-subcopy">
-							Engineered to forecast, explain, and neutralize<br />
-							multi-stage breaches before perimeter collapse.
+						{/* Subcopy */}
+						<p className="font-mono text-sm sm:text-base lg:text-lg text-zinc-300 leading-relaxed max-w-2xl">
+							Engineered to forecast, explain, and neutralize multi-stage breaches before perimeter collapse. Powered by deep neural world models &amp; wire-speed telemetry extraction.
 						</p>
 
-						<Link href="/analyze" className="stage-btn stage-btn-cta" aria-label="Launch Console">
-							<span>Launch Console</span>
-							<svg className="stage-btn-arrow" viewBox="0 0 21.5 18">
-								<path d="M0 9H20.1" />
-								<path d="M12.1 1L20.1 9L12.1 17" />
-							</svg>
-						</Link>
+						{/* Action Buttons */}
+						<div className="flex flex-wrap items-center gap-4 pt-4">
+							<Link
+								href="/analyze"
+								className="px-6 py-3.5 bg-[#c81b1c] hover:bg-[#b01617] text-white font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-3 transition-all shadow-[0_0_25px_rgba(200,27,28,0.4)]"
+							>
+								<span>Launch Threat Console</span>
+								<ArrowRightIcon size={15} />
+							</Link>
+
+							<a
+								href="#forecasting"
+								className="px-6 py-3.5 border border-white/20 bg-black/40 hover:bg-white/[0.08] hover:border-white/40 text-white font-mono text-xs font-semibold uppercase tracking-wider transition-all"
+							>
+								Explore Architecture ↓
+							</a>
+						</div>
 					</div>
+				</div>
 
-					<div className="sp-b" />
-
-					{/* Stats Grid */}
-					<div className="stage-stats">
-						<div className="stage-stats-grid">
-							<div className="stage-stat-item s1">
-								<div className="stage-stat-num">96.4%</div>
-								<div className="stage-stat-lab">Accuracy</div>
+				{/* Bottom Live Metrics HUD */}
+				<div className="relative z-10 w-full border-t border-white/10 bg-black/80 backdrop-blur-md">
+					<div className="max-w-7xl mx-auto px-6 lg:px-12 py-6 grid grid-cols-2 md:grid-cols-4 gap-6">
+						<div className="cyber-panel p-4 relative">
+							<div className="cyber-corner cyber-corner-tl" />
+							<div className="cyber-corner cyber-corner-br" />
+							<div className="font-mono text-3xl lg:text-4xl font-bold text-white">
+								96.4%
 							</div>
-
-							<div className="stage-stat-rule r1" />
-
-							<div className="stage-stat-item s2">
-								<div className="stage-stat-num">50K+</div>
-								<div className="stage-stat-lab">Flows Analyzed</div>
+							<div className="font-mono text-xs text-zinc-300 uppercase tracking-wider mt-1">
+								Detection Accuracy
 							</div>
+							<div className="font-mono text-[10px] text-[#c81b1c] mt-0.5">
+								CIC-IDS2017 &amp; UNSW-NB15
+							</div>
+						</div>
 
-							<div className="stage-stat-rule r2" />
+						<div className="cyber-panel p-4 relative">
+							<div className="cyber-corner cyber-corner-tl" />
+							<div className="cyber-corner cyber-corner-br" />
+							<div className="font-mono text-3xl lg:text-4xl font-bold text-white">
+								50K+
+							</div>
+							<div className="font-mono text-xs text-zinc-300 uppercase tracking-wider mt-1">
+								Flows Analyzed / Sec
+							</div>
+							<div className="font-mono text-[10px] text-zinc-400 mt-0.5">
+								Line-Rate Kernel Capture
+							</div>
+						</div>
 
-							<div className="stage-stat-item s3">
-								<div className="stage-stat-num">&lt;200ms</div>
-								<div className="stage-stat-lab">Forecast Latency</div>
+						<div className="cyber-panel p-4 relative">
+							<div className="cyber-corner cyber-corner-tl" />
+							<div className="cyber-corner cyber-corner-br" />
+							<div className="font-mono text-3xl lg:text-4xl font-bold text-white">
+								&lt;180ms
+							</div>
+							<div className="font-mono text-xs text-zinc-300 uppercase tracking-wider mt-1">
+								Forecast Latency
+							</div>
+							<div className="font-mono text-[10px] text-[#c81b1c] mt-0.5">
+								Edge ONNX Acceleration
+							</div>
+						</div>
+
+						<div className="cyber-panel p-4 relative">
+							<div className="cyber-corner cyber-corner-tl" />
+							<div className="cyber-corner cyber-corner-br" />
+							<div className="font-mono text-3xl lg:text-4xl font-bold text-white">
+								0-Day
+							</div>
+							<div className="font-mono text-xs text-zinc-300 uppercase tracking-wider mt-1">
+								Multi-Stage Prediction
+							</div>
+							<div className="font-mono text-[10px] text-emerald-400 mt-0.5">
+								LSTM World Models
 							</div>
 						</div>
 					</div>
-
-					<div className="sp-c" />
 				</div>
-
-				{/* Scroll Down Prompt Indicator */}
-				<a
-					href="#forecasting"
-					className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 font-mono text-[11px] text-zinc-400 hover:text-white uppercase tracking-widest transition-colors py-2 px-4 bg-black/60 border border-white/10 backdrop-blur-md"
-				>
-					<span className="w-1.5 h-1.5 bg-[#c81b1c] animate-ping" />
-					<span>Scroll to explore architecture // 01</span>
-					<ChevronDownIcon size={14} className="animate-bounce text-[#c81b1c]" />
-				</a>
 			</section>
-
-			{/* Mobile Menu Overlay */}
-			<div className={cn("stage-menu-overlay", mobileMenuOpen && "nav-open")}>
-				<div className="stage-menu-rule" />
-				<div className="stage-menu-content">
-					<div className="stage-menu-eyebrow">NETSENTINEL AI</div>
-					<ul className="stage-menu-list">
-						<li>
-							<a href="#overview" className="stage-mrow" onClick={() => setMobileMenuOpen(false)}>
-								Overview
-							</a>
-						</li>
-						<li>
-							<a href="#forecasting" className="stage-mrow" onClick={() => setMobileMenuOpen(false)}>
-								Forecasting
-							</a>
-						</li>
-						<li>
-							<a href="#pipeline" className="stage-mrow" onClick={() => setMobileMenuOpen(false)}>
-								Pipeline
-							</a>
-						</li>
-						<li>
-							<a href="#mitre" className="stage-mrow" onClick={() => setMobileMenuOpen(false)}>
-								Kill Chain
-							</a>
-						</li>
-						<li>
-							<a href="#xai" className="stage-mrow" onClick={() => setMobileMenuOpen(false)}>
-								XAI Engine
-							</a>
-						</li>
-						<li>
-							<a href="#sandbox" className="stage-mrow" onClick={() => setMobileMenuOpen(false)}>
-								Interactive Sandbox
-							</a>
-						</li>
-						<li>
-							<Link href="/analyze" className="stage-mrow" onClick={() => setMobileMenuOpen(false)}>
-								SOC Threat Console
-							</Link>
-						</li>
-					</ul>
-				</div>
-				<div className="stage-menu-footer">
-					<Link href="/analyze" className="stage-btn-menu" onClick={() => setMobileMenuOpen(false)}>
-						<span>Launch Console</span>
-						<svg className="stage-btn-arrow" viewBox="0 0 21.5 18"><path d="M0 9H20.1"/><path d="M12.1 1L20.1 9L12.1 17"/></svg>
-					</Link>
-					<div className="stage-menu-note">96.4% Accuracy &bull; &lt;200ms Latency</div>
-				</div>
-			</div>
 
 			{/* ══════════════════════════════════════════════════════════
 			    SECTION 1: WORLD MODELS ATTACK FORECASTING
 			    ══════════════════════════════════════════════════════════ */}
-			<section id="forecasting" className="relative py-28 px-6 lg:px-16 border-t border-white/10 bg-[#04070d]">
-				<div className="max-w-7xl mx-auto space-y-12">
+			<section id="forecasting" className="relative py-24 px-6 lg:px-12 border-t border-white/10 bg-[#04070d]">
+				<div className="max-w-7xl mx-auto space-y-10">
 					<div className="space-y-3">
 						<div className="flex items-center gap-2 font-mono text-xs text-[#c81b1c] tracking-widest uppercase">
 							<span className="w-2 h-2 bg-[#c81b1c]" />
 							01 // NEURAL WORLD MODELS ARCHITECTURE
 						</div>
-						<h2 className="text-3xl lg:text-5xl font-bold tracking-tight text-white font-['Space_Grotesk',sans-serif] uppercase">
+						<h2 className="text-3xl lg:text-5xl font-bold tracking-tight text-white uppercase">
 							PREDICTING ATTACK TRAJECTORIES BEFORE EXPLOITATION
 						</h2>
 						<p className="font-mono text-sm lg:text-base text-zinc-400 max-w-3xl leading-relaxed">
-							Traditional intrusion systems fire alarms only <em>after</em> malicious payloads land. NetSentinel learns latent network dynamics <span className="text-zinc-200">S_t → S_t+1</span>, predicting the adversary&apos;s next kill chain escalation up to 300 seconds ahead.
+							Traditional intrusion systems react only <em>after</em> malicious payloads compromise systems. NetSentinel learns latent network dynamics <span className="text-zinc-200">S_t → S_t+1</span>, predicting the adversary&apos;s next kill chain escalation up to 300 seconds ahead.
 						</p>
 					</div>
 
-					{/* Interactive 5-Step Escalation Bar */}
+					{/* 5-Step Escalation Stepper */}
 					<div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 border border-white/10 bg-black/60 p-2">
 						{FORECAST_STEPS.map((s, idx) => (
 							<button
@@ -579,10 +629,12 @@ export default function HomePage() {
 						))}
 					</div>
 
-					{/* Active Phase Deep Dive Card */}
+					{/* Active Phase Deep Dive */}
 					<div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-						{/* Left: Tactical Threat Narrative */}
-						<div className="lg:col-span-2 border border-white/10 bg-black/70 p-6 lg:p-8 space-y-6 font-['Space_Grotesk',sans-serif]">
+						{/* Left: Narrative */}
+						<div className="lg:col-span-2 cyber-panel p-6 lg:p-8 space-y-6 relative">
+							<div className="cyber-corner cyber-corner-tl" />
+							<div className="cyber-corner cyber-corner-tr" />
 							<div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
 								<div>
 									<span className="font-mono text-xs text-[#c81b1c] font-bold">
@@ -606,7 +658,7 @@ export default function HomePage() {
 								{currentStep.desc}
 							</p>
 
-							<div className="border border-white/10 bg-white/[0.02] p-4 space-y-2">
+							<div className="border border-white/10 bg-black/60 p-4 space-y-2">
 								<div className="font-mono text-xs text-zinc-400 uppercase tracking-wider">
 									Next-State Transition Forecast (S_t+1):
 								</div>
@@ -617,8 +669,10 @@ export default function HomePage() {
 							</div>
 						</div>
 
-						{/* Right: Latent State Vector Grid Visualization */}
-						<div className="border border-white/10 bg-black/80 p-6 space-y-4 font-mono text-xs">
+						{/* Right: 32D Latent Vector Tensor Display */}
+						<div className="cyber-panel p-6 space-y-4 font-mono text-xs relative">
+							<div className="cyber-corner cyber-corner-tl" />
+							<div className="cyber-corner cyber-corner-br" />
 							<div className="flex items-center justify-between border-b border-white/10 pb-2">
 								<span className="text-white font-bold uppercase tracking-wider">
 									32D LATENT TENSOR
@@ -629,7 +683,6 @@ export default function HomePage() {
 								Continuous latent world model activations driving next-step attention heads:
 							</p>
 
-							{/* 4x4 Grid of Latent Weights */}
 							<div className="grid grid-cols-4 gap-2 pt-2">
 								{currentStep.latentVector.map((val, idx) => (
 									<div
@@ -660,22 +713,22 @@ export default function HomePage() {
 			{/* ══════════════════════════════════════════════════════════
 			    SECTION 2: 46-FEATURE INGESTION PIPELINE
 			    ══════════════════════════════════════════════════════════ */}
-			<section id="pipeline" className="relative py-28 px-6 lg:px-16 border-t border-white/10 bg-[#020408]">
-				<div className="max-w-7xl mx-auto space-y-12">
+			<section id="pipeline" className="relative py-24 px-6 lg:px-12 border-t border-white/10 bg-[#020408]">
+				<div className="max-w-7xl mx-auto space-y-10">
 					<div className="space-y-3">
 						<div className="flex items-center gap-2 font-mono text-xs text-[#c81b1c] tracking-widest uppercase">
 							<span className="w-2 h-2 bg-[#c81b1c]" />
 							02 // WIRE-SPEED INGESTION ENGINE
 						</div>
-						<h2 className="text-3xl lg:text-5xl font-bold tracking-tight text-white font-['Space_Grotesk',sans-serif] uppercase">
+						<h2 className="text-3xl lg:text-5xl font-bold tracking-tight text-white uppercase">
 							46 FLOW METRICS EXTRACTED AT LINE RATE
 						</h2>
 						<p className="font-mono text-sm lg:text-base text-zinc-400 max-w-3xl leading-relaxed">
-							Inspect packets without breaching confidentiality. NetSentinel extracts 46 statistical, entropy, and temporal markers from raw PCAP or live mirror interfaces in under 20 microseconds per packet.
+							Inspect network streams without decrypting payload content. NetSentinel extracts 46 statistical, entropy, and temporal markers from raw PCAP or live mirror interfaces in under 20 microseconds per packet.
 						</p>
 					</div>
 
-					{/* Feature Tabs */}
+					{/* Category Tabs */}
 					<div className="flex flex-wrap gap-2 border-b border-white/10 pb-4">
 						{FEATURE_GROUPS.map((g) => (
 							<button
@@ -695,9 +748,11 @@ export default function HomePage() {
 					</div>
 
 					{/* Active Feature Table */}
-					<div className="border border-white/10 bg-black/70 p-6 space-y-6">
+					<div className="cyber-panel p-6 space-y-6 relative">
+						<div className="cyber-corner cyber-corner-tl" />
+						<div className="cyber-corner cyber-corner-tr" />
 						<div>
-							<h3 className="text-lg font-bold text-white font-['Space_Grotesk',sans-serif] uppercase">
+							<h3 className="text-lg font-bold text-white uppercase">
 								{currentFeatureGroup.title}
 							</h3>
 							<p className="font-mono text-xs text-zinc-400 mt-1">
@@ -742,14 +797,14 @@ export default function HomePage() {
 			{/* ══════════════════════════════════════════════════════════
 			    SECTION 3: MITRE ATT&CK FRAMEWORK MAPPING
 			    ══════════════════════════════════════════════════════════ */}
-			<section id="mitre" className="relative py-28 px-6 lg:px-16 border-t border-white/10 bg-[#04070d]">
-				<div className="max-w-7xl mx-auto space-y-12">
+			<section id="mitre" className="relative py-24 px-6 lg:px-12 border-t border-white/10 bg-[#04070d]">
+				<div className="max-w-7xl mx-auto space-y-10">
 					<div className="space-y-3">
 						<div className="flex items-center gap-2 font-mono text-xs text-[#c81b1c] tracking-widest uppercase">
 							<span className="w-2 h-2 bg-[#c81b1c]" />
 							03 // MITRE ATT&CK ENTERPRISE ALIGNMENT
 						</div>
-						<h2 className="text-3xl lg:text-5xl font-bold tracking-tight text-white font-['Space_Grotesk',sans-serif] uppercase">
+						<h2 className="text-3xl lg:text-5xl font-bold tracking-tight text-white uppercase">
 							STANDARDIZED KILL CHAIN MITIGATION
 						</h2>
 						<p className="font-mono text-sm lg:text-base text-zinc-400 max-w-3xl leading-relaxed">
@@ -758,12 +813,14 @@ export default function HomePage() {
 					</div>
 
 					{/* 6 MITRE Cards */}
-					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
 						{MITRE_MATRIX.map((m) => (
 							<div
 								key={m.id}
-								className="border border-white/10 bg-black/70 p-5 space-y-4 hover:border-[#c81b1c]/60 transition-colors font-['Space_Grotesk',sans-serif] relative group"
+								className="cyber-panel p-5 space-y-4 relative group"
 							>
+								<div className="cyber-corner cyber-corner-tl" />
+								<div className="cyber-corner cyber-corner-br" />
 								<div className="flex items-center justify-between border-b border-white/10 pb-3">
 									<span className="font-mono text-xs font-bold text-[#c81b1c]">
 										{m.id} // {m.tactic}
@@ -799,29 +856,30 @@ export default function HomePage() {
 			{/* ══════════════════════════════════════════════════════════
 			    SECTION 4: EXPLAINABLE AI (XAI) ENGINE
 			    ══════════════════════════════════════════════════════════ */}
-			<section id="xai" className="relative py-28 px-6 lg:px-16 border-t border-white/10 bg-[#020408]">
-				<div className="max-w-7xl mx-auto space-y-12">
+			<section id="xai" className="relative py-24 px-6 lg:px-12 border-t border-white/10 bg-[#020408]">
+				<div className="max-w-7xl mx-auto space-y-10">
 					<div className="space-y-3">
 						<div className="flex items-center gap-2 font-mono text-xs text-[#c81b1c] tracking-widest uppercase">
 							<span className="w-2 h-2 bg-[#c81b1c]" />
 							04 // EXPLAINABLE AI (XAI) REASONING
 						</div>
-						<h2 className="text-3xl lg:text-5xl font-bold tracking-tight text-white font-['Space_Grotesk',sans-serif] uppercase">
-							SHAP & LIME TRANSPARENT THREAT PROOF
+						<h2 className="text-3xl lg:text-5xl font-bold tracking-tight text-white uppercase">
+							SHAP &amp; LIME TRANSPARENT THREAT PROOF
 						</h2>
 						<p className="font-mono text-sm lg:text-base text-zinc-400 max-w-3xl leading-relaxed">
 							No black-box decisions in critical infrastructure defense. NetSentinel computes local feature attribution for every flow, revealing exactly which telemetry spikes drove the neural network&apos;s decision.
 						</p>
 					</div>
 
-					{/* Interactive XAI Card Demo */}
-					<div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center border border-white/10 bg-black/70 p-6 lg:p-10">
+					<div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center cyber-panel p-6 lg:p-10 relative">
+						<div className="cyber-corner cyber-corner-tl" />
+						<div className="cyber-corner cyber-corner-tr" />
 						<div className="space-y-6">
 							<div className="space-y-2">
 								<span className="font-mono text-xs text-[#c81b1c] uppercase tracking-widest font-bold">
 									LOCAL ATTRIBUTION BAR CHART
 								</span>
-								<h3 className="text-2xl font-bold text-white font-['Space_Grotesk',sans-serif] uppercase">
+								<h3 className="text-2xl font-bold text-white uppercase">
 									Why Was The Flow Flagged?
 								</h3>
 								<p className="font-mono text-xs text-zinc-400 leading-relaxed">
@@ -829,7 +887,7 @@ export default function HomePage() {
 								</p>
 							</div>
 
-							<div className="border border-white/10 bg-white/[0.02] p-4 space-y-3 font-mono text-xs">
+							<div className="border border-white/10 bg-black/60 p-4 space-y-3 font-mono text-xs">
 								<div className="flex justify-between border-b border-white/10 pb-2 text-zinc-400">
 									<span>FEATURE METRIC</span>
 									<span>SHAP CONTRIBUTION WEIGHT</span>
@@ -859,7 +917,7 @@ export default function HomePage() {
 							</div>
 						</div>
 
-						{/* Right: Architectural Explanation Notes */}
+						{/* Right Column: Math Details */}
 						<div className="space-y-4 font-mono text-xs text-zinc-300">
 							<div className="border border-white/10 bg-black p-5 space-y-3">
 								<h4 className="font-bold text-white uppercase text-sm font-['Space_Grotesk',sans-serif]">
@@ -879,7 +937,7 @@ export default function HomePage() {
 							<div className="pt-2">
 								<Link
 									href="/explain"
-									className="inline-flex items-center gap-2 px-4 py-2 bg-[#c81b1c] hover:bg-[#b01617] text-white font-mono text-xs uppercase tracking-wider transition-colors"
+									className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#c81b1c] hover:bg-[#b01617] text-white font-mono text-xs uppercase tracking-wider transition-colors"
 								>
 									<span>Launch Deep XAI Explorer</span>
 									<ExternalLinkIcon size={12} />
@@ -891,16 +949,16 @@ export default function HomePage() {
 			</section>
 
 			{/* ══════════════════════════════════════════════════════════
-			    SECTION 5: INTERACTIVE LIVE SANDBOX SIMULATOR
+			    SECTION 5: LIVE SANDBOX TESTBED SIMULATOR
 			    ══════════════════════════════════════════════════════════ */}
-			<section id="sandbox" className="relative py-28 px-6 lg:px-16 border-t border-white/10 bg-[#04070d]">
-				<div className="max-w-7xl mx-auto space-y-12">
+			<section id="sandbox" className="relative py-24 px-6 lg:px-12 border-t border-white/10 bg-[#04070d]">
+				<div className="max-w-7xl mx-auto space-y-10">
 					<div className="space-y-3">
 						<div className="flex items-center gap-2 font-mono text-xs text-[#c81b1c] tracking-widest uppercase">
 							<span className="w-2 h-2 bg-[#c81b1c]" />
 							05 // INTERACTIVE ATTACK SIMULATOR
 						</div>
-						<h2 className="text-3xl lg:text-5xl font-bold tracking-tight text-white font-['Space_Grotesk',sans-serif] uppercase">
+						<h2 className="text-3xl lg:text-5xl font-bold tracking-tight text-white uppercase">
 							TEST THE WORLD MODEL ENGINE IN REAL TIME
 						</h2>
 						<p className="font-mono text-sm lg:text-base text-zinc-400 max-w-3xl leading-relaxed">
@@ -908,9 +966,8 @@ export default function HomePage() {
 						</p>
 					</div>
 
-					{/* Simulator Controls & Display */}
 					<div className="space-y-6">
-						{/* Buttons */}
+						{/* Preset Injection Buttons */}
 						<div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
 							{SIMULATOR_PRESETS.map((preset) => (
 								<button
@@ -933,7 +990,9 @@ export default function HomePage() {
 						</div>
 
 						{/* Simulated Terminal HUD */}
-						<div className="border border-white/10 bg-black/90 p-6 lg:p-8 space-y-6 font-mono text-xs">
+						<div className="cyber-panel p-6 lg:p-8 space-y-6 font-mono text-xs relative">
+							<div className="cyber-corner cyber-corner-tl" />
+							<div className="cyber-corner cyber-corner-br" />
 							<div className="flex items-center justify-between border-b border-white/10 pb-3">
 								<div className="flex items-center gap-2">
 									<TerminalIcon size={16} className="text-[#c81b1c]" />
@@ -956,8 +1015,8 @@ export default function HomePage() {
 								</div>
 							) : (
 								<div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-									{/* Column 1: Classification Output */}
-									<div className="border border-white/10 bg-white/[0.02] p-5 space-y-3">
+									{/* Column 1: Verdict */}
+									<div className="border border-white/10 bg-black/60 p-5 space-y-3">
 										<div className="text-[10px] text-zinc-400 uppercase tracking-widest">
 											MODEL VERDICT
 										</div>
@@ -975,8 +1034,8 @@ export default function HomePage() {
 										</div>
 									</div>
 
-									{/* Column 2: Threat Narrative Details */}
-									<div className="border border-white/10 bg-white/[0.02] p-5 space-y-3">
+									{/* Column 2: Threat Narrative */}
+									<div className="border border-white/10 bg-black/60 p-5 space-y-3">
 										<div className="text-[10px] text-zinc-400 uppercase tracking-widest">
 											FORECAST DETAIL
 										</div>
@@ -986,7 +1045,7 @@ export default function HomePage() {
 									</div>
 
 									{/* Column 3: Top SHAP Drivers */}
-									<div className="border border-white/10 bg-white/[0.02] p-5 space-y-2">
+									<div className="border border-white/10 bg-black/60 p-5 space-y-2">
 										<div className="text-[10px] text-zinc-400 uppercase tracking-widest">
 											DOMINANT TELEMETRY DRIVERS
 										</div>
@@ -1021,14 +1080,14 @@ export default function HomePage() {
 			{/* ══════════════════════════════════════════════════════════
 			    SECTION 6: PERFORMANCE BENCHMARK MATRIX
 			    ══════════════════════════════════════════════════════════ */}
-			<section className="relative py-28 px-6 lg:px-16 border-t border-white/10 bg-[#020408]">
-				<div className="max-w-7xl mx-auto space-y-12">
+			<section className="relative py-24 px-6 lg:px-12 border-t border-white/10 bg-[#020408]">
+				<div className="max-w-7xl mx-auto space-y-10">
 					<div className="space-y-3">
 						<div className="flex items-center gap-2 font-mono text-xs text-[#c81b1c] tracking-widest uppercase">
 							<span className="w-2 h-2 bg-[#c81b1c]" />
 							06 // PERFORMANCE BENCHMARKS
 						</div>
-						<h2 className="text-3xl lg:text-5xl font-bold tracking-tight text-white font-['Space_Grotesk',sans-serif] uppercase">
+						<h2 className="text-3xl lg:text-5xl font-bold tracking-tight text-white uppercase">
 							PROVEN SUPERIORITY OVER SIGNATURE IDS
 						</h2>
 						<p className="font-mono text-sm lg:text-base text-zinc-400 max-w-3xl leading-relaxed">
@@ -1036,7 +1095,9 @@ export default function HomePage() {
 						</p>
 					</div>
 
-					<div className="border border-white/10 bg-black/70 overflow-x-auto">
+					<div className="cyber-panel overflow-x-auto relative">
+						<div className="cyber-corner cyber-corner-tl" />
+						<div className="cyber-corner cyber-corner-tr" />
 						<table className="w-full text-left font-mono text-xs border-collapse">
 							<thead>
 								<tr className="border-b border-white/15 text-zinc-400 text-[11px] uppercase tracking-wider">
@@ -1086,7 +1147,7 @@ export default function HomePage() {
 			{/* ══════════════════════════════════════════════════════════
 			    FOOTER: CYBERNETIC ARCHITECTURE
 			    ══════════════════════════════════════════════════════════ */}
-			<footer className="border-t border-white/10 bg-black py-16 px-6 lg:px-16 select-none font-['Space_Grotesk',sans-serif]">
+			<footer className="border-t border-white/10 bg-black py-16 px-6 lg:px-12 select-none">
 				<div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-start justify-between gap-12">
 					<div className="space-y-4 max-w-sm">
 						<div className="flex items-center gap-3">
@@ -1101,7 +1162,7 @@ export default function HomePage() {
 							<span className="font-bold text-base text-white tracking-wider">NETSENTINEL AI</span>
 						</div>
 						<p className="font-mono text-xs text-zinc-400 leading-relaxed">
-							AI-powered Autonomous Network Attack Forecasting & Threat Neutralization Platform. Smart India Hackathon (SIH 153).
+							AI-powered Autonomous Network Attack Forecasting &amp; Threat Neutralization Platform. Smart India Hackathon (SIH 153).
 						</p>
 						<div className="font-mono text-[11px] text-zinc-400">
 							&copy; {new Date().getFullYear()} NetSentinel AI. Built for Smart India Hackathon.
@@ -1124,7 +1185,7 @@ export default function HomePage() {
 
 						<div className="space-y-3">
 							<div className="text-white font-bold uppercase tracking-wider text-[11px]">
-								INTEL & DOCS
+								INTEL &amp; DOCS
 							</div>
 							<ul className="space-y-2 text-zinc-400">
 								<li><Link href="/about" className="hover:text-white transition-colors">About System</Link></li>
