@@ -1,294 +1,253 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 780" width="100%" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 850" width="100%" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif">
  <defs>
- <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
- <stop offset="0%" style="stop-color:#0f172a;stop-opacity:1" />
- <stop offset="100%" style="stop-color:#1e293b;stop-opacity:1" />
+ <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+ <stop offset="0%" style="stop-color:#0B1120;stop-opacity:1"/>
+ <stop offset="100%" style="stop-color:#111827;stop-opacity:1"/>
  </linearGradient>
- <linearGradient id="cardGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
- <stop offset="0%" style="stop-color:#1e293b;stop-opacity:1" />
- <stop offset="100%" style="stop-color:#0f172a;stop-opacity:1" />
- </linearGradient>
- <linearGradient id="accentCyan" x1="0%" y1="0%" x2="100%" y2="0%">
- <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:0.3" />
- <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:0.05" />
- </linearGradient>
- <linearGradient id="accentEmerald" x1="0%" y1="0%" x2="100%" y2="0%">
- <stop offset="0%" style="stop-color:#10b981;stop-opacity:0.3" />
- <stop offset="100%" style="stop-color:#10b981;stop-opacity:0.05" />
- </linearGradient>
- <linearGradient id="accentAmber" x1="0%" y1="0%" x2="100%" y2="0%">
- <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:0.3" />
- <stop offset="100%" style="stop-color:#f59e0b;stop-opacity:0.05" />
- </linearGradient>
- <linearGradient id="accentRose" x1="0%" y1="0%" x2="100%" y2="0%">
- <stop offset="0%" style="stop-color:#f43f5e;stop-opacity:0.3" />
- <stop offset="100%" style="stop-color:#f43f5e;stop-opacity:0.05" />
- </linearGradient>
- <linearGradient id="accentPurple" x1="0%" y1="0%" x2="100%" y2="0%">
- <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:0.3" />
- <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0.05" />
- </linearGradient>
- <linearGradient id="arrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
- <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:1" />
- <stop offset="100%" style="stop-color:#10b981;stop-opacity:1" />
- </linearGradient>
- <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
- <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1e293b" stroke-width="0.5" opacity="0.5"/>
+ <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+ <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="0.5" opacity="0.4"/>
  </pattern>
- <filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">
- <feGaussianBlur stdDeviation="3" result="blur" />
- <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
- </filter>
- <filter id="glowEmerald" x="-20%" y="-20%" width="140%" height="140%">
- <feGaussianBlur stdDeviation="3" result="blur" />
- <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
- </filter>
+ <linearGradient id="rawCard" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#374151;stop-opacity:0.9"/>
+ <stop offset="100%" style="stop-color:#1F2937;stop-opacity:0.95"/>
+ </linearGradient>
+ <linearGradient id="featCard" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#1E3A5F;stop-opacity:0.9"/>
+ <stop offset="100%" style="stop-color:#0F172A;stop-opacity:0.95"/>
+ </linearGradient>
+ <linearGradient id="stateCard" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#4C1D95;stop-opacity:0.85"/>
+ <stop offset="100%" style="stop-color:#2E1065;stop-opacity:0.9"/>
+ </linearGradient>
+ <linearGradient id="simCard" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#6D28D9;stop-opacity:0.85"/>
+ <stop offset="100%" style="stop-color:#4C1D95;stop-opacity:0.9"/>
+ </linearGradient>
+ <linearGradient id="alertCard" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#7F1D1D;stop-opacity:0.85"/>
+ <stop offset="100%" style="stop-color:#450A0A;stop-opacity:0.95"/>
+ </linearGradient>
+ <linearGradient id="dashCard" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#065F46;stop-opacity:0.85"/>
+ <stop offset="100%" style="stop-color:#064E3B;stop-opacity:0.9"/>
+ </linearGradient>
+ <marker id="arrBlue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+ <path d="M0,0 L0,6 L7,3 z" fill="#3B82F6"/>
+ </marker>
+ <marker id="arrPurple" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+ <path d="M0,0 L0,6 L7,3 z" fill="#8B5CF6"/>
+ </marker>
+ <marker id="arrRed" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+ <path d="M0,0 L0,6 L7,3 z" fill="#EF4444"/>
+ </marker>
+ <marker id="arrAmber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+ <path d="M0,0 L0,6 L7,3 z" fill="#F59E0B"/>
+ </marker>
+ <marker id="arrGreen" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+ <path d="M0,0 L0,6 L7,3 z" fill="#10B981"/>
+ </marker>
  <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
- <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.4"/>
+ <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000000" flood-opacity="0.4"/>
  </filter>
- <marker id="arrowheadCyan" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
- <polygon points="0 0, 10 3.5, 0 7" fill="#06b6d4"/>
- </marker>
- <marker id="arrowheadEmerald" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
- <polygon points="0 0, 10 3.5, 0 7" fill="#10b981"/>
- </marker>
- <marker id="arrowheadAmber" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
- <polygon points="0 0, 10 3.5, 0 7" fill="#f59e0b"/>
- </marker>
- <marker id="arrowheadPurple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
- <polygon points="0 0, 10 3.5, 0 7" fill="#8b5cf6"/>
- </marker>
- <marker id="arrowheadRose" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
- <polygon points="0 0, 10 3.5, 0 7" fill="#f43f5e"/>
- </marker>
  </defs>
 
- <!-- Background -->
- <rect width="1400" height="780" fill="url(#bgGrad)"/>
- <rect width="1400" height="780" fill="url(#grid)"/>
+ <rect width="1400" height="850" fill="url(#bg)"/>
+ <rect width="1400" height="850" fill="url(#grid)"/>
 
  <!-- Title -->
- <text x="700" y="40" text-anchor="middle" fill="#e2e8f0" font-size="22" font-weight="700" letter-spacing="1">NETSENTINEL AI — COMPLETE DATA FLOW</text>
- <text x="700" y="62" text-anchor="middle" fill="#94a3b8" font-size="12" letter-spacing="2">PCAP INGESTION → FEATURE EXTRACTION → WORLD MODEL FORECASTING → SOC DASHBOARD</text>
+ <text x="700" y="38" text-anchor="middle" fill="#F8FAFC" font-size="20" font-weight="600">NetSentinel AI — Data Flow Pipeline</text>
+ <text x="700" y="56" text-anchor="middle" fill="#94A3B8" font-size="12">Raw Network Traffic → Predictive Threat Intelligence</text>
 
- <!-- Phase 1 Label -->
- <rect x="30" y="80" width="130" height="22" rx="11" fill="#06b6d4" opacity="0.15"/>
- <text x="95" y="95" text-anchor="middle" fill="#06b6d4" font-size="11" font-weight="600">PHASE 1: INGEST</text>
+ <!-- ===== STAGE 1: RAW INPUT ===== -->
+ <text x="80" y="82" fill="#9CA3AF" font-size="10" font-weight="600" letter-spacing="1.5">RAW INPUT</text>
+ <line x1="80" y1="86" x2="280" y2="86" stroke="#374151" stroke-width="1"/>
 
- <!-- Node 1: PCAP/CSV Upload -->
- <g transform="translate(40, 110)">
- <rect x="0" y="0" width="200" height="80" rx="12" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5" filter="url(#shadow)"/>
- <rect x="0" y="0" width="200" height="4" rx="2" fill="#06b6d4"/>
- <text x="100" y="28" text-anchor="middle" fill="#06b6d4" font-size="13" font-weight="600">PCAP / CSV Upload</text>
- <text x="100" y="48" text-anchor="middle" fill="#94a3b8" font-size="10">Zeek · CICFlowMeter · Scapy</text>
- <text x="100" y="64" text-anchor="middle" fill="#64748b" font-size="9">Raw Network Telemetry</text>
- </g>
+ <rect x="40" y="98" width="280" height="75" rx="10" fill="url(#rawCard)" filter="url(#shadow)" stroke="#6B7280" stroke-width="1"/>
+ <text x="180" y="120" text-anchor="middle" fill="#E5E7EB" font-size="12" font-weight="600">Network Traffic Sources</text>
+ <line x1="55" y1="130" x2="305" y2="130" stroke="#374151" stroke-width="0.5" opacity="0.5"/>
+ <text x="180" y="148" text-anchor="middle" fill="#9CA3AF" font-size="10">PCAP files (.pcap/.pcapng) · CSV (Zeek/CICFlowMeter)</text>
+ <text x="180" y="162" text-anchor="middle" fill="#9CA3AF" font-size="10">Live Zeek stream · NetFlow/IPFIX</text>
 
- <!-- Arrow 1 -->
- <line x1="250" y1="150" x2="290" y2="150" stroke="#06b6d4" stroke-width="2" marker-end="url(#arrowheadCyan)"/>
- <text x="270" y="142" text-anchor="middle" fill="#06b6d4" font-size="9">HTTPS</text>
+ <!-- Arrow -->
+ <line x1="180" y1="173" x2="180" y2="195" stroke="#6B7280" stroke-width="2" marker-end="url(#arrBlue)"/>
 
- <!-- Node 2: FastAPI Gateway -->
- <g transform="translate(290, 110)">
- <rect x="0" y="0" width="210" height="80" rx="12" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5" filter="url(#shadow)"/>
- <rect x="0" y="0" width="210" height="4" rx="2" fill="#06b6d4"/>
- <text x="105" y="28" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">FastAPI Gateway</text>
- <text x="105" y="48" text-anchor="middle" fill="#94a3b8" font-size="10">REST · SSE · WebSocket</text>
- <text x="105" y="64" text-anchor="middle" fill="#64748b" font-size="9">Validation · Auth · Rate Limit</text>
- </g>
+ <!-- ===== STAGE 2: FEATURE EXTRACTION ===== -->
+ <text x="80" y="205" fill="#3B82F6" font-size="10" font-weight="600" letter-spacing="1.5">FEATURE EXTRACTION</text>
+ <line x1="80" y1="209" x2="280" y2="209" stroke="#1E3A5F" stroke-width="1"/>
 
- <!-- Arrow 2 -->
- <line x1="510" y1="150" x2="540" y2="150" stroke="#06b6d4" stroke-width="2" marker-end="url(#arrowheadCyan)"/>
- <text x="525" y="142" text-anchor="middle" fill="#94a3b8" font-size="9">Enqueue</text>
+ <rect x="40" y="218" width="280" height="130" rx="10" fill="url(#featCard)" filter="url(#shadow)" stroke="#3B82F6" stroke-width="1.5"/>
+ <text x="180" y="240" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="600">Feature Engineering Engine</text>
+ <line x1="55" y1="250" x2="305" y2="250" stroke="#1E3A5F" stroke-width="0.5" opacity="0.5"/>
 
- <!-- Node 3: Celery Queue -->
- <g transform="translate(540, 110)">
- <rect x="0" y="0" width="180" height="80" rx="12" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5" filter="url(#shadow)"/>
- <rect x="0" y="0" width="180" height="4" rx="2" fill="#8b5cf6"/>
- <text x="90" y="28" text-anchor="middle" fill="#8b5cf6" font-size="13" font-weight="600">Celery + Redis</text>
- <text x="90" y="48" text-anchor="middle" fill="#94a3b8" font-size="10">Async Task Queue</text>
- <text x="90" y="64" text-anchor="middle" fill="#64748b" font-size="9">Batch PCAP Processing</text>
- </g>
+ <!-- Feature categories -->
+ <rect x="55" y="258" width="120" height="38" rx="5" fill="#1E40AF" stroke="#3B82F6" stroke-width="0.8"/>
+ <text x="115" y="272" text-anchor="middle" fill="#BFDBFE" font-size="9.5" font-weight="500">Flow-Level (11)</text>
+ <text x="115" y="286" text-anchor="middle" fill="#93C5FD" font-size="9">Duration, bytes, packets</text>
 
- <!-- Arrow 3 -->
- <line x1="730" y1="150" x2="760" y2="150" stroke="#8b5cf6" stroke-width="2" marker-end="url(#arrowheadPurple)"/>
+ <rect x="185" y="258" width="120" height="38" rx="5" fill="#1E40AF" stroke="#3B82F6" stroke-width="0.8"/>
+ <text x="245" y="272" text-anchor="middle" fill="#BFDBFE" font-size="9.5" font-weight="500">Packet-Level (12)</text>
+ <text x="245" y="286" text-anchor="middle" fill="#93C5FD" font-size="9">SYN, ACK, FIN, RST, PSH</text>
 
- <!-- Phase 2 Label -->
- <rect x="760" y="80" width="160" height="22" rx="11" fill="#10b981" opacity="0.15"/>
- <text x="840" y="95" text-anchor="middle" fill="#10b981" font-size="11" font-weight="600">PHASE 2: PROCESS</text>
+ <rect x="55" y="304" width="120" height="38" rx="5" fill="#1E40AF" stroke="#3B82F6" stroke-width="0.8"/>
+ <text x="115" y="318" text-anchor="middle" fill="#BFDBFE" font-size="9.5" font-weight="500">Time &amp; Interval (8)</text>
+ <text x="115" y="332" text-anchor="middle" fill="#93C5FD" font-size="9">IAT mean/std/max/min</text>
 
- <!-- Node 4: Feature Extraction -->
- <g transform="translate(760, 110)">
- <rect x="0" y="0" width="230" height="80" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="1.5" filter="url(#shadow)"/>
- <rect x="0" y="0" width="230" height="4" rx="2" fill="#10b981"/>
- <text x="115" y="26" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">Feature Extraction</text>
- <text x="115" y="44" text-anchor="middle" fill="#10b981" font-size="10">46 Features → 32D Vectors</text>
- <text x="115" y="60" text-anchor="middle" fill="#94a3b8" font-size="10">Flow Stats · Packet Stats ·</text>
- <text x="115" y="74" text-anchor="middle" fill="#94a3b8" font-size="10">Time Stats · Byte Stats</text>
- </g>
+ <rect x="185" y="304" width="120" height="38" rx="5" fill="#1E40AF" stroke="#3B82F6" stroke-width="0.8"/>
+ <text x="245" y="318" text-anchor="middle" fill="#BFDBFE" font-size="9.5" font-weight="500">Byte &amp; Payload (15)</text>
+ <text x="245" y="332" text-anchor="middle" fill="#93C5FD" font-size="9">Entropy, TTL, window size</text>
 
- <!-- Arrow 4 -->
- <line x1="1000" y1="150" x2="1030" y2="150" stroke="#10b981" stroke-width="2" marker-end="url(#arrowheadEmerald)"/>
+ <line x1="55" y1="350" x2="305" y2="350" stroke="#1E3A5F" stroke-width="0.5" opacity="0.5"/>
+ <text x="180" y="365" text-anchor="middle" fill="#60A5FA" font-size="10" font-weight="500">46 features → 32D State Vector Sₜ</text>
+ <text x="180" y="378" text-anchor="middle" fill="#10B981" font-size="9.5" font-weight="500">Min-Max Normalization + Log Transform</text>
 
- <!-- Phase 3 Label -->
- <rect x="1030" y="80" width="160" height="22" rx="11" fill="#8b5cf6" opacity="0.15"/>
- <text x="1110" y="95" text-anchor="middle" fill="#8b5cf6" font-size="11" font-weight="600">PHASE 3: MODEL</text>
+ <!-- Arrow -->
+ <line x1="180" y1="348" x2="180" y2="370" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrBlue)"/>
 
- <!-- Node 5: World Model -->
- <g transform="translate(1030, 110)">
- <rect x="0" y="0" width="240" height="80" rx="12" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5" filter="url(#shadow)"/>
- <rect x="0" y="0" width="240" height="4" rx="2" fill="#8b5cf6"/>
- <text x="120" y="26" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">World Model Engine</text>
- <text x="120" y="44" text-anchor="middle" fill="#8b5cf6" font-size="10">LSTM · Transformer · GNN/TGAT</text>
- <text x="120" y="60" text-anchor="middle" fill="#94a3b8" font-size="10">Sₜ (32D) + Gₜ → Sₜ₊₁…Sₜ₊₅</text>
- <text x="120" y="74" text-anchor="middle" fill="#64748b" font-size="9">State Dynamics Learner</text>
- </g>
+ <!-- ===== STAGE 3: STATE VECTOR + GRAPH ===== -->
+ <text x="80" y="388" fill="#8B5CF6" font-size="10" font-weight="600" letter-spacing="1.5">STATE REPRESENTATION</text>
+ <line x1="80" y1="392" x2="300" y2="392" stroke="#4C1D95" stroke-width="1"/>
 
- <!-- Divider -->
- <line x1="30" y1="220" x2="1370" y2="220" stroke="#334155" stroke-width="1" stroke-dasharray="4,4"/>
+ <rect x="40" y="400" width="280" height="85" rx="10" fill="url(#stateCard)" filter="url(#shadow)" stroke="#8B5CF6" stroke-width="1.5"/>
+ <text x="180" y="422" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="600">32D State Vector (Sₜ) + Graph (Gₜ)</text>
+ <line x1="55" y1="432" x2="305" y2="432" stroke="#6D28D9" stroke-width="0.5" opacity="0.5"/>
 
- <!-- Middle Row Label -->
- <text x="700" y="245" text-anchor="middle" fill="#64748b" font-size="11" letter-spacing="3">K=5 FORWARD ROLLOUT PIPELINE</text>
+ <!-- Vector layout -->
+ <rect x="55" y="440" width="100" height="30" rx="4" fill="#4C1D95" stroke="#7C3AED" stroke-width="0.8"/>
+ <text x="105" y="452" text-anchor="middle" fill="#C4B5FD" font-size="9">Flow Stats (0-12)</text>
+ <text x="105" y="464" text-anchor="middle" fill="#A78BFA" font-size="8">13 dimensions</text>
 
- <!-- Arrow 5 -->
- <line x1="100" y1="260" x2="100" y2="290" stroke="#8b5cf6" stroke-width="2" marker-end="url(#arrowheadPurple)"/>
- <text x="100" y="300" text-anchor="middle" fill="#64748b" font-size="9">32D state</text>
+ <rect x="165" y="440" width="100" height="30" rx="4" fill="#4C1D95" stroke="#7C3AED" stroke-width="0.8"/>
+ <text x="215" y="452" text-anchor="middle" fill="#C4B5FD" font-size="9">TCP Flags (13-17)</text>
+ <text x="215" y="464" text-anchor="middle" fill="#A78BFA" font-size="8">5 dimensions</text>
 
- <!-- Node 6: K=5 Forward Rollout -->
- <g transform="translate(30, 305)">
- <rect x="0" y="0" width="220" height="70" rx="12" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5" filter="url(#shadow)"/>
- <rect x="0" y="0" width="220" height="4" rx="2" fill="#8b5cf6"/>
- <text x="110" y="28" text-anchor="middle" fill="#8b5cf6" font-size="13" font-weight="600">K=5 Forward Rollout</text>
- <text x="110" y="48" text-anchor="middle" fill="#94a3b8" font-size="10">P(Sₜ₊₁) … P(Sₜ₊₅)</text>
- <text x="110" y="64" text-anchor="middle" fill="#64748b" font-size="9">Probabilistic State Forecast</text>
- </g>
+ <line x1="55" y1="478" x2="305" y2="478" stroke="#6D28D9" stroke-width="0.5" opacity="0.5"/>
+ <rect x="55" y="485" width="100" height="30" rx="4" fill="#4C1D95" stroke="#7C3AED" stroke-width="0.8"/>
+ <text x="105" y="497" text-anchor="middle" fill="#C4B5FD" font-size="9">Behavioral (18-21)</text>
+ <text x="105" y="509" text-anchor="middle" fill="#A78BFA" font-size="8">4 dimensions</text>
 
- <!-- Arrow 6 -->
- <line x1="260" y1="340" x2="290" y2="340" stroke="#8b5cf6" stroke-width="2" marker-end="url(#arrowheadPurple)"/>
+ <rect x="165" y="485" width="100" height="30" rx="4" fill="#4C1D95" stroke="#7C3AED" stroke-width="0.8"/>
+ <text x="215" y="497" text-anchor="middle" fill="#C4B5FD" font-size="9">Connection + Packet</text>
+ <text x="215" y="509" text-anchor="middle" fill="#A78BFA" font-size="8">10 dimensions</text>
 
- <!-- Node 7: MITRE Mapping -->
- <g transform="translate(290, 310)">
- <rect x="0" y="0" width="200" height="70" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" filter="url(#shadow)"/>
- <rect x="0" y="0" width="200" height="4" rx="2" fill="#f59e0b"/>
- <text x="100" y="26" text-anchor="middle" fill="#f59e0b" font-size="13" font-weight="600">MITRE ATT&amp;CK Mapping</text>
- <text x="100" y="46" text-anchor="middle" fill="#94a3b8" font-size="10">14 Tactics Classification</text>
- <text x="100" y="62" text-anchor="middle" fill="#64748b" font-size="9">TA0001 → TA0014</text>
- </g>
+ <!-- Arrow -->
+ <line x1="180" y1="485" x2="180" y2="510" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arrPurple)"/>
 
- <!-- Arrow 7 -->
- <line x1="500" y1="345" x2="530" y2="345" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowheadAmber)"/>
+ <!-- ===== STAGE 4: WORLD MODEL ===== -->
+ <text x="80" y="528" fill="#8B5CF6" font-size="10" font-weight="600" letter-spacing="1.5">WORLD MODEL SIMULATION</text>
+ <line x1="80" y1="532" x2="340" y2="532" stroke="#4C1D95" stroke-width="1"/>
 
- <!-- Node 8: SHAP Explanation -->
- <g transform="translate(530, 310)">
- <rect x="0" y="0" width="210" height="70" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" filter="url(#shadow)"/>
- <rect x="0" y="0" width="210" height="4" rx="2" fill="#f59e0b"/>
- <text x="105" y="26" text-anchor="middle" fill="#f59e0b" font-size="13" font-weight="600">SHAP Explanation</text>
- <text x="105" y="46" text-anchor="middle" fill="#94a3b8" font-size="10">DeepExplainer · Captum</text>
- <text x="105" y="62" text-anchor="middle" fill="#64748b" font-size="9">Top-K Feature Attribution</text>
- </g>
+ <rect x="40" y="540" width="280" height="130" rx="10" fill="url(#simCard)" filter="url(#shadow)" stroke="#8B5CF6" stroke-width="1.5"/>
+ <text x="180" y="562" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="600">Ensemble Dynamics Model</text>
+ <line x1="55" y1="572" x2="305" y2="572" stroke="#6D28D9" stroke-width="0.5" opacity="0.5"/>
 
- <!-- Arrow 8 -->
- <line x1="750" y1="345" x2="780" y2="345" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowheadAmber)"/>
+ <!-- Three models -->
+ <rect x="55" y="580" width="75" height="55" rx="5" fill="#4C1D95" stroke="#7C3AED" stroke-width="1"/>
+ <text x="92" y="598" text-anchor="middle" fill="#DDD6FE" font-size="10" font-weight="500">LSTM</text>
+ <text x="92" y="612" text-anchor="middle" fill="#A78BFA" font-size="8.5">2-layer · 128 hidden</text>
+ <text x="92" y="625" text-anchor="middle" fill="#A78BFA" font-size="8.5">Weight: 35%</text>
 
- <!-- Phase 4 Label -->
- <rect x="780" y="295" width="120" height="22" rx="11" fill="#10b981" opacity="0.15"/>
- <text x="840" y="310" text-anchor="middle" fill="#10b981" font-size="11" font-weight="600">PHASE 4: STORE</text>
+ <rect x="140" y="580" width="75" height="55" rx="5" fill="#4C1D95" stroke="#7C3AED" stroke-width="1"/>
+ <text x="177" y="598" text-anchor="middle" fill="#DDD6FE" font-size="10" font-weight="500">Transformer</text>
+ <text x="177" y="612" text-anchor="middle" fill="#A78BFA" font-size="8.5">8-head · 256-dim</text>
+ <text x="177" y="625" text-anchor="middle" fill="#A78BFA" font-size="8.5">Weight: 35%</text>
 
- <!-- Node 9: TimescaleDB -->
- <g transform="translate(780, 325)">
- <rect x="0" y="0" width="220" height="80" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="1.5" filter="url(#shadow)"/>
- <rect x="0" y="0" width="220" height="4" rx="2" fill="#10b981"/>
- <text x="110" y="26" text-anchor="middle" fill="#10b981" font-size="13" font-weight="600">TimescaleDB</text>
- <text x="110" y="44" text-anchor="middle" fill="#94a3b8" font-size="10">Hypertables · Continuous Aggregates</text>
- <text x="110" y="60" text-anchor="middle" fill="#94a3b8" font-size="10">Flow Records · Forecasts · Alerts</text>
- <text x="110" y="74" text-anchor="middle" fill="#64748b" font-size="9">PostgreSQL 16 + TimescaleDB 2.x</text>
- </g>
+ <rect x="225" y="580" width="75" height="55" rx="5" fill="#4C1D95" stroke="#7C3AED" stroke-width="1"/>
+ <text x="262" y="598" text-anchor="middle" fill="#DDD6FE" font-size="10" font-weight="500">GNN/TGAT</text>
+ <text x="262" y="612" text-anchor="middle" fill="#A78BFA" font-size="8.5">GAT + EvolveGCN</text>
+ <text x="262" y="625" text-anchor="middle" fill="#A78BFA" font-size="8.5">Weight: 30%</text>
 
- <!-- Divider 2 -->
- <line x1="30" y1="440" x2="1370" y2="440" stroke="#334155" stroke-width="1" stroke-dasharray="4,4"/>
+ <line x1="55" y1="642" x2="305" y2="642" stroke="#6D28D9" stroke-width="0.5" opacity="0.5"/>
+ <text x="180" y="656" text-anchor="middle" fill="#C4B5FD" font-size="10">K = 5 Forward Rollout</text>
+ <text x="180" y="668" text-anchor="middle" fill="#A78BFA" font-size="9.5">P(Sₜ₊₁) → P(Sₜ₊₅) · Autoregressive</text>
 
- <!-- Phase 5 Label -->
- <rect x="540" y="460" width="160" height="22" rx="11" fill="#06b6d4" opacity="0.15"/>
- <text x="620" y="475" text-anchor="middle" fill="#06b6d4" font-size="11" font-weight="600">PHASE 5: VISUALIZE</text>
+ <!-- Arrow -->
+ <line x1="180" y1="670" x2="180" y2="695" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arrPurple)"/>
 
- <!-- Node 10: Streamlit Dashboard -->
- <g transform="translate(540, 490)">
- <rect x="0" y="0" width="260" height="90" rx="12" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5" filter="url(#shadow)"/>
- <rect x="0" y="0" width="260" height="4" rx="2" fill="#06b6d4"/>
- <text x="130" y="26" text-anchor="middle" fill="#06b6d4" font-size="13" font-weight="600">Streamlit SOC Dashboard</text>
- <text x="130" y="46" text-anchor="middle" fill="#94a3b8" font-size="10">4 Pages · 8 Components</text>
- <text x="130" y="62" text-anchor="middle" fill="#94a3b8" font-size="10">Threat Gauge · Topology · SHAP ·</text>
- <text x="130" y="78" text-anchor="middle" fill="#94a3b8" font-size="10">Probability Curves · Timeline</text>
- </g>
+ <!-- ===== RIGHT COLUMN: OUTPUT STAGES ===== -->
+ <text x="380" y="82" fill="#EF4444" font-size="10" font-weight="600" letter-spacing="1.5">INTELLIGENCE OUTPUT</text>
+ <line x1="380" y1="86" x2="620" y2="86" stroke="#7F1D1D" stroke-width="1"/>
 
- <!-- Feedback Loop -->
- <path d="M 670 585 L 670 620 L 80 620 L 80 190" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrowheadRose)"/>
- <text x="130" y="615" text-anchor="middle" fill="#f43f5e" font-size="9" font-style="italic">SDN Containment</text>
+ <!-- MITRE Mapping -->
+ <rect x="360" y="98" width="300" height="95" rx="10" fill="url(#alertCard)" filter="url(#shadow)" stroke="#EF4444" stroke-width="1.5"/>
+ <text x="510" y="120" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="600">MITRE ATT&amp;CK Classification</text>
+ <line x1="375" y1="130" x2="645" y2="130" stroke="#B91C1C" stroke-width="0.5" opacity="0.5"/>
+ <text x="510" y="148" text-anchor="middle" fill="#FCA5A5" font-size="10">14 tactics mapped (TA0043 → TA0040)</text>
+ <text x="510" y="163" text-anchor="middle" fill="#FCA5A5" font-size="10">Attack stage: normal → reconnaissance →</text>
+ <text x="510" y="176" text-anchor="middle" fill="#FCA5A5" font-size="10">initial_access → lateral_movement → C2 → exfil</text>
+ <text x="510" y="189" text-anchor="middle" fill="#FCA5A5" font-size="10">Techniques: T1595, T1021, T1071, T1041...</text>
 
- <!-- Sidebar: Feature Details -->
- <g transform="translate(1020, 305)">
- <rect x="0" y="0" width="320" height="220" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1" filter="url(#shadow)"/>
- <rect x="0" y="0" width="320" height="4" rx="2" fill="#06b6d4"/>
- <text x="160" y="28" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">46 Feature Dimensions</text>
+ <!-- SHAP -->
+ <rect x="360" y="208" width="300" height="75" rx="10" fill="url(#alertCard)" filter="url(#shadow)" stroke="#EF4444" stroke-width="1.5" opacity="0.85"/>
+ <text x="510" y="228" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="600">SHAP Explainability</text>
+ <line x1="375" y1="238" x2="645" y2="238" stroke="#B91C1C" stroke-width="0.5" opacity="0.5"/>
+ <text x="510" y="254" text-anchor="middle" fill="#FCA5A5" font-size="10">DeepExplainer: per-feature attribution</text>
+ <text x="510" y="269" text-anchor="middle" fill="#FCA5A5" font-size="10">Top-K contributors + base_value + predicted_value</text>
 
- <text x="20" y="52" fill="#06b6d4" font-size="11" font-weight="600">Flow-Level (11)</text>
- <text x="20" y="68" fill="#94a3b8" font-size="10">Duration · Fwd Pkts · Bwd Pkts · Flow Byts/s</text>
- <text x="20" y="82" fill="#94a3b8" font-size="10">Fwd Pkt Len · Bwd Pkt Len · Pkt Len Mean/Std</text>
+ <!-- Risk Triage -->
+ <rect x="360" y="298" width="300" height="65" rx="10" fill="#991B1B" stroke="#EF4444" stroke-width="1.5"/>
+ <text x="510" y="320" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="600">Risk Triage Engine</text>
+ <line x1="375" y1="330" x2="645" y2="330" stroke="#B91C1C" stroke-width="0.5" opacity="0.5"/>
+ <text x="510" y="348" text-anchor="middle" fill="#FCA5A5" font-size="10">P &gt; 0.70 → CRITICAL → SDN_QUARANTINE</text>
+ <text x="510" y="358" text-anchor="middle" fill="#FCA5A5" font-size="9.5">P 0.40-0.70 → WARN → SOC Alert</text>
 
- <text x="20" y="104" fill="#10b981" font-size="11" font-weight="600">Packet-Level (12)</text>
- <text x="20" y="120" fill="#94a3b8" font-size="10">SYN/ACK/FIN/RST Counts · Push Flags</text>
- <text x="20" y="134" fill="#94a3b8" font-size="10">Header Len · Win Bytes · TCP Flags</text>
+ <!-- Response -->
+ <text x="380" y="385" fill="#F59E0B" font-size="10" font-weight="600" letter-spacing="1.5">AUTOMATED RESPONSE</text>
+ <line x1="380" y1="389" x2="620" y2="389" stroke="#B45309" stroke-width="1"/>
 
- <text x="20" y="156" fill="#8b5cf6" font-size="11" font-weight="600">Time &amp; Interval (8)</text>
- <text x="20" y="172" fill="#94a3b8" font-size="10">Inter-arrival Mean/Std/Min/Max · Idle Time</text>
+ <rect x="360" y="398" width="300" height="90" rx="10" fill="url(#resultCard)" filter="url(#shadow)" stroke="#F59E0B" stroke-width="1.5"/>
+ <text x="510" y="420" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="600">Automated Actions</text>
+ <line x1="375" y1="430" x2="645" y2="430" stroke="#B45309" stroke-width="0.5" opacity="0.5"/>
+ <text x="510" y="448" text-anchor="middle" fill="#FCD34D" font-size="10">SDN quarantine rule deployment</text>
+ <text x="510" y="462" text-anchor="middle" fill="#FCD34D" font-size="10">Firewall ACL updates via REST API</text>
+ <text x="510" y="476" text-anchor="middle" fill="#FCD34D" font-size="10">Real-time alert to SOC dashboard</text>
 
- <text x="20" y="194" fill="#f59e0b" font-size="11" font-weight="600">Byte &amp; Payload (15)</text>
- <text x="20" y="210" fill="#94a3b8" font-size="10">Total/Active/Idle Bytes · Subflow Counts</text>
- </g>
+ <!-- Dashboard -->
+ <text x="380" y="510" fill="#10B981" font-size="10" font-weight="600" letter-spacing="1.5">VISUALIZATION</text>
+ <line x1="380" y1="514" x2="580" y2="514" stroke="#065F46" stroke-width="1"/>
 
- <!-- Sidebar: Model Details -->
- <g transform="translate(1020, 540)">
- <rect x="0" y="0" width="320" height="200" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1" filter="url(#shadow)"/>
- <rect x="0" y="0" width="320" height="4" rx="2" fill="#8b5cf6"/>
- <text x="160" y="28" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">Three Dynamic Models</text>
+ <rect x="360" y="522" width="300" height="75" rx="10" fill="url(#dashCard)" filter="url(#shadow)" stroke="#10B981" stroke-width="1.5"/>
+ <text x="510" y="544" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="600">SOC Dashboard</text>
+ <line x1="375" y1="554" x2="645" y2="554" stroke="#065F46" stroke-width="0.5" opacity="0.5"/>
+ <text x="510" y="570" text-anchor="middle" fill="#A7F3D0" font-size="10">Streamlit: Threat Gauge · Topology Map</text>
+ <text x="510" y="585" text-anchor="middle" fill="#A7F3D0" font-size="10">MITRE Navigator · SHAP Charts · Timeline</text>
 
- <text x="20" y="52" fill="#06b6d4" font-size="11" font-weight="600">LSTM (2-Layer)</text>
- <text x="20" y="68" fill="#94a3b8" font-size="10">32 → 128 → 32 hidden units</text>
- <text x="20" y="82" fill="#94a3b8" font-size="10">Temporal sequence modeling</text>
+ <!-- ===== FEATURE CATEGORIES BREAKDOWN ===== -->
+ <text x="40" y="640" fill="#64748B" font-size="10" font-weight="600" letter-spacing="1.5">46 FEATURES BY CATEGORY</text>
+ <line x1="40" y1="644" x2="300" y2="644" stroke="#334155" stroke-width="1"/>
 
- <text x="20" y="104" fill="#10b981" font-size="11" font-weight="600">Transformer (256-dim)</text>
- <text x="20" y="120" fill="#94a3b8" font-size="10">Positional Encoding · Multi-Head Attention</text>
- <text x="20" y="134" fill="#94a3b8" font-size="10">Long-range dependency capture</text>
+ <rect x="40" y="652" width="130" height="58" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+ <text x="105" y="668" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="500">Flow-Level</text>
+ <text x="105" y="683" text-anchor="middle" fill="#3B82F6" font-size="18" font-weight="700">11</text>
+ <text x="105" y="698" text-anchor="middle" fill="#64748B" font-size="8.5">Duration, bytes, packets</text>
 
- <text x="20" y="156" fill="#8b5cf6" font-size="11" font-weight="600">GNN / TGAT</text>
- <text x="20" y="172" fill="#94a3b8" font-size="10">Temporal Graph Attention (host nodes)</text>
- <text x="20" y="186" fill="#94a3b8" font-size="10">EvolveGCN dynamic graph evolution</text>
- </g>
+ <rect x="180" y="652" width="130" height="58" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+ <text x="245" y="668" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="500">Packet-Level</text>
+ <text x="245" y="683" text-anchor="middle" fill="#8B5CF6" font-size="18" font-weight="700">12</text>
+ <text x="245" y="698" text-anchor="middle" fill="#64748B" font-size="8.5">TCP flags, window, entropy</text>
 
- <!-- Bottom: Risk Threshold -->
- <rect x="30" y="640" width="960" height="100" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1" filter="url(#shadow)"/>
- <rect x="30" y="640" width="960" height="4" rx="2" fill="#f43f5e"/>
- <text x="510" y="668" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">Risk Scoring &amp; Automated Response</text>
- <text x="60" y="692" text-anchor="start" fill="#f43f5e" font-size="11" font-weight="600">P &gt; 0.70:</text>
- <text x="130" y="692" text-anchor="start" fill="#94a3b8" font-size="11">CRITICAL — Instant Alert + SDN Quarantine</text>
- <text x="60" y="712" text-anchor="start" fill="#f59f0b" font-size="11" font-weight="600">P 0.40-0.70:</text>
- <text x="150" y="712" text-anchor="start" fill="#94a3b8" font-size="11">WARNING — Analyst Review + Monitor</text>
- <text x="60" y="732" text-anchor="start" fill="#10b981" font-size="11" font-weight="600">P &lt; 0.40:</text>
- <text x="130" y="732" text-anchor="start" fill="#94a3b8" font-size="11">NORMAL — Baseline Monitoring</text>
+ <rect x="320" y="652" width="130" height="58" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+ <text x="385" y="668" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="500">Time &amp; Interval</text>
+ <text x="385" y="683" text-anchor="middle" fill="#10B981" font-size="18" font-weight="700">8</text>
+ <text x="385" y="698" text-anchor="middle" fill="#64748B" font-size="8.5">IAT stats, idle times</text>
 
- <!-- Legend -->
- <g transform="translate(1020, 650)">
- <rect x="0" y="0" width="320" height="90" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
- <text x="160" y="22" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">Legend</text>
- <circle cx="30" cy="48" r="6" fill="#06b6d4" opacity="0.3" stroke="#06b6d4" stroke-width="1.5"/>
- <text x="46" y="52" fill="#94a3b8" font-size="10">Ingestion &amp; Network I/O</text>
- <circle cx="180" cy="48" r="6" fill="#10b981" opacity="0.3" stroke="#10b981" stroke-width="1.5"/>
- <text x="196" y="52" fill="#94a3b8" font-size="10">Processing &amp; Storage</text>
- <circle cx="30" cy="74" r="6" fill="#8b5cf6" opacity="0.3" stroke="#8b5cf6" stroke-width="1.5"/>
- <text x="46" y="78" fill="#94a3b8" font-size="10">AI / World Model</text>
- <circle cx="180" cy="74" r="6" fill="#f59f0b" opacity="0.3" stroke="#f59f0b" stroke-width="1.5"/>
- <text x="196" y="78" fill="#94a3b8" font-size="10">Analysis &amp; Mapping</text>
- <line x1="250" y1="70" x2="310" y2="70" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrowheadRose)"/>
- <text x="250" y="86" fill="#94a3b8" font-size="10">Feedback Loop</text>
- </g>
+ <rect x="460" y="652" width="130" height="58" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+ <text x="525" y="668" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="500">Byte &amp; Payload</text>
+ <text x="525" y="683" text-anchor="middle" fill="#F59E0B" font-size="18" font-weight="700">15</text>
+ <text x="525" y="698" text-anchor="middle" fill="#64748B" font-size="8.5">Entropy, TTL, subflows</text>
+
+ <!-- ===== KEY INNOVATION HIGHLIGHT ===== -->
+ <text x="640" y="640" fill="#64748B" font-size="10" font-weight="600" letter-spacing="1.5">CORE INNOVATION</text>
+ <line x1="640" y1="644" x2="900" y2="644" stroke="#334155" stroke-width="1"/>
+
+ <rect x="640" y="652" width="340" height="95" rx="8" fill="#1E293B" stroke="#8B5CF6" stroke-width="1.5"/>
+ <text x="810" y="672" text-anchor="middle" fill="#C4B5FD" font-size="11" font-weight="600">World Models for Cyber Defense</text>
+ <line x1="655" y1="682" x2="965" y2="682" stroke="#4C1D95" stroke-width="0.5"/>
+ <text x="810" y="698" text-anchor="middle" fill="#94A3B8" font-size="9.5">Traditional IDS: y = f(x) — static classification</text>
+ <text x="810" y="712" text-anchor="middle" fill="#94A3B8" font-size="9.5">NetSentinel: P(Sₜ₊₁ | Sₜ, Gₜ) — forward simulation</text>
+ <text x="810" y="726" text-anchor="middle" fill="#A78BFA" font-size="9.5">K-step rollouts predict attack trajectories</text>
+ <text x="810" y="740" text-anchor="middle" fill="#A78BFA" font-size="9.5">before the kill chain completes</text>
+
+ <!-- ===== FOOTER ===== -->
+ <line x1="40" y1="790" x2="1360" y2="790" stroke="#334155" stroke-width="0.5"/>
+ <text x="700" y="812" text-anchor="middle" fill="#64748B" font-size="10">NetSentinel AI — SIH 2026 · Problem ID: SIH26153 · NTRO (National Technical Research Organisation)</text>
 </svg>

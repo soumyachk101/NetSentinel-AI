@@ -1,468 +1,448 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1020" width="100%" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="100%" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif">
  <defs>
  <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
- <stop offset="0%" style="stop-color:#0a0f1a;stop-opacity:1"/>
- <stop offset="100%" style="stop-color:#111827;stop-opacity:1"/>
+ <stop offset="0%" style="stop-color:#0F172A;stop-opacity:1"/>
+ <stop offset="100%" style="stop-color:#0F172A;stop-opacity:1"/>
  </linearGradient>
- <linearGradient id="zonePast" x1="0%" y1="0%" x2="100%" y2="100%">
- <stop offset="0%" style="stop-color:#0c4a6e;stop-opacity:0.18"/>
- <stop offset="100%" style="stop-color:#0c4a6e;stop-opacity:0.04"/>
+ <linearGradient id="zoneIngest" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:0.08"/>
+ <stop offset="100%" style="stop-color:#3B82F6;stop-opacity:0.02"/>
  </linearGradient>
- <linearGradient id="zonePresent" x1="0%" y1="0%" x2="100%" y2="100%">
- <stop offset="0%" style="stop-color:#1e3a5f;stop-opacity:0.3"/>
- <stop offset="100%" style="stop-color:#1e1b4b;stop-opacity:0.1"/>
+ <linearGradient id="zoneFeature" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:0.10"/>
+ <stop offset="100%" style="stop-color:#3B82F6;stop-opacity:0.03"/>
  </linearGradient>
- <linearGradient id="zoneForecast" x1="0%" y1="0%" x2="100%" y2="100%">
- <stop offset="0%" style="stop-color:#4c1d95;stop-opacity:0.3"/>
- <stop offset="100%" style="stop-color:#2e1065;stop-opacity:0.08"/>
+ <linearGradient id="zoneSim" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#0D9488;stop-opacity:0.10"/>
+ <stop offset="100%" style="stop-color:#0D9488;stop-opacity:0.03"/>
  </linearGradient>
- <linearGradient id="zoneAlert" x1="0%" y1="0%" x2="100%" y2="100%">
- <stop offset="0%" style="stop-color:#7c2d12;stop-opacity:0.3"/>
- <stop offset="100%" style="stop-color:#431407;stop-opacity:0.08"/>
+ <linearGradient id="zoneMitre" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#F59E0B;stop-opacity:0.10"/>
+ <stop offset="100%" style="stop-color:#F59E0B;stop-opacity:0.03"/>
  </linearGradient>
- <linearGradient id="zoneSdn" x1="0%" y1="0%" x2="100%" y2="100%">
- <stop offset="0%" style="stop-color:#14532d;stop-opacity:0.3"/>
- <stop offset="100%" style="stop-color:#052e16;stop-opacity:0.08"/>
+ <linearGradient id="zoneResponse" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#10B981;stop-opacity:0.10"/>
+ <stop offset="100%" style="stop-color:#10B981;stop-opacity:0.03"/>
  </linearGradient>
  <linearGradient id="gradLine" x1="0%" y1="0%" x2="100%" y2="0%">
- <stop offset="0%" style="stop-color:#22d3ee;stop-opacity:0"/>
- <stop offset="8%" style="stop-color:#22d3ee;stop-opacity:0.7"/>
- <stop offset="92%" style="stop-color:#34d399;stop-opacity:0.7"/>
- <stop offset="100%" style="stop-color:#34d399;stop-opacity:0"/>
+ <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:0.6"/>
+ <stop offset="50%" style="stop-color:#0D9488;stop-opacity:0.6"/>
+ <stop offset="100%" style="stop-color:#10B981;stop-opacity:0.6"/>
  </linearGradient>
 
  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
- <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.4" opacity="0.3"/>
+ <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="0.5" opacity="0.35"/>
  </pattern>
 
- <filter id="glowCyan" x="-30%" y="-30%" width="160%" height="160%">
- <feGaussianBlur stdDeviation="5" result="blur"/>
- <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+ <filter id="shadow" x="-3%" y="-3%" width="106%" height="106%">
+ <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.25"/>
  </filter>
- <filter id="glowPurple" x="-30%" y="-30%" width="160%" height="160%">
- <feGaussianBlur stdDeviation="5" result="blur"/>
- <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+ <filter id="shadowSm" x="-3%" y="-3%" width="106%" height="106%">
+ <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000000" flood-opacity="0.2"/>
  </filter>
- <filter id="glowRed" x="-30%" y="-30%" width="160%" height="160%">
+ <filter id="alertGlow" x="-30%" y="-30%" width="160%" height="160%">
  <feGaussianBlur stdDeviation="6" result="blur"/>
  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
  </filter>
- <filter id="softShadow" x="-5%" y="-5%" width="110%" height="110%">
- <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000" flood-opacity="0.3"/>
- </filter>
- <filter id="zoneShadow" x="-1%" y="-1%" width="102%" height="102%">
- <feDropShadow dx="0" dy="0" stdDeviation="14" flood-color="#000" flood-opacity="0.12"/>
- </filter>
 
- <marker id="arrCyan" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto">
- <polygon points="0 0, 12 4, 0 8" fill="#22d3ee" opacity="0.8"/>
+ <marker id="arr" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+ <polygon points="0 0, 10 3.5, 0 7" fill="#3B82F6" opacity="0.7"/>
  </marker>
- <marker id="arrEmerald" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto">
- <polygon points="0 0, 12 4, 0 8" fill="#34d399" opacity="0.8"/>
+ <marker id="arrTeal" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+ <polygon points="0 0, 10 3.5, 0 7" fill="#0D9488" opacity="0.7"/>
  </marker>
- <marker id="arrPurple" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto">
- <polygon points="0 0, 12 4, 0 8" fill="#a78bfa" opacity="0.8"/>
+ <marker id="arrGreen" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+ <polygon points="0 0, 10 3.5, 0 7" fill="#10B981" opacity="0.7"/>
  </marker>
- <marker id="arrRose" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto">
- <polygon points="0 0, 12 4, 0 8" fill="#fb7185" opacity="0.8"/>
+ <marker id="arrAmber" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+ <polygon points="0 0, 10 3.5, 0 7" fill="#F59E0B" opacity="0.7"/>
  </marker>
- <marker id="arrAmber" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto">
- <polygon points="0 0, 12 4, 0 8" fill="#fbbf24" opacity="0.8"/>
+ <marker id="arrRed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+ <polygon points="0 0, 10 3.5, 0 7" fill="#EF4444" opacity="0.7"/>
  </marker>
- <marker id="arrRed" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto">
- <polygon points="0 0, 12 4, 0 8" fill="#ef4444" opacity="0.8"/>
- </marker>
- <marker id="dashGrey" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
- <polygon points="0 0, 10 3.5, 0 7" fill="#64748b" opacity="0.5"/>
- </marker>
-
- <style>
- .flow { stroke-dasharray: 8 4; animation: flowAnim 1.2s linear infinite; }
- .flow-slow { stroke-dasharray: 6 6; animation: flowAnim 2s linear infinite; }
- .flow-fast { stroke-dasharray: 4 4; animation: flowAnim 0.8s linear infinite; }
- @keyframes flowAnim { to { stroke-dashoffset: -24; } }
- @keyframes pulse { 0%, 100% { opacity: 0.5; r: 5; } 50% { opacity: 1; r: 8; } }
- .pulse { animation: pulse 2s ease-in-out infinite; }
- .pulse1 { animation: pulse 2s ease-in-out 0.3s infinite; }
- .pulse2 { animation: pulse 2s ease-in-out 0.6s infinite; }
- .pulse3 { animation: pulse 2s ease-in-out 0.9s infinite; }
- html[data-motion="still"] .flow, html[data-motion="still"] .flow-slow, html[data-motion="still"] .flow-fast,
- html[data-motion="still"] .pulse, html[data-motion="still"] .pulse1, html[data-motion="still"] .pulse2, html[data-motion="still"] .pulse3 { animation: none; }
- html[data-embed="true"] .flow, html[data-embed="true"] .flow-slow, html[data-embed="true"] .flow-fast,
- html[data-embed="true"] .pulse, html[data-embed="true"] .pulse1, html[data-embed="true"] .pulse2, html[data-embed="true"] .pulse3 { animation: none; }
- </style>
  </defs>
 
- <rect width="1600" height="1020" fill="url(#bg)"/>
- <rect width="1600" height="1020" fill="url(#grid)"/>
- <circle cx="300" cy="200" r="200" fill="#22d3ee" opacity="0.02" filter="url(#glowCyan)"/>
- <circle cx="1300" cy="200" r="180" fill="#a78bfa" opacity="0.02" filter="url(#glowPurple)"/>
- <circle cx="800" cy="700" r="200" fill="#ef4444" opacity="0.015" filter="url(#glowRed)"/>
+ <rect width="1600" height="980" fill="#0F172A"/>
+ <rect width="1600" height="980" fill="url(#grid)"/>
 
  <!-- Title -->
- <rect x="0" y="0" width="1600" height="72" fill="#0a0f1a" opacity="0.93"/>
- <rect x="0" y="68" width="1600" height="3" fill="url(#gradLine)"/>
- <text x="800" y="26" text-anchor="middle" fill="#f1f5f9" font-size="19" font-weight="700" letter-spacing="1.5">NETSENTINEL AI — ATTACK FORECASTING FLOW</text>
- <text x="800" y="50" text-anchor="middle" fill="#94a3b8" font-size="11" letter-spacing="2.5">PAST NETWORK STATE → PRESENT ANALYSIS → FUTURE FORECAST → PROACTIVE INTERVENTION</text>
+ <rect x="0" y="0" width="1600" height="60" fill="#0F172A" opacity="0.95"/>
+ <rect x="0" y="58" width="1600" height="2" fill="url(#gradLine)" opacity="0.5"/>
+ <text x="800" y="22" text-anchor="middle" fill="#F8FAFC" font-size="18" font-weight="700" letter-spacing="1.5">NETSENTINEL AI — ATTACK FORECASTING WORKFLOW</text>
+ <text x="800" y="44" text-anchor="middle" fill="#94A3B8" font-size="11" letter-spacing="2">RAW TRAFFIC → FEATURE EXTRACTION → WORLD MODEL SIMULATION → K=5 ROLLOUT → MITRE MAPPING → RISK SCORING → AUTOMATED RESPONSE</text>
 
- <!-- ==================== PAST STATE (y: 80-200) ==================== -->
- <rect x="30" y="78" width="1540" height="120" rx="14" fill="url(#zonePast)" stroke="#0e7490" stroke-width="1" filter="url(#zoneShadow)"/>
- <rect x="30" y="78" width="1540" height="4" rx="2" fill="#22d3ee" opacity="0.5"/>
- <text x="50" y="102" fill="#22d3ee" font-size="11" font-weight="700" letter-spacing="2">PAST NETWORK STATE — HISTORICAL OBSERVATIONS</text>
+ <!-- ===== PHASE 1: INGEST (y: 72-190) ===== -->
+ <rect x="30" y="72" width="1540" height="118" rx="10" fill="url(#zoneIngest)" stroke="#334155" stroke-width="1" filter="url(#shadow)"/>
+ <rect x="30" y="72" width="1540" height="3" fill="#3B82F6" opacity="0.4"/>
+ <text x="50" y="96" fill="#3B82F6" font-size="10" font-weight="700" letter-spacing="2">PHASE 1 · RAW TRAFFIC INGESTION</text>
 
- <g transform="translate(50, 114)" filter="url(#softShadow)">
- <rect x="0" y="0" width="180" height="68" rx="8" fill="#164e63" stroke="#22d3ee" stroke-width="1.2"/>
- <rect x="0" y="0" width="5" height="68" rx="3" fill="#22d3ee"/>
- <text x="18" y="18" fill="#e2e8f0" font-size="10" font-weight="600">S₀ · S₁ · S₂ · S₃</text>
- <text x="18" y="34" fill="#94a3b8" font-size="9">Observed network states</text>
- <text x="18" y="50" fill="#64748b" font-size="9">Historical time windows</text>
+ <g transform="translate(50, 108)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="200" height="52" rx="8" fill="#1E293B" stroke="#3B82F6" stroke-width="1.2"/>
+ <rect x="0" y="0" width="4" height="52" rx="2" fill="#3B82F6"/>
+ <text x="16" y="14" fill="#93C5FD" font-size="10" font-weight="600">Raw PCAP</text>
+ <text x="16" y="28" fill="#94A3B8" font-size="9">Network packet capture</text>
+ <text x="16" y="44" fill="#64748B" font-size="8.5">.pcap / .pcapng</text>
  </g>
 
- <line x1="240" y1="148" x2="310" y2="148" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrCyan)" class="flow"/>
- <text x="258" y="140" fill="#22d3ee" font-size="8.5" font-weight="600">t-4…t-1</text>
+ <line x1="260" y1="134" x2="320" y2="134" stroke="#3B82F6" stroke-width="1.2" marker-end="url(#arr)"/>
 
- <g transform="translate(320, 114)" filter="url(#softShadow)">
- <rect x="0" y="0" width="240" height="68" rx="8" fill="#0e4d5c" stroke="#06b6d4" stroke-width="1.3"/>
- <rect x="0" y="0" width="5" height="68" rx="3" fill="#06b6d4"/>
- <text x="18" y="18" fill="#67e8f9" font-size="10" font-weight="600">G₀ · G₁ · G₂ · G₃</text>
- <text x="18" y="34" fill="#94a3b8" font-size="9">Graph snapshots</text>
- <text x="18" y="50" fill="#94a3b8" font-size="9">Host-to-host connectivity</text>
+ <g transform="translate(330, 108)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="180" height="52" rx="8" fill="#1E293B" stroke="#3B82F6" stroke-width="1.2"/>
+ <rect x="0" y="0" width="4" height="52" rx="2" fill="#3B82F6"/>
+ <text x="16" y="14" fill="#93C5FD" font-size="10" font-weight="600">CSV / NetFlow</text>
+ <text x="16" y="28" fill="#94A3B8" font-size="9">Zeek / CICFlowMeter</text>
+ <text x="16" y="44" fill="#64748B" font-size="8.5">Structured flow data</text>
  </g>
 
- <line x1="570" y1="148" x2="640" y2="148" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrPurple)" class="flow-slow"/>
- <text x="590" y="140" fill="#a78bfa" font-size="8.5" font-weight="600">temporal</text>
+ <line x1="520" y1="134" x2="600" y2="134" stroke="#64748B" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+ <text x="550" y="126" fill="#64748B" font-size="8">merge</text>
 
- <g transform="translate(650, 114)" filter="url(#softShadow)">
- <rect x="0" y="0" width="220" height="68" rx="8" fill="#1e3a5f" stroke="#6366f1" stroke-width="1.3"/>
- <rect x="0" y="0" width="5" height="68" rx="3" fill="#6366f1"/>
- <text x="18" y="18" fill="#c7d2fe" font-size="10" font-weight="600">46 Raw Features</text>
- <text x="18" y="34" fill="#94a3b8" font-size="9">Flow · Packet · Time · Byte</text>
- <text x="18" y="50" fill="#64748b" font-size="9">Per-flow statistics</text>
+ <g transform="translate(610, 108)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="260" height="52" rx="8" fill="#1E293B" stroke="#3B82F6" stroke-width="1.3"/>
+ <rect x="0" y="0" width="4" height="52" rx="2" fill="#3B82F6"/>
+ <text x="16" y="14" fill="#93C5FD" font-size="10" font-weight="600">60s Sliding Window</text>
+ <text x="16" y="28" fill="#94A3B8" font-size="9">Per-window flow extraction</text>
+ <text x="16" y="44" fill="#64748B" font-size="8.5">Overlapping windows</text>
  </g>
 
- <line x1="880" y1="148" x2="950" y2="148" stroke="#6366f1" stroke-width="1.5" marker-end="url(#dashGrey)" class="flow-slow"/>
- <text x="900" y="140" fill="#64748b" font-size="8">→ 32-dim</text>
+ <!-- Down arrow -->
+ <line x1="740" y1="160" x2="740" y2="198" stroke="#3B82F6" stroke-width="1.2" marker-end="url(#arr)"/>
 
- <g transform="translate(960, 114)" filter="url(#softShadow)">
- <rect x="0" y="0" width="260" height="68" rx="8" fill="#1e3a5f" stroke="#22d3ee" stroke-width="1.5"/>
- <rect x="0" y="0" width="5" height="68" rx="3" fill="#22d3ee"/>
- <text x="18" y="18" fill="#67e8f9" font-size="10" font-weight="600">32-dim State Vector Sₜ</text>
- <text x="18" y="34" fill="#94a3b8" font-size="9">Continuous latent representation</text>
- <text x="18" y="50" fill="#64748b" font-size="9">Compressed from 46 features</text>
+ <!-- ===== PHASE 2: FEATURE ENGINEERING (y: 202-320) ===== -->
+ <rect x="30" y="202" width="1540" height="118" rx="10" fill="url(#zoneFeature)" stroke="#334155" stroke-width="1" filter="url(#shadow)"/>
+ <rect x="30" y="202" width="1540" height="3" fill="#3B82F6" opacity="0.4"/>
+ <text x="50" y="226" fill="#3B82F6" font-size="10" font-weight="700" letter-spacing="2">PHASE 2 · FEATURE EXTRACTION (46 dims → 32D)</text>
+
+ <g transform="translate(50, 238)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="340" height="62" rx="8" fill="#1E293B" stroke="#3B82F6" stroke-width="1.2"/>
+ <rect x="0" y="0" width="4" height="62" rx="2" fill="#3B82F6"/>
+ <text x="16" y="14" fill="#93C5FD" font-size="10" font-weight="600">46 Features Extracted</text>
+ <text x="16" y="30" fill="#94A3B8" font-size="9">Flow(11) · Packet(12) · Time(8) · Byte(15)</text>
+ <text x="16" y="46" fill="#94A3B8" font-size="9">Statistical per-flow features</text>
  </g>
 
- <line x1="1230" y1="148" x2="1300" y2="148" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrCyan)" class="flow"/>
+ <line x1="400" y1="269" x2="470" y2="269" stroke="#64748B" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+ <text x="420" y="261" fill="#64748B" font-size="8">normalize</text>
 
- <g transform="translate(1310, 114)" filter="url(#softShadow)">
- <rect x="0" y="0" width="220" height="68" rx="8" fill="#164e63" stroke="#06b6d4" stroke-width="1.2"/>
- <rect x="0" y="0" width="5" height="68" rx="3" fill="#06b6d4"/>
- <text x="18" y="18" fill="#67e8f9" font-size="10" font-weight="600">World Model Training</text>
- <text x="18" y="34" fill="#94a3b8" font-size="9">Learns P(Sₜ₊₁ | Sₜ, Gₜ)</text>
- <text x="18" y="50" fill="#64748b" font-size="9">LSTM · Transformer · GNN</text>
+ <g transform="translate(480, 238)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="280" height="62" rx="8" fill="#1E293B" stroke="#0D9488" stroke-width="1.3"/>
+ <rect x="0" y="0" width="4" height="62" rx="2" fill="#0D9488"/>
+ <text x="16" y="14" fill="#5EEAD4" font-size="10" font-weight="600">Min-Max + Log Transform</text>
+ <text x="16" y="30" fill="#94A3B8" font-size="9">46D → 32D compression</text>
+ <text x="16" y="46" fill="#94A3B8" font-size="9">Normalization pipeline</text>
  </g>
 
- <!-- ==================== PRESENT (y: 206-340) ==================== -->
- <rect x="30" y="206" width="1540" height="132" rx="14" fill="url(#zonePresent)" stroke="#334155" stroke-width="1" filter="url(#zoneShadow)"/>
- <rect x="30" y="206" width="1540" height="4" rx="2" fill="#3b82f6" opacity="0.5"/>
- <text x="50" y="230" fill="#3b82f6" font-size="11" font-weight="700" letter-spacing="2">PRESENT — CURRENT ANALYSIS (t = now)</text>
+ <line x1="770" y1="269" x2="840" y2="269" stroke="#0D9488" stroke-width="1.2" marker-end="url(#arrTeal)"/>
 
- <g transform="translate(50, 242)" filter="url(#softShadow)">
- <rect x="0" y="0" width="260" height="80" rx="10" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1.4"/>
- <rect x="0" y="0" width="6" height="80" rx="3" fill="#3b82f6"/>
- <text x="22" y="20" fill="#93c5fd" font-size="11" font-weight="600">Current State Sₙ</text>
- <text x="22" y="38" fill="#94a3b8" font-size="9.5">Latest 32-dim vector</text>
- <text x="22" y="54" fill="#94a3b8" font-size="9.5">Current graph Gₙ</text>
- <text x="22" y="68" fill="#64748b" font-size="8.5">Real-time traffic snapshot</text>
+ <g transform="translate(850, 238)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="260" height="62" rx="8" fill="#1E293B" stroke="#0D9488" stroke-width="1.3"/>
+ <rect x="0" y="0" width="4" height="62" rx="2" fill="#0D9488"/>
+ <text x="16" y="14" fill="#5EEAD4" font-size="10" font-weight="600">State Vector S&#x1D4D2;&#x1D4D2; (32D)</text>
+ <text x="16" y="30" fill="#94A3B8" font-size="9">Continuous latent representation</text>
+ <text x="16" y="46" fill="#94A3B8" font-size="9">+ Graph Snapshot G&#x1D4D2;&#x1D4D2;</text>
  </g>
 
- <line x1="320" y1="282" x2="400" y2="282" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#dashGrey)" class="flow-slow"/>
- <text x="350" y="274" fill="#64748b" font-size="8">input</text>
+ <line x1="1120" y1="269" x2="1230" y2="269" stroke="#0D9488" stroke-width="1.2" marker-end="url(#arrTeal)"/>
 
- <g transform="translate(410, 242)" filter="url(#softShadow)">
- <rect x="0" y="0" width="340" height="80" rx="10" fill="#172554" stroke="#6366f1" stroke-width="1.3"/>
- <rect x="0" y="0" width="6" height="80" rx="3" fill="#6366f1"/>
- <text x="22" y="20" fill="#c7d2fe" font-size="11" font-weight="600">World Model Inference</text>
- <text x="22" y="38" fill="#94a3b8" font-size="9.5">K-step forward rollout</text>
- <text x="22" y="54" fill="#94a3b8" font-size="9">P(Sₙ₊₁, Sₙ₊₂, …, Sₙ₊₅ | Sₙ, Gₙ)</text>
- <text x="22" y="68" fill="#64748b" font-size="8.5">Autoregressive simulation K=5</text>
+ <g transform="translate(1240, 238)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="260" height="62" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1" stroke-dasharray="6 3"/>
+ <rect x="0" y="0" width="4" height="62" rx="2" fill="#64748B" opacity="0.5"/>
+ <text x="16" y="14" fill="#CBD5E1" font-size="10" font-weight="600">TimescaleDB</text>
+ <text x="16" y="30" fill="#94A3B8" font-size="9">State vectors persisted</text>
+ <text x="16" y="46" fill="#64748B" font-size="8.5">Hypertable storage</text>
  </g>
 
- <line x1="760" y1="282" x2="840" y2="282" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrPurple)" class="flow"/>
+ <!-- Down arrow -->
+ <line x1="1370" y1="300" x2="1370" y2="338" stroke="#0D9488" stroke-width="1.2" marker-end="url(#arrTeal)"/>
 
- <g transform="translate(850, 242)" filter="url(#softShadow)">
- <rect x="0" y="0" width="260" height="80" rx="10" fill="url(#nodeLSTM)" stroke="#06b6d4" stroke-width="1.3"/>
- <rect x="0" y="0" width="6" height="80" rx="3" fill="#06b6d4"/>
- <text x="22" y="20" fill="#22d3ee" font-size="11" font-weight="600">Ensemble Prediction</text>
- <text x="22" y="38" fill="#94a3b8" font-size="9.5">LSTM + Transformer + GNN</text>
- <text x="22" y="54" fill="#94a3b8" font-size="9">Weighted ensemble of K=5</text>
- <text x="22" y="68" fill="#64748b" font-size="8.5">per-model rollouts</text>
+ <!-- ===== PHASE 3: WORLD MODEL SIMULATION (y: 342-460) ===== -->
+ <rect x="30" y="342" width="1540" height="118" rx="10" fill="url(#zoneSim)" stroke="#334155" stroke-width="1" filter="url(#shadow)"/>
+ <rect x="30" y="342" width="1540" height="3" fill="#0D9488" opacity="0.4"/>
+ <text x="50" y="366" fill="#0D9488" font-size="10" font-weight="700" letter-spacing="2">PHASE 3 · WORLD MODEL SIMULATION</text>
+
+ <g transform="translate(50, 378)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="340" height="52" rx="8" fill="#1E293B" stroke="#0D9488" stroke-width="1.3"/>
+ <rect x="0" y="0" width="4" height="52" rx="2" fill="#0D9488"/>
+ <text x="16" y="14" fill="#5EEAD4" font-size="10" font-weight="600">LSTM + Transformer + GNN</text>
+ <text x="16" y="30" fill="#94A3B8" font-size="9">3-model ensemble inference</text>
+ <text x="16" y="46" fill="#64748B" font-size="8.5">S&#x1D4D2;, G&#x1D4D2; as input</text>
  </g>
 
- <line x1="1120" y1="282" x2="1200" y2="282" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrAmber)" class="flow"/>
+ <line x1="400" y1="404" x2="500" y2="404" stroke="#0D9488" stroke-width="1.2" marker-end="url(#arrTeal)"/>
 
- <g transform="translate(1210, 242)" filter="url(#softShadow)">
- <rect x="0" y="0" width="280" height="80" rx="10" fill="#7c2d12" stroke="#f97316" stroke-width="1.4"/>
- <rect x="0" y="0" width="6" height="80" rx="3" fill="#f97316"/>
- <text x="22" y="20" fill="#fdba74" font-size="11" font-weight="600">6-Class Classification</text>
- <text x="22" y="38" fill="#94a3b8" font-size="9.5">Softmax over MITRE stages</text>
- <text x="22" y="54" fill="#94a3b8" font-size="9">Argmax → predicted_stage</text>
- <text x="22" y="68" fill="#f97316" font-size="8.5" font-weight="600">P(infiltration) = max(softmax)</text>
+ <g transform="translate(510, 378)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="340" height="52" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-width="1.3"/>
+ <rect x="0" y="0" width="4" height="52" rx="2" fill="#F59E0B"/>
+ <text x="16" y="14" fill="#FCD34D" font-size="10" font-weight="600">K=5 Forward Rollout</text>
+ <text x="16" y="30" fill="#94A3B8" font-size="9">Autoregressive simulation</text>
+ <text x="16" y="46" fill="#64748B" font-size="8.5">P(S&#x1D4D2;&#x209A;&#x208A;&#x2081;) … P(S&#x1D4D2;&#x209A;&#x208A;&#x2085;)</text>
  </g>
 
- <!-- ==================== FORECAST HORIZON (y: 346-480) ==================== -->
- <rect x="30" y="346" width="1540" height="132" rx="14" fill="url(#zoneForecast)" stroke="#6d28d9" stroke-width="1" filter="url(#zoneShadow)"/>
- <rect x="30" y="346" width="1540" height="4" rx="2" fill="#a78bfa" opacity="0.5"/>
- <text x="50" y="370" fill="#a78bfa" font-size="11" font-weight="700" letter-spacing="2">FUTURE — K-STEP FORECAST HORIZON (K = 5)</text>
+ <line x1="860" y1="404" x2="960" y2="404" stroke="#F59E0B" stroke-width="1.2" marker-end="url(#arrAmber)"/>
 
- <!-- Timeline -->
- <g transform="translate(50, 382)">
- <text x="0" y="16" fill="#94a3b8" font-size="10">Time →</text>
+ <g transform="translate(970, 378)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="340" height="52" rx="8" fill="#1E293B" stroke="#10B981" stroke-width="1.3"/>
+ <rect x="0" y="0" width="4" height="52" rx="2" fill="#10B981"/>
+ <text x="16" y="14" fill="#6EE7B7" font-size="10" font-weight="600">Graph Snapshot G&#x1D4D2;&#x209A;&#x208A;&#x2092;</text>
+ <text x="16" y="30" fill="#94A3B8" font-size="9">Updated host connectivity</text>
+ <text x="16" y="46" fill="#64748B" font-size="8.5">EvolveGCN temporal update</text>
  </g>
 
- <g transform="translate(50, 386)" filter="url(#softShadow)">
- <rect x="0" y="0" width="100" height="72" rx="10" fill="#164e63" stroke="#22d3ee" stroke-width="1.2"/>
- <text x="50" y="16" text-anchor="middle" fill="#22d3ee" font-size="9" font-weight="600">NOW</text>
- <text x="50" y="34" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Sₙ</text>
- <text x="50" y="50" text-anchor="middle" fill="#64748b" font-size="8.5">Current state</text>
- <text x="50" y="64" text-anchor="middle" fill="#64748b" font-size="8">t = 0</text>
+ <!-- Down arrow -->
+ <polyline points="1200,430 1370,430 1370,478" fill="none" stroke="#10B981" stroke-width="1.2" marker-end="url(#arrGreen)"/>
+
+ <!-- ===== PHASE 4: MITRE + RISK (y: 482-680) ===== -->
+ <rect x="30" y="482" width="1540" height="198" rx="10" fill="url(#zoneMitre)" stroke="#334155" stroke-width="1" filter="url(#shadow)"/>
+ <rect x="30" y="482" width="1540" height="3" fill="#F59E0B" opacity="0.4"/>
+ <text x="50" y="506" fill="#F59E0B" font-size="10" font-weight="700" letter-spacing="2">PHASE 4 · MITRE ATT&amp;CK MAPPING &amp; RISK SCORING</text>
+
+ <!-- MITRE 14 tactics row -->
+ <g transform="translate(50, 518)">
+ <!-- TA0043 -->
+ <rect x="0" y="0" width="88" height="32" rx="6" fill="#1E293B" stroke="#22D3EE" stroke-width="1"/>
+ <text x="44" y="12" text-anchor="middle" fill="#22D3EE" font-size="8" font-weight="700">TA0043</text>
+ <text x="44" y="25" text-anchor="middle" fill="#94A3B8" font-size="8">Recon</text>
+ <line x1="88" y1="16" x2="96" y2="16" stroke="#22D3EE" stroke-width="0.8"/>
+
+ <!-- TA0042 -->
+ <rect x="96" y="0" width="88" height="32" rx="6" fill="#1E293B" stroke="#34D399" stroke-width="1"/>
+ <text x="140" y="12" text-anchor="middle" fill="#34D399" font-size="8" font-weight="700">TA0042</text>
+ <text x="140" y="25" text-anchor="middle" fill="#94A3B8" font-size="8">Res.Dev</text>
+ <line x1="184" y1="16" x2="192" y2="16" stroke="#34D399" stroke-width="0.8"/>
+
+ <!-- TA0001 -->
+ <rect x="192" y="0" width="88" height="32" rx="6" fill="#1E293B" stroke="#10B981" stroke-width="1"/>
+ <text x="236" y="12" text-anchor="middle" fill="#10B981" font-size="8" font-weight="700">TA0001</text>
+ <text x="236" y="25" text-anchor="middle" fill="#94A3B8" font-size="8">Init Access</text>
+ <line x1="280" y1="16" x2="288" y2="16" stroke="#10B981" stroke-width="0.8"/>
+
+ <!-- TA0002 -->
+ <rect x="288" y="0" width="88" height="32" rx="6" fill="#1E293B" stroke="#FBBF24" stroke-width="1"/>
+ <text x="332" y="12" text-anchor="middle" fill="#FBBF24" font-size="8" font-weight="700">TA0002</text>
+ <text x="332" y="25" text-anchor="middle" fill="#94A3B8" font-size="8">Execution</text>
+ <line x1="376" y1="16" x2="384" y2="16" stroke="#FBBF24" stroke-width="0.8"/>
+
+ <!-- TA0003 -->
+ <rect x="384" y="0" width="88" height="32" rx="6" fill="#1E293B" stroke="#F59E0B" stroke-width="1"/>
+ <text x="428" y="12" text-anchor="middle" fill="#F59E0B" font-size="8" font-weight="700">TA0003</text>
+ <text x="428" y="25" text-anchor="middle" fill="#94A3B8" font-size="8">Persist.</text>
+ <line x1="472" y1="16" x2="480" y2="16" stroke="#F59E0B" stroke-width="0.8"/>
+
+ <!-- TA0004 -->
+ <rect x="480" y="0" width="88" height="32" rx="6" fill="#1E293B" stroke="#F97316" stroke-width="1"/>
+ <text x="524" y="12" text-anchor="middle" fill="#F97316" font-size="8" font-weight="700">TA0004</text>
+ <text x="524" y="25" text-anchor="middle" fill="#94A3B8" font-size="8">Priv.Esc</text>
+ <line x1="568" y1="16" x2="576" y2="16" stroke="#F97316" stroke-width="0.8"/>
+
+ <!-- TA0005 -->
+ <rect x="576" y="0" width="88" height="32" rx="6" fill="#1E293B" stroke="#EF4444" stroke-width="1"/>
+ <text x="620" y="12" text-anchor="middle" fill="#EF4444" font-size="8" font-weight="700">TA0005</text>
+ <text x="620" y="25" text-anchor="middle" fill="#94A3B8" font-size="8">Def.Evasion</text>
+ <line x1="664" y1="16" x2="672" y2="16" stroke="#EF4444" stroke-width="0.8"/>
+
+ <!-- TA0006 -->
+ <rect x="672" y="0" width="88" height="32" rx="6" fill="#1E293B" stroke="#F43F5E" stroke-width="1"/>
+ <text x="716" y="12" text-anchor="middle" fill="#F43F5E" font-size="8" font-weight="700">TA0006</text>
+ <text x="716" y="25" text-anchor="middle" fill="#94A3B8" font-size="8">Cred.Acc</text>
+ <line x1="760" y1="16" x2="768" y2="16" stroke="#F43F5E" stroke-width="0.8"/>
+
+ <!-- TA0007 -->
+ <rect x="768" y="0" width="88" height="32" rx="6" fill="#1E293B" stroke="#A78BFA" stroke-width="1"/>
+ <text x="812" y="12" text-anchor="middle" fill="#A78BFA" font-size="8" font-weight="700">TA0007</text>
+ <text x="812" y="25" text-anchor="middle" fill="#94A3B8" font-size="8">Discovery</text>
+ <line x1="856" y1="16" x2="864" y2="16" stroke="#A78BFA" stroke-width="0.8"/>
+
+ <!-- TA0008 -->
+ <rect x="864" y="0" width="88" height="32" rx="6" fill="#1E293B" stroke="#8B5CF6" stroke-width="1"/>
+ <text x="908" y="12" text-anchor="middle" fill="#8B5CF6" font-size="8" font-weight="700">TA0008</text>
+ <text x="908" y="25" text-anchor="middle" fill="#94A3B8" font-size="8">Lateral</text>
+ <line x1="952" y1="16" x2="960" y2="16" stroke="#8B5CF6" stroke-width="0.8"/>
+
+ <!-- TA0009 -->
+ <rect x="960" y="0" width="88" height="32" rx="6" fill="#1E293B" stroke="#8B5CF6" stroke-width="1"/>
+ <text x="1004" y="12" text-anchor="middle" fill="#8B5CF6" font-size="8" font-weight="700">TA0009</text>
+ <text x="1004" y="25" text-anchor="middle" fill="#94A3B8" font-size="8">Collection</text>
+ <line x1="1048" y1="16" x2="1056" y2="16" stroke="#8B5CF6" stroke-width="0.8"/>
+
+ <!-- TA0011 -->
+ <rect x="1056" y="0" width="88" height="32" rx="6" fill="#1E293B" stroke="#F43F5E" stroke-width="1"/>
+ <text x="1100" y="12" text-anchor="middle" fill="#F43F5E" font-size="8" font-weight="700">TA0011</text>
+ <text x="1100" y="25" text-anchor="middle" fill="#94A3B8" font-size="8">C2</text>
+ <line x1="1144" y1="16" x2="1152" y2="16" stroke="#F43F5E" stroke-width="0.8"/>
+
+ <!-- TA0010 -->
+ <rect x="1152" y="0" width="88" height="32" rx="6" fill="#1E293B" stroke="#F43F5E" stroke-width="1"/>
+ <text x="1196" y="12" text-anchor="middle" fill="#F43F5E" font-size="8" font-weight="700">TA0010</text>
+ <text x="1196" y="25" text-anchor="middle" fill="#94A3B8" font-size="8">Exfil</text>
+ <line x1="1240" y1="16" x2="1248" y2="16" stroke="#F43F5E" stroke-width="0.8"/>
+
+ <!-- TA0040 -->
+ <rect x="1248" y="0" width="88" height="32" rx="6" fill="#1E293B" stroke="#EF4444" stroke-width="1.5"/>
+ <text x="1292" y="12" text-anchor="middle" fill="#EF4444" font-size="8" font-weight="700">TA0040</text>
+ <text x="1292" y="25" text-anchor="middle" fill="#EF4444" font-size="8">Impact</text>
  </g>
 
- <line x1="110" y1="422" x2="150" y2="422" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrCyan)" class="flow"/>
-
- <g transform="translate(160, 386)" filter="url(#softShadow)">
- <rect x="0" y="0" width="100" height="72" rx="10" fill="#0e4d5c" stroke="#06b6d4" stroke-width="1"/>
- <text x="50" y="16" text-anchor="middle" fill="#22d3ee" font-size="9" font-weight="600">STEP 1</text>
- <text x="50" y="34" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Sₙ₊₁</text>
- <text x="50" y="50" text-anchor="middle" fill="#64748b" font-size="8.5">P(Sₙ₊₁|Sₙ)</text>
- <text x="50" y="64" text-anchor="middle" fill="#64748b" font-size="8">Recon</text>
+ <!-- Risk scoring row -->
+ <g transform="translate(50, 560)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="200" height="48" rx="8" fill="#1E293B" stroke="#EF4444" stroke-width="1.2"/>
+ <rect x="0" y="0" width="4" height="48" rx="2" fill="#EF4444"/>
+ <text x="16" y="14" fill="#FCA5A5" font-size="10" font-weight="600">Probability Thresholds</text>
+ <text x="16" y="30" fill="#94A3B8" font-size="9">P &gt; 0.70 → CRITICAL</text>
+ <text x="16" y="44" fill="#94A3B8" font-size="8.5">P 0.40-0.70 → WARN · P &lt; 0.40 → NORMAL</text>
  </g>
 
- <line x1="270" y1="422" x2="310" y2="422" stroke="#06b6d4" stroke-width="1.5" marker-end="url(#arrCyan)" class="flow"/>
+ <line x1="260" y1="584" x2="340" y2="584" stroke="#EF4444" stroke-width="1.2" marker-end="url(#arrRed)"/>
 
- <g transform="translate(320, 386)" filter="url(#softShadow)">
- <rect x="0" y="0" width="100" height="72" rx="10" fill="#115e59" stroke="#10b981" stroke-width="1"/>
- <text x="50" y="16" text-anchor="middle" fill="#34d399" font-size="9" font-weight="600">STEP 2</text>
- <text x="50" y="34" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Sₙ₊₂</text>
- <text x="50" y="50" text-anchor="middle" fill="#64748b" font-size="8.5">P(Sₙ₊₂|Sₙ₊₁)</text>
- <text x="50" y="64" text-anchor="middle" fill="#64748b" font-size="8">Init Access</text>
+ <g transform="translate(350, 560)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="240" height="48" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-width="1.2"/>
+ <rect x="0" y="0" width="4" height="48" rx="2" fill="#F59E0B"/>
+ <text x="16" y="14" fill="#FCD34D" font-size="10" font-weight="600">Stage Classifier</text>
+ <text x="16" y="30" fill="#94A3B8" font-size="9">6-class softmax over MITRE stages</text>
+ <text x="16" y="44" fill="#64748B" font-size="8.5">Forward rollout states</text>
  </g>
 
- <line x1="430" y1="422" x2="470" y2="422" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrEmerald)" class="flow"/>
+ <line x1="600" y1="584" x2="680" y2="584" stroke="#F59E0B" stroke-width="1.2" marker-end="url(#arrAmber)"/>
 
- <g transform="translate(480, 386)" filter="url(#softShadow)">
- <rect x="0" y="0" width="100" height="72" rx="10" fill="#065f46" stroke="#10b981" stroke-width="1"/>
- <text x="50" y="16" text-anchor="middle" fill="#34d399" font-size="9" font-weight="600">STEP 3</text>
- <text x="50" y="34" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Sₙ₊₃</text>
- <text x="50" y="50" text-anchor="middle" fill="#64748b" font-size="8.5">P(Sₙ₊₃|Sₙ₊₂)</text>
- <text x="50" y="64" text-anchor="middle" fill="#64748b" font-size="8">Execution</text>
+ <g transform="translate(690, 560)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="240" height="48" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-width="1.2"/>
+ <rect x="0" y="0" width="4" height="48" rx="2" fill="#F59E0B"/>
+ <text x="16" y="14" fill="#FCD34D" font-size="10" font-weight="600">SHAP Explainability</text>
+ <text x="16" y="30" fill="#94A3B8" font-size="9">Top-K features · DeepExplainer</text>
+ <text x="16" y="44" fill="#64748B" font-size="8.5">Captum attention maps</text>
  </g>
 
- <line x1="590" y1="422" x2="630" y2="422" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrEmerald)" class="flow"/>
+ <line x1="940" y1="584" x2="1020" y2="584" stroke="#F59E0B" stroke-width="1.2" marker-end="url(#arrAmber)"/>
 
- <g transform="translate(640, 386)" filter="url(#softShadow)">
- <rect x="0" y="0" width="100" height="72" rx="10" fill="#4c1d95" stroke="#a78bfa" stroke-width="1"/>
- <text x="50" y="16" text-anchor="middle" fill="#a78bfa" font-size="9" font-weight="600">STEP 4</text>
- <text x="50" y="34" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Sₙ₊₄</text>
- <text x="50" y="50" text-anchor="middle" fill="#64748b" font-size="8.5">P(Sₙ₊₄|Sₙ₊₃)</text>
- <text x="50" y="64" text-anchor="middle" fill="#64748b" font-size="8">Lateral Move</text>
+ <g transform="translate(1030, 560)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="240" height="48" rx="8" fill="#1E293B" stroke="#10B981" stroke-width="1.2"/>
+ <rect x="0" y="0" width="4" height="48" rx="2" fill="#10B981"/>
+ <text x="16" y="14" fill="#6EE7B7" font-size="10" font-weight="600">Risk Score Output</text>
+ <text x="16" y="30" fill="#94A3B8" font-size="9">NORMAL · WARN · CRITICAL</text>
+ <text x="16" y="44" fill="#64748B" font-size="8.5">With confidence interval</text>
  </g>
 
- <line x1="750" y1="422" x2="790" y2="422" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrPurple)" class="flow"/>
+ <!-- Down arrow -->
+ <polyline points="1150,608 1370,608 1370,648" fill="none" stroke="#10B981" stroke-width="1.2" marker-end="url(#arrGreen)"/>
 
- <g transform="translate(800, 380)" filter="url(#softShadow)">
- <rect x="0" y="0" width="120" height="78" rx="12" fill="#701a75" stroke="#ec4899" stroke-width="2"/>
- <rect x="0" y="0" width="120" height="78" rx="12" fill="#be123c" opacity="0.15"/>
- <text x="60" y="20" text-anchor="middle" fill="#fb7185" font-size="9" font-weight="600">STEP 5 — ALERT</text>
- <text x="60" y="40" text-anchor="middle" fill="#fecdd3" font-size="14" font-weight="700">Sₙ₊₅</text>
- <text x="60" y="58" text-anchor="middle" fill="#94a3b8" font-size="8.5">P &gt; 0.70</text>
- <text x="60" y="72" text-anchor="middle" fill="#fb7185" font-size="9" font-weight="600">C2 / EXFIL</text>
+ <!-- ===== PHASE 5: RESPONSE (y: 652-780) ===== -->
+ <rect x="30" y="652" width="1540" height="128" rx="10" fill="url(#zoneResponse)" stroke="#334155" stroke-width="1" filter="url(#shadow)"/>
+ <rect x="30" y="652" width="1540" height="3" fill="#10B981" opacity="0.4"/>
+ <text x="50" y="676" fill="#10B981" font-size="10" font-weight="700" letter-spacing="2">PHASE 5 · AUTOMATED RESPONSE</text>
+
+ <g transform="translate(50, 688)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="220" height="56" rx="8" fill="#1E293B" stroke="#10B981" stroke-width="1.3"/>
+ <rect x="0" y="0" width="4" height="56" rx="2" fill="#10B981"/>
+ <text x="16" y="14" fill="#6EE7B7" font-size="10" font-weight="600">SDN Quarantine</text>
+ <text x="16" y="30" fill="#94A3B8" font-size="9">OpenFlow rule deployment</text>
+ <text x="16" y="46" fill="#64748B" font-size="8.5">Isolate compromised hosts</text>
  </g>
 
- <!-- Forecast probability curve visualization -->
- <g transform="translate(940, 386)">
- <rect x="0" y="0" width="360" height="72" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
- <rect x="0" y="0" width="360" height="4" rx="2" fill="url(#gradLine)"/>
- <text x="180" y="22" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">Forecasted Attack Probability Curve</text>
- <text x="180" y="42" text-anchor="middle" fill="#94a3b8" font-size="9">P increases over K steps → early warning</text>
- <text x="180" y="58" text-anchor="middle" fill="#64748b" font-size="8.5">Each step: world model predicts next state</text>
+ <line x1="280" y1="716" x2="360" y2="716" stroke="#10B981" stroke-width="1.2" marker-end="url(#arrGreen)"/>
+
+ <g transform="translate(370, 688)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="220" height="56" rx="8" fill="#1E293B" stroke="#10B981" stroke-width="1.3"/>
+ <rect x="0" y="0" width="4" height="56" rx="2" fill="#10B981"/>
+ <text x="16" y="14" fill="#6EE7B7" font-size="10" font-weight="600">Firewall Rules</text>
+ <text x="16" y="30" fill="#94A3B8" font-size="9">ACL updates · Rate limiting</text>
+ <text x="16" y="46" fill="#64748B" font-size="8.5">Redirect to honeypot</text>
  </g>
 
- <!-- ==================== ALERT & INTERVENTION (y: 486-620) ==================== -->
- <rect x="30" y="486" width="1540" height="132" rx="14" fill="url(#zoneAlert)" stroke="#92400e" stroke-width="1" filter="url(#zoneShadow)"/>
- <rect x="30" y="486" width="1540" height="4" rx="2" fill="#f97316" opacity="0.5"/>
- <text x="50" y="510" fill="#f97316" font-size="11" font-weight="700" letter-spacing="2">ALERT TRIGGER — PROACTIVE INTERVENTION</text>
+ <line x1="600" y1="716" x2="680" y2="716" stroke="#10B981" stroke-width="1.2" marker-end="url(#arrGreen)"/>
 
- <g transform="translate(50, 522)" filter="url(#softShadow)">
- <rect x="0" y="0" width="240" height="80" rx="10" fill="#7c2d12" stroke="#f97316" stroke-width="1.4"/>
- <rect x="0" y="0" width="5" height="80" rx="3" fill="#f97316"/>
- <text x="20" y="20" fill="#fdba74" font-size="11" font-weight="600">Probability Check</text>
- <text x="20" y="38" fill="#94a3b8" font-size="9">P(Sₙ₊₅) &gt; 0.70?</text>
- <text x="20" y="54" fill="#94a3b8" font-size="9">Any step in K-horizon</text>
- <text x="20" y="70" fill="#64748b" font-size="8.5">Aggregate: max across steps</text>
+ <g transform="translate(690, 688)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="220" height="56" rx="8" fill="#1E293B" stroke="#EF4444" stroke-width="1.3"/>
+ <rect x="0" y="0" width="4" height="56" rx="2" fill="#EF4444"/>
+ <text x="16" y="14" fill="#FCA5A5" font-size="10" font-weight="600">SOC Alert</text>
+ <text x="16" y="30" fill="#94A3B8" font-size="9">Dashboard notification</text>
+ <text x="16" y="46" fill="#64748B" font-size="8.5">Forecast timeline + SHAP</text>
  </g>
 
- <line x1="300" y1="562" x2="370" y2="562" stroke="#f97316" stroke-width="1.5" marker-end="url(#arrAmber)" class="flow"/>
- <circle cx="385" cy="562" r="6" fill="#fbbf24" class="pulse"/>
+ <line x1="920" y1="716" x2="1000" y2="716" stroke="#EF4444" stroke-width="1.2" marker-end="url(#arrRed)"/>
 
- <g transform="translate(395, 522)" filter="url(#softShadow)">
- <rect x="0" y="0" width="240" height="80" rx="10" fill="#7c2d12" stroke="#fbbf24" stroke-width="1.4"/>
- <rect x="0" y="0" width="5" height="80" rx="3" fill="#fbbf24"/>
- <text x="20" y="20" fill="#fde68a" font-size="11" font-weight="600">MITRE Stage ID</text>
- <text x="20" y="38" fill="#94a3b8" font-size="9">Which tactic predicted?</text>
- <text x="20" y="54" fill="#94a3b8" font-size="9">Recon · Access · Lateral · C2</text>
- <text x="20" y="70" fill="#64748b" font-size="8.5">Top-K techniques mapped</text>
+ <g transform="translate(1010, 688)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="240" height="56" rx="8" fill="#1E293B" stroke="#10B981" stroke-width="1.3"/>
+ <rect x="0" y="0" width="4" height="56" rx="2" fill="#10B981"/>
+ <text x="16" y="14" fill="#6EE7B7" font-size="10" font-weight="600">Continuous Monitoring</text>
+ <text x="16" y="30" fill="#94A3B8" font-size="9">Re-evaluate every K steps</text>
+ <text x="16" y="46" fill="#64748B" font-size="8.5">Adaptive defense loop</text>
  </g>
 
- <line x1="645" y1="562" x2="720" y2="562" stroke="#fb923c" stroke-width="1.5" marker-end="url(#arrAmber)" class="flow-slow"/>
- <circle cx="735" cy="562" r="6" fill="#f97316" class="pulse1"/>
+ <polyline points="1260,716 1370,716 1370,780" stroke="#10B981" stroke-width="1.2"/>
 
- <g transform="translate(745, 522)" filter="url(#softShadow)">
- <rect x="0" y="0" width="260" height="80" rx="10" fill="#7c2d12" stroke="#ec4899" stroke-width="1.4"/>
- <rect x="0" y="0" width="5" height="80" rx="3" fill="#ec4899"/>
- <text x="20" y="20" fill="#f9a8d4" font-size="11" font-weight="600">Explainability Output</text>
- <text x="20" y="38" fill="#94a3b8" font-size="9">SHAP: top contributing features</text>
- <text x="20" y="54" fill="#94a3b8" font-size="9">Flagged flows identified</text>
- <text x="20" y="70" fill="#64748b" font-size="8.5">Captum: attention heatmaps</text>
+ <!-- ===== KEY INSIGHT (y: 784-920) ===== -->
+ <rect x="30" y="784" width="1540" height="136" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1" filter="url(#shadow)" opacity="0.85"/>
+ <rect x="30" y="784" width="1540" height="3" fill="#A78BFA" opacity="0.3"/>
+ <text x="50" y="808" fill="#E2E8F0" font-size="13" font-weight="700">KEY INSIGHT: FROM REACTIVE DETECTION TO PROACTIVE FORECASTING</text>
+
+ <g transform="translate(50, 824)">
+ <text x="0" y="18" fill="#3B82F6" font-size="11" font-weight="600">Traditional IDS (Reactive):</text>
+ <text x="20" y="34" fill="#94A3B8" font-size="10">Classifies each flow in isolation → binary benign/malicious label → breach already occurred</text>
+ <text x="0" y="54" fill="#10B981" font-size="11" font-weight="600">NetSentinel AI (Proactive):</text>
+ <text x="20" y="70" fill="#94A3B8" font-size="10">Learns an internal simulation of network evolution → forecasts attacker progression through the kill chain → intervenes before critical compromise</text>
+ <text x="20" y="88" fill="#64748B" font-size="9">Formula: P(S&#x1D4D2;&#x209A;&#x208A;&#x2081; | S&#x1D4D2;, G&#x1D4D2;) with K=5 autoregressive rollouts gives SOC teams minutes-to-hours of advance warning</text>
  </g>
 
- <line x1="1015" y1="562" x2="1090" y2="562" stroke="#ec4899" stroke-width="1.5" marker-end="url(#arrRose)" class="flow"/>
- <circle cx="1105" cy="562" r="6" fill="#fb7185" class="pulse2"/>
-
- <g transform="translate(1110, 522)" filter="url(#softShadow)">
- <rect x="0" y="0" width="280" height="80" rx="10" fill="#701a75" stroke="#fb7185" stroke-width="1.5"/>
- <rect x="0" y="0" width="5" height="80" rx="3" fill="#fb7185"/>
- <text x="20" y="20" fill="#fecdd3" font-size="11" font-weight="600">SOC Analyst Alert</text>
- <text x="20" y="38" fill="#94a3b8" font-size="9">Dashboard: ThreatGauge + MITRETimeline</text>
- <text x="20" y="54" fill="#94a3b8" font-size="9">Predicted stage + confidence</text>
- <text x="20" y="70" fill="#fb7185" font-size="8.5" font-weight="600">P &gt; 0.70 → IMMEDIATE ACTION</text>
+ <g transform="translate(1120, 824)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="370" height="68" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+ <rect x="0" y="0" width="5" height="68" rx="2" fill="#A78BFA"/>
+ <text x="16" y="16" fill="#C4B5FD" font-size="10" font-weight="600">Advantage Timeline</text>
+ <text x="16" y="36" fill="#94A3B8" font-size="9">Traditional IDS: detects at breach (t+0)</text>
+ <text x="16" y="54" fill="#10B981" font-size="9" font-weight="600">NetSentinel: forecasts at t-K steps</text>
  </g>
 
- <line x1="1400" y1="562" x2="1470" y2="562" stroke="#fb7185" stroke-width="1.5" marker-end="url(#arrRose)" class="flow"/>
- <circle cx="1485" cy="562" r="6" fill="#f43f5e" class="pulse3"/>
+ <!-- Right sidebar -->
+ <rect x="1410" y="72" width="150" height="848" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1" opacity="0.6"/>
+ <text x="1485" y="98" text-anchor="middle" fill="#94A3B8" font-size="9" font-weight="600" letter-spacing="1">WORKFLOW</text>
 
- <g transform="translate(1495, 522)" filter="url(#softShadow)">
- <rect x="0" y="0" width="0" height="80" rx="10" fill="#7c2d12" stroke="#ef4444" stroke-width="1.5"/>
- <rect x="0" y="0" width="5" height="80" rx="3" fill="#ef4444"/>
+ <g transform="translate(1425, 116)">
+ <text x="0" y="12" fill="#3B82F6" font-size="8.5" font-weight="600">Features</text>
+ <text x="0" y="28" fill="#F8FAFC" font-size="14" font-weight="700">46</text>
+ <text x="0" y="42" fill="#64748B" font-size="8">4 categories</text>
  </g>
+ <line x1="1420" y1="162" x2="1550" y2="162" stroke="#334155" stroke-width="0.5"/>
 
- <!-- ==================== SDN RESPONSE (y: 626-760) ==================== -->
- <rect x="30" y="626" width="1540" height="132" rx="14" fill="url(#zoneSdn)" stroke="#14532d" stroke-width="1" filter="url(#zoneShadow)"/>
- <rect x="30" y="626" width="1540" height="4" rx="2" fill="#34d399" opacity="0.5"/>
- <text x="50" y="650" fill="#34d399" font-size="11" font-weight="700" letter-spacing="2">SDN QUARANTINE — AUTOMATED RESPONSE</text>
-
- <g transform="translate(50, 662)" filter="url(#softShadow)">
- <rect x="0" y="0" width="260" height="80" rx="10" fill="#052e16" stroke="#10b981" stroke-width="1.4"/>
- <rect x="0" y="0" width="5" height="80" rx="3" fill="#10b981"/>
- <text x="20" y="20" fill="#6ee7b7" font-size="11" font-weight="600">SDN Controller</text>
- <text x="20" y="38" fill="#94a3b8" font-size="9">OpenFlow rule deployment</text>
- <text x="20" y="54" fill="#94a3b8" font-size="9">Isolate compromised hosts</text>
- <text x="20" y="70" fill="#64748b" font-size="8.5">Network-level quarantine</text>
+ <g transform="translate(1425, 176)">
+ <text x="0" y="12" fill="#0D9488" font-size="8.5" font-weight="600">State Dim</text>
+ <text x="0" y="28" fill="#F8FAFC" font-size="14" font-weight="700">32D</text>
+ <text x="0" y="42" fill="#64748B" font-size="8">Compressed vector</text>
  </g>
+ <line x1="1420" y1="222" x2="1550" y2="222" stroke="#334155" stroke-width="0.5"/>
 
- <line x1="320" y1="702" x2="400" y2="702" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrEmerald)" class="flow"/>
- <circle cx="415" cy="702" r="6" fill="#34d399" class="pulse1"/>
-
- <g transform="translate(420, 662)" filter="url(#softShadow)">
- <rect x="0" y="0" width="260" height="80" rx="10" fill="#052e16" stroke="#059669" stroke-width="1.3"/>
- <rect x="0" y="0" width="5" height="80" rx="3" fill="#059669"/>
- <text x="20" y="20" fill="#a7f3d0" font-size="11" font-weight="600">Flow Rules Updated</text>
- <text x="20" y="38" fill="#94a3b8" font-size="9">Block malicious flows</text>
- <text x="20" y="54" fill="#94a3b8" font-size="9">Redirect to honeypot</text>
- <text x="20" y="70" fill="#64748b" font-size="8.5">Rate-limit suspicious traffic</text>
+ <g transform="translate(1425, 236)">
+ <text x="0" y="12" fill="#0D9488" font-size="8.5" font-weight="600">K Steps</text>
+ <text x="0" y="28" fill="#F8FAFC" font-size="14" font-weight="700">5</text>
+ <text x="0" y="42" fill="#64748B" font-size="8">Forecast horizon</text>
  </g>
+ <line x1="1420" y1="282" x2="1550" y2="282" stroke="#334155" stroke-width="0.5"/>
 
- <line x1="690" y1="702" x2="770" y2="702" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrEmerald)" class="flow"/>
- <circle cx="785" cy="702" r="6" fill="#34d399" class="pulse2"/>
-
- <g transform="translate(800, 662)" filter="url(#softShadow)">
- <rect x="0" y="0" width="240" height="80" rx="10" fill="#052e16" stroke="#10b981" stroke-width="1.3"/>
- <rect x="0" y="0" width="5" height="80" rx="3" fill="#10b981"/>
- <text x="20" y="20" fill="#6ee7b7" font-size="11" font-weight="600">Network Segmented</text>
- <text x="20" y="38" fill="#94a3b8" font-size="9">Compromised hosts isolated</text>
- <text x="20" y="54" fill="#94a3b8" font-size="9">Clean traffic continues</text>
- <text x="20" y="70" fill="#64748b" font-size="8.5">Minimal service disruption</text>
+ <g transform="translate(1425, 296)">
+ <text x="0" y="12" fill="#10B981" font-size="8.5" font-weight="600">MITRE</text>
+ <text x="0" y="28" fill="#F8FAFC" font-size="14" font-weight="700">14</text>
+ <text x="0" y="42" fill="#64748B" font-size="8">Tactics mapped</text>
  </g>
+ <line x1="1420" y1="342" x2="1550" y2="342" stroke="#334155" stroke-width="0.5"/>
 
- <line x1="1050" y1="702" x2="1130" y2="702" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrEmerald)" class="flow"/>
- <circle cx="1145" cy="702" r="6" fill="#34d399" class="pulse3"/>
-
- <g transform="translate(1160, 662)" filter="url(#softShadow)">
- <rect x="0" y="0" width="260" height="80" rx="10" fill="#14532d" stroke="#10b981" stroke-width="1.4"/>
- <rect x="0" y="0" width="5" height="80" rx="3" fill="#10b981"/>
- <text x="20" y="20" fill="#6ee7b7" font-size="11" font-weight="600">Continuous Monitoring</text>
- <text x="20" y="38" fill="#94a3b8" font-size="9">Re-evaluate every K steps</text>
- <text x="20" y="54" fill="#94a3b8" font-size="9">Update forecast with new data</text>
- <text x="20" y="70" fill="#64748b" font-size="8.5">Adaptive defense loop</text>
+ <g transform="translate(1425, 356)">
+ <text x="0" y="12" fill="#F59E0B" font-size="8.5" font-weight="600">Classifier</text>
+ <text x="0" y="28" fill="#F8FAFC" font-size="14" font-weight="700">6</text>
+ <text x="0" y="42" fill="#64748B" font-size="8">Attack stages</text>
  </g>
+ <line x1="1420" y1="402" x2="1550" y2="402" stroke="#334155" stroke-width="0.5"/>
 
- <!-- ==================== KEY INSIGHT BOX (y: 766-900) ==================== -->
- <rect x="30" y="766" width="1540" height="115" rx="14" fill="#1e293b" stroke="#334155" stroke-width="1" filter="url(#zoneShadow)" opacity="0.8"/>
- <rect x="30" y="766" width="1540" height="4" rx="2" fill="#a78bfa" opacity="0.3"/>
- <text x="50" y="792" fill="#e2e8f0" font-size="13" font-weight="700">KEY INSIGHT: FROM REACTIVE DETECTION TO PROACTIVE FORECASTING</text>
-
- <g transform="translate(50, 808)">
- <text x="0" y="18" fill="#22d3ee" font-size="11" font-weight="600">Traditional IDS (Reactive):</text>
- <text x="20" y="34" fill="#94a3b8" font-size="10">Classifies each flow in isolation → binary benign/malicious label → breach already happened</text>
- <text x="0" y="54" fill="#34d399" font-size="11" font-weight="600">NetSentinel AI (Proactive):</text>
- <text x="20" y="70" fill="#94a3b8" font-size="10">Learns an internal simulation of network evolution → forecasts attacker progression through the kill chain → intervenes before critical compromise</text>
- <text x="20" y="86" fill="#64748b" font-size="9">Formula: P(Sₜ₊₁ | Sₜ, Gₜ) with K=5 autoregressive rollouts gives SOC teams minutes-to-hours of advance warning</text>
+ <g transform="translate(1425, 416)">
+ <text x="0" y="12" fill="#EF4444" font-size="8.5" font-weight="600">Threshold</text>
+ <text x="0" y="28" fill="#F8FAFC" font-size="14" font-weight="700">0.70</text>
+ <text x="0" y="42" fill="#64748B" font-size="8">Alert trigger</text>
  </g>
+ <line x1="1420" y1="462" x2="1550" y2="462" stroke="#334155" stroke-width="0.5"/>
 
- <!-- Forecast advantage visualization -->
- <g transform="translate(1110, 796)" filter="url(#softShadow)">
- <rect x="0" y="0" width="360" height="72" rx="10" fill="#1e1b4b" stroke="#6d28d9" stroke-width="1.2"/>
- <rect x="0" y="0" width="5" height="72" rx="3" fill="#a78bfa"/>
- <text x="20" y="20" fill="#c4b5fd" font-size="10" font-weight="600">Advantage Timeline</text>
- <text x="20" y="40" fill="#94a3b8" font-size="9">Traditional IDS: detects at breach (t+0)</text>
- <text x="20" y="56" fill="#34d399" font-size="9" font-weight="600">NetSentinel: forecasts at t-K steps</text>
- </g>
-
- <!-- ==================== RIGHT SIDEBAR ==================== -->
- <rect x="1410" y="78" width="150" height="850" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1" opacity="0.7"/>
- <text x="1485" y="106" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="600" letter-spacing="1">FORECASTING</text>
-
- <g transform="translate(1425, 120)">
- <text x="0" y="14" fill="#22d3ee" font-size="9" font-weight="600">Models</text>
- <text x="0" y="28" fill="#e2e8f0" font-size="14" font-weight="700">3</text>
- <text x="0" y="42" fill="#64748b" font-size="8">LSTM · Transformer · GNN</text>
- </g>
- <line x1="1420" y1="168" x2="1550" y2="168" stroke="#334155" stroke-width="0.5"/>
-
- <g transform="translate(1425, 181)">
- <text x="0" y="14" fill="#a78bfa" font-size="9" font-weight="600">K Steps</text>
- <text x="0" y="30" fill="#e2e8f0" font-size="18" font-weight="700">5</text>
- <text x="0" y="46" fill="#64748b" font-size="8">Autoregressive</text>
- </g>
- <line x1="1420" y1="240" x2="1550" y2="240" stroke="#334155" stroke-width="0.5"/>
-
- <g transform="translate(1425, 253)">
- <text x="0" y="14" fill="#ec4899" font-size="9" font-weight="600">Classifier</text>
- <text x="0" y="28" fill="#e2e8f0" font-size="14" font-weight="700">6</text>
- <text x="0" y="42" fill="#64748b" font-size="8">MITRE stages</text>
- </g>
- <line x1="1420" y1="308" x2="1550" y2="308" stroke="#334155" stroke-width="0.5"/>
-
- <g transform="translate(1425, 321)">
- <text x="0" y="14" fill="#f97316" font-size="9" font-weight="600">Threshold</text>
- <text x="0" y="30" fill="#e2e8f0" font-size="16" font-weight="700">P &gt; 0.70</text>
- <text x="0" y="46" fill="#64748b" font-size="8">Triggers alert</text>
- </g>
- <line x1="1420" y1="372" x2="1550" y2="372" stroke="#334155" stroke-width="0.5"/>
-
- <g transform="translate(1425, 385)">
- <text x="0" y="14" fill="#34d399" font-size="9" font-weight="600">Response</text>
- <text x="0" y="28" fill="#e2e8f0" font-size="14" font-weight="700">SDN</text>
- <text x="0" y="42" fill="#64748b" font-size="8">Auto quarantine</text>
- </g>
- <line x1="1420" y1="436" x2="1550" y2="436" stroke="#334155" stroke-width="0.5"/>
-
- <g transform="translate(1425, 449)">
- <text x="0" y="14" fill="#fbbf24" font-size="9" font-weight="600">Explain</text>
- <text x="0" y="28" fill="#e2e8f0" font-size="14" font-weight="700">SHAP</text>
- <text x="0" y="42" fill="#64748b" font-size="8">+ Captum</text>
+ <g transform="translate(1425, 476)">
+ <text x="0" y="12" fill="#10B981" font-size="8.5" font-weight="600">Response</text>
+ <text x="0" y="28" fill="#F8FAFC" font-size="14" font-weight="700">SDN</text>
+ <text x="0" y="42" fill="#64748B" font-size="8">Auto quarantine</text>
  </g>
 
  <!-- Footer -->
- <rect x="0" y="1002" width="1600" height="18" fill="#0a0f1a" opacity="0.93"/>
- <text x="800" y="1014" text-anchor="middle" fill="#475569" font-size="9">NetSentinel AI · SIH26153 · Attack Forecasting: Past States → World Model K=5 Rollout → 6-Class MITRE Stage → P&gt;0.70 Alert → SDN Quarantine → Continuous Monitoring</text>
+ <rect x="0" y="962" width="1600" height="18" fill="#0F172A" opacity="0.95"/>
+ <text x="800" y="974" text-anchor="middle" fill="#475569" font-size="9">NetSentinel AI · SIH26153 · 5-Phase Pipeline: Ingest(PCAP/CSV/Zeek) → Feature Engineering(46→32D) → World Model(K=5) → MITRE(14 tactics) + Risk Scoring → SDN/Firewall/SOC Alert + Continuous Monitor</text>
 </svg>

@@ -1,483 +1,379 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="100%" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1040" width="100%" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif">
  <defs>
- <!-- Premium gradients -->
  <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
- <stop offset="0%" style="stop-color:#0a0f1a;stop-opacity:1"/>
- <stop offset="100%" style="stop-color:#111827;stop-opacity:1"/>
+ <stop offset="0%" style="stop-color:#0F172A;stop-opacity:1"/>
+ <stop offset="100%" style="stop-color:#0F172A;stop-opacity:1"/>
  </linearGradient>
  <linearGradient id="zoneInput" x1="0%" y1="0%" x2="100%" y2="100%">
- <stop offset="0%" style="stop-color:#0c4a6e;stop-opacity:0.15"/>
- <stop offset="100%" style="stop-color:#0c4a6e;stop-opacity:0.03"/>
+ <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:0.08"/>
+ <stop offset="100%" style="stop-color:#3B82F6;stop-opacity:0.02"/>
  </linearGradient>
  <linearGradient id="zoneLSTM" x1="0%" y1="0%" x2="100%" y2="100%">
- <stop offset="0%" style="stop-color:#164e63;stop-opacity:0.4"/>
- <stop offset="100%" style="stop-color:#083344;stop-opacity:0.15"/>
+ <stop offset="0%" style="stop-color:#0D9488;stop-opacity:0.10"/>
+ <stop offset="100%" style="stop-color:#0D9488;stop-opacity:0.03"/>
  </linearGradient>
- <linearGradient id="zoneTransformer" x1="0%" y1="0%" x2="100%" y2="100%">
- <stop offset="0%" style="stop-color:#065f46;stop-opacity:0.4"/>
- <stop offset="100%" style="stop-color:#022c22;stop-opacity:0.15"/>
+ <linearGradient id="zoneTrans" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#10B981;stop-opacity:0.10"/>
+ <stop offset="100%" style="stop-color:#10B981;stop-opacity:0.03"/>
  </linearGradient>
  <linearGradient id="zoneGNN" x1="0%" y1="0%" x2="100%" y2="100%">
- <stop offset="0%" style="stop-color:#3b0764;stop-opacity:0.4"/>
- <stop offset="100%" style="stop-color:#1e0533;stop-opacity:0.15"/>
- </linearGradient>
- <linearGradient id="zoneOutput" x1="0%" y1="0%" x2="100%" y2="100%">
- <stop offset="0%" style="stop-color:#701a75;stop-opacity:0.3"/>
- <stop offset="100%" style="stop-color:#4a0442;stop-opacity:0.1"/>
+ <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:0.10"/>
+ <stop offset="100%" style="stop-color:#3B82F6;stop-opacity:0.03"/>
  </linearGradient>
  <linearGradient id="zoneEnsemble" x1="0%" y1="0%" x2="100%" y2="100%">
- <stop offset="0%" style="stop-color:#b45309;stop-opacity:0.25"/>
- <stop offset="100%" style="stop-color:#7c2d12;stop-opacity:0.08"/>
+ <stop offset="0%" style="stop-color:#F59E0B;stop-opacity:0.10"/>
+ <stop offset="100%" style="stop-color:#F59E0B;stop-opacity:0.03"/>
  </linearGradient>
- <linearGradient id="gradCyan" x1="0%" y1="0%" x2="100%" y2="0%">
- <stop offset="0%" style="stop-color:#22d3ee;stop-opacity:0.8"/>
- <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:0.6"/>
+ <linearGradient id="zoneOutput" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" style="stop-color:#EF4444;stop-opacity:0.08"/>
+ <stop offset="100%" style="stop-color:#EF4444;stop-opacity:0.02"/>
  </linearGradient>
- <linearGradient id="gradEmerald" x1="0%" y1="0%" x2="100%" y2="0%">
- <stop offset="0%" style="stop-color:#34d399;stop-opacity:0.8"/>
- <stop offset="100%" style="stop-color:#10b981;stop-opacity:0.6"/>
- </linearGradient>
- <linearGradient id="gradPurple" x1="0%" y1="0%" x2="100%" y2="0%">
- <stop offset="0%" style="stop-color:#a78bfa;stop-opacity:0.8"/>
- <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:0.6"/>
- </linearGradient>
- <linearGradient id="gradAmber" x1="0%" y1="0%" x2="100%" y2="0%">
- <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:0.8"/>
- <stop offset="100%" style="stop-color:#f59e0b;stop-opacity:0.6"/>
- </linearGradient>
- <linearGradient id="gradRose" x1="0%" y1="0%" x2="100%" y2="0%">
- <stop offset="0%" style="stop-color:#fb7185;stop-opacity:0.8"/>
- <stop offset="100%" style="stop-color:#e11d48;stop-opacity:0.6"/>
- </linearGradient>
- <linearGradient id="nodeLSTM" x1="0%" y1="0%" x2="0%" y2="100%">
- <stop offset="0%" style="stop-color:#164e63;stop-opacity:0.9"/>
- <stop offset="100%" style="stop-color:#0e4d5c;stop-opacity:0.5"/>
- </linearGradient>
- <linearGradient id="nodeTrans" x1="0%" y1="0%" x2="0%" y2="100%">
- <stop offset="0%" style="stop-color:#065f46;stop-opacity:0.9"/>
- <stop offset="100%" style="stop-color:#022c22;stop-opacity:0.5"/>
- </linearGradient>
- <linearGradient id="nodeGNN" x1="0%" y1="0%" x2="0%" y2="100%">
- <stop offset="0%" style="stop-color:#3b0764;stop-opacity:0.9"/>
- <stop offset="100%" style="stop-color:#2e1065;stop-opacity:0.5"/>
+ <linearGradient id="gradLine" x1="0%" y1="0%" x2="100%" y2="0%">
+ <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:0.6"/>
+ <stop offset="50%" style="stop-color:#0D9488;stop-opacity:0.6"/>
+ <stop offset="100%" style="stop-color:#10B981;stop-opacity:0.6"/>
  </linearGradient>
 
- <!-- Grid -->
  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
- <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.4" opacity="0.35"/>
+ <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="0.5" opacity="0.35"/>
  </pattern>
 
- <!-- Filters -->
- <filter id="glowCyan" x="-30%" y="-30%" width="160%" height="160%">
- <feGaussianBlur stdDeviation="5" result="blur"/>
- <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+ <filter id="shadow" x="-3%" y="-3%" width="106%" height="106%">
+ <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.25"/>
  </filter>
- <filter id="glowPurple" x="-30%" y="-30%" width="160%" height="160%">
- <feGaussianBlur stdDeviation="5" result="blur"/>
- <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
- </filter>
- <filter id="softShadow" x="-5%" y="-5%" width="110%" height="110%">
- <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000" flood-opacity="0.3"/>
- </filter>
- <filter id="zoneShadow" x="-1%" y="-1%" width="102%" height="102%">
- <feDropShadow dx="0" dy="0" stdDeviation="16" flood-color="#000" flood-opacity="0.12"/>
- </filter>
- <filter id="nodeGlow" x="-50%" y="-50%" width="200%" height="200%">
- <feGaussianBlur stdDeviation="8" result="blur"/>
- <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+ <filter id="shadowSm" x="-3%" y="-3%" width="106%" height="106%">
+ <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000000" flood-opacity="0.2"/>
  </filter>
 
- <!-- Arrow markers -->
- <marker id="arrCyan" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto">
- <polygon points="0 0, 12 4, 0 8" fill="#22d3ee" opacity="0.8"/>
+ <marker id="arr" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+ <polygon points="0 0, 10 3.5, 0 7" fill="#3B82F6" opacity="0.7"/>
  </marker>
- <marker id="arrEmerald" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto">
- <polygon points="0 0, 12 4, 0 8" fill="#34d399" opacity="0.8"/>
+ <marker id="arrTeal" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+ <polygon points="0 0, 10 3.5, 0 7" fill="#0D9488" opacity="0.7"/>
  </marker>
- <marker id="arrPurple" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto">
- <polygon points="0 0, 12 4, 0 8" fill="#a78bfa" opacity="0.8"/>
+ <marker id="arrGreen" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+ <polygon points="0 0, 10 3.5, 0 7" fill="#10B981" opacity="0.7"/>
  </marker>
- <marker id="arrRose" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto">
- <polygon points="0 0, 12 4, 0 8" fill="#fb7185" opacity="0.8"/>
+ <marker id="arrAmber" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+ <polygon points="0 0, 10 3.5, 0 7" fill="#F59E0B" opacity="0.7"/>
  </marker>
- <marker id="arrAmber" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto">
- <polygon points="0 0, 12 4, 0 8" fill="#fbbf24" opacity="0.8"/>
+ <marker id="arrRed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+ <polygon points="0 0, 10 3.5, 0 7" fill="#EF4444" opacity="0.7"/>
  </marker>
- <marker id="arrGrey" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
- <polygon points="0 0, 10 3.5, 0 7" fill="#64748b" opacity="0.5"/>
+ <marker id="arrCyan" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+ <polygon points="0 0, 10 3.5, 0 7" fill="#06B6D4" opacity="0.7"/>
  </marker>
-
- <style>
- .flow { stroke-dasharray: 8 4; animation: flowAnim 1.2s linear infinite; }
- .flow-slow { stroke-dasharray: 6 6; animation: flowAnim 2s linear infinite; }
- .flow-fast { stroke-dasharray: 4 4; animation: flowAnim 0.8s linear infinite; }
- @keyframes flowAnim { to { stroke-dashoffset: -24; } }
- @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
- .pulse { animation: pulse 2s ease-in-out infinite; }
- .pulse-dot1 { animation: pulse 2s ease-in-out infinite; }
- .pulse-dot2 { animation: pulse 2s ease-in-out 0.4s infinite; }
- .pulse-dot3 { animation: pulse 2s ease-in-out 0.8s infinite; }
-
- /* Static mode safety */
- html[data-motion="still"] .flow, html[data-motion="still"] .flow-slow, html[data-motion="still"] .flow-fast,
- html[data-motion="still"] .pulse, html[data-motion="still"] .pulse-dot1, html[data-motion="still"] .pulse-dot2, html[data-motion="still"] .pulse-dot3 { animation: none; }
- html[data-embed="true"] .flow, html[data-embed="true"] .flow-slow, html[data-embed="true"] .flow-fast,
- html[data-embed="true"] .pulse, html[data-embed="true"] .pulse-dot1, html[data-embed="true"] .pulse-dot2, html[data-embed="true"] .pulse-dot3 { animation: none; }
- </style>
  </defs>
 
- <!-- Background -->
- <rect width="1600" height="980" fill="url(#bg)"/>
- <rect width="1600" height="980" fill="url(#grid)"/>
+ <rect width="1600" height="1040" fill="#0F172A"/>
+ <rect width="1600" height="1040" fill="url(#grid)"/>
 
- <!-- Ambient glows -->
- <circle cx="300" cy="400" r="250" fill="#22d3ee" opacity="0.025" filter="url(#glowCyan)"/>
- <circle cx="800" cy="300" r="200" fill="#34d399" opacity="0.02"/>
- <circle cx="1300" cy="400" r="220" fill="#a78bfa" opacity="0.025" filter="url(#glowPurple)"/>
- <circle cx="800" cy="800" r="200" fill="#fbbf24" opacity="0.015"/>
+ <!-- Title -->
+ <rect x="0" y="0" width="1600" height="60" fill="#0F172A" opacity="0.95"/>
+ <rect x="0" y="58" width="1600" height="2" fill="url(#gradLine)" opacity="0.5"/>
+ <text x="800" y="22" text-anchor="middle" fill="#F8FAFC" font-size="18" font-weight="700" letter-spacing="1.5">NETSENTINEL AI — ML PIPELINE / WORLD MODEL ARCHITECTURE</text>
+ <text x="800" y="44" text-anchor="middle" fill="#94A3B8" font-size="11" letter-spacing="2">32D STATE VECTOR · LSTM + TRANSFORMER + GNN ENSEMBLE · K-STEP ROLLOUT · RISK CLASSIFICATION</text>
 
- <!-- ==================== TITLE ==================== -->
- <rect x="0" y="0" width="1600" height="72" fill="#0a0f1a" opacity="0.92"/>
- <rect x="0" y="68" width="1600" height="2.5" fill="url(#gradCyan)" opacity="0.5"/>
- <text x="800" y="28" text-anchor="middle" fill="#f1f5f9" font-size="20" font-weight="700" letter-spacing="1.5">NETSENTINEL AI — MODEL ARCHITECTURE</text>
- <text x="800" y="52" text-anchor="middle" fill="#94a3b8" font-size="12" letter-spacing="3">THREE WORLD MODELS · K-STEP FORECASTING · ENSEMBLE INFERENCE</text>
+ <!-- ===== INPUT (y: 72-155) ===== -->
+ <rect x="30" y="72" width="1540" height="83" rx="10" fill="url(#zoneInput)" stroke="#334155" stroke-width="1" filter="url(#shadow)"/>
+ <rect x="30" y="72" width="1540" height="3" fill="#3B82F6" opacity="0.4"/>
+ <text x="50" y="94" fill="#3B82F6" font-size="10" font-weight="700" letter-spacing="2">INPUT: 32D STATE VECTOR S&#x1D4D2;&#x1D4D2; + GRAPH SNAPSHOT G&#x1D4D2;&#x1D4D2;</text>
 
- <!-- ==================== ROW 1: INPUT (y: 82–192) ==================== -->
- <rect x="30" y="82" width="1540" height="110" rx="14" fill="url(#zoneInput)" stroke="#0e7490" stroke-width="1" filter="url(#zoneShadow)"/>
- <rect x="30" y="82" width="1540" height="4" rx="2" fill="#22d3ee" opacity="0.5"/>
- <text x="50" y="106" fill="#22d3ee" font-size="11" font-weight="700" letter-spacing="2">INPUT: NETWORK STATE REPRESENTATION</text>
-
- <!-- State vector S_t -->
- <g transform="translate(50, 116)" filter="url(#softShadow)">
- <rect x="0" y="0" width="200" height="64" rx="10" fill="#164e63" stroke="#22d3ee" stroke-width="1.5"/>
- <rect x="0" y="0" width="6" height="64" rx="3" fill="#22d3ee"/>
- <text x="20" y="20" fill="#67e8f9" font-size="11" font-weight="700">State Vector Sₜ</text>
- <text x="20" y="38" fill="#94a3b8" font-size="9.5">32-dim continuous vector</text>
- <text x="20" y="52" fill="#64748b" font-size="9">46 raw features compressed</text>
+ <g transform="translate(50, 104)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="300" height="44" rx="8" fill="#1E293B" stroke="#3B82F6" stroke-width="1.2"/>
+ <rect x="0" y="0" width="4" height="44" rx="2" fill="#3B82F6"/>
+ <text x="16" y="14" fill="#93C5FD" font-size="10" font-weight="600">State Vector S&#x1D4D2;&#x1D4D2; (32D)</text>
+ <text x="16" y="30" fill="#94A3B8" font-size="9">Compressed from 46 features · Continuous</text>
  </g>
 
- <!-- Plus sign -->
- <text x="272" y="148" text-anchor="middle" fill="#64748b" font-size="18" font-weight="300">+</text>
+ <line x1="360" y1="126" x2="440" y2="126" stroke="#3B82F6" stroke-width="1.2" marker-end="url(#arr)"/>
+ <text x="385" y="118" fill="#64748B" font-size="8">input</text>
 
- <!-- Graph G_t -->
- <g transform="translate(290, 116)" filter="url(#softShadow)">
- <rect x="0" y="0" width="200" height="64" rx="10" fill="#4c1d95" stroke="#a78bfa" stroke-width="1.5"/>
- <rect x="0" y="0" width="6" height="64" rx="3" fill="#a78bfa"/>
- <text x="20" y="20" fill="#c4b5fd" font-size="11" font-weight="700">Graph Snapshot Gₜ</text>
- <text x="20" y="38" fill="#94a3b8" font-size="9.5">Temporal host graph</text>
- <text x="20" y="52" fill="#64748b" font-size="9">Nodes=hosts · Edges=flows</text>
+ <g transform="translate(450, 104)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="280" height="44" rx="8" fill="#1E293B" stroke="#0D9488" stroke-width="1.2"/>
+ <rect x="0" y="0" width="4" height="44" rx="2" fill="#0D9488"/>
+ <text x="16" y="14" fill="#5EEAD4" font-size="10" font-weight="600">Graph Snapshot G&#x1D4D2;&#x1D4D2;</text>
+ <text x="16" y="30" fill="#94A3B8" font-size="9">Host nodes · temporal edges · 8-dim attrs</text>
  </g>
 
- <!-- Arrow -->
- <line x1="510" y1="148" x2="580" y2="148" stroke="url(#gradCyan)" stroke-width="1.8" marker-end="url(#arrCyan)" class="flow"/>
+ <!-- Split line -->
+ <line x1="850" y1="72" x2="850" y2="155" stroke="#334155" stroke-width="1.5" stroke-dasharray="6 4"/>
+ <text x="860" y="118" fill="#64748B" font-size="8.5" font-weight="600">parallel</text>
 
- <!-- Split to three models -->
- <line x1="800" y1="148" x2="850" y2="148" stroke="url(#gradCyan)" stroke-width="1.5" marker-end="url(#arrCyan)" class="flow"/>
- <!-- Down arrows to three models -->
- <line x1="850" y1="148" x2="850" y2="290" stroke="#64748b" stroke-width="1" stroke-dasharray="3 4" marker-end="url(#arrGrey)"/>
- <line x1="850" y1="148" x2="1060" y2="290" stroke="#64748b" stroke-width="1" stroke-dasharray="3 4" marker-end="url(#arrGrey)"/>
- <line x1="850" y1="148" x2="1270" y2="290" stroke="#64748b" stroke-width="1" stroke-dasharray="3 4" marker-end="url(#arrGrey)"/>
+ <!-- ===== LSTM PATH (x: 30-420) ===== -->
+ <rect x="30" y="155" width="400" height="200" rx="10" fill="url(#zoneLSTM)" stroke="#334155" stroke-width="1" filter="url(#shadow)"/>
+ <rect x="30" y="155" width="400" height="3" fill="#0D9488" opacity="0.4"/>
+ <text x="230" y="177" text-anchor="middle" fill="#0D9488" font-size="10" font-weight="700" letter-spacing="2">PATH A — LSTM</text>
 
- <!-- ==================== ROW 2: THREE MODELS (y: 295–515) ==================== -->
- <rect x="30" y="292" width="1540" height="225" rx="14" fill="url(#zoneInput)" stroke="#0e7490" stroke-width="1" filter="url(#zoneShadow)"/>
- <rect x="30" y="292" width="1540" height="4" rx="2" fill="#22d3ee" opacity="0.3"/>
- <text x="50" y="316" fill="#22d3ee" font-size="11" font-weight="700" letter-spacing="2">DYNAMIC WORLD MODELS — P(Sₜ₊₁ | Sₜ, Gₜ)</text>
-
- <!-- LSTM Model -->
- <g transform="translate(50, 326)" filter="url(#softShadow)">
- <rect x="0" y="0" width="260" height="170" rx="12" fill="url(#nodeLSTM)" stroke="#06b6d4" stroke-width="1.5"/>
- <rect x="0" y="0" width="6" height="170" rx="3" fill="#06b6d4"/>
- <text x="20" y="22" fill="#22d3ee" font-size="13" font-weight="700">LSTM Dynamics Model</text>
- <text x="20" y="42" fill="#94a3b8" font-size="10">Architecture:</text>
- <text x="32" y="58" fill="#cbd5e1" font-size="9.5">Input: [batch, seq_len, 32]</text>
- <text x="32" y="73" fill="#cbd5e1" font-size="9.5">LSTM: 32 → 128 hidden × 2 layers</text>
- <text x="32" y="88" fill="#cbd5e1" font-size="9.5">Dropout: 0.2</text>
- <text x="32" y="103" fill="#cbd5e1" font-size="9.5">FC: 128 → 32 (next state)</text>
- <text x="20" y="125" fill="#94a3b8" font-size="10">Simulation:</text>
- <text x="32" y="140" fill="#cbd5e1" font-size="9.5">Autoregressive K-step rollout</text>
- <text x="32" y="153" fill="#67e8f9" font-size="9.5" font-weight="600">simulate(initial, k=5)</text>
+ <g transform="translate(50, 188)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="360" height="50" rx="8" fill="#1E293B" stroke="#0D9488" stroke-width="1.2"/>
+ <rect x="0" y="0" width="4" height="50" rx="2" fill="#0D9488"/>
+ <text x="16" y="16" fill="#5EEAD4" font-size="10" font-weight="600">LSTM Layer 1</text>
+ <text x="16" y="32" fill="#94A3B8" font-size="9">32 → 128 hidden · BatchNorm</text>
  </g>
 
- <!-- LSTM cell visualization -->
- <g transform="translate(70, 448)">
- <rect x="0" y="0" width="220" height="40" rx="8" fill="#0e4d5c" stroke="#06b6d4" stroke-width="0.8" opacity="0.7"/>
- <text x="110" y="16" text-anchor="middle" fill="#22d3ee" font-size="9" font-weight="600">LSTM Cell × 2 layers</text>
- <text x="110" y="30" text-anchor="middle" fill="#64748b" font-size="8">batch_first=True · forget gate bias = 1</text>
+ <line x1="230" y1="238" x2="230" y2="256" stroke="#0D9488" stroke-width="1.2" marker-end="url(#arrTeal)"/>
+
+ <g transform="translate(50, 258)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="360" height="50" rx="8" fill="#1E293B" stroke="#0D9488" stroke-width="1.2"/>
+ <rect x="0" y="0" width="4" height="50" rx="2" fill="#0D9488"/>
+ <text x="16" y="16" fill="#5EEAD4" font-size="10" font-weight="600">Dropout(0.3)</text>
+ <text x="16" y="32" fill="#94A3B8" font-size="9">Regularization · prevents overfitting</text>
  </g>
 
- <!-- Transformer Model -->
- <g transform="translate(530, 326)" filter="url(#softShadow)">
- <rect x="0" y="0" width="280" height="170" rx="12" fill="url(#nodeTrans)" stroke="#10b981" stroke-width="1.5"/>
- <rect x="0" y="0" width="6" height="170" rx="3" fill="#10b981"/>
- <text x="20" y="22" fill="#34d399" font-size="13" font-weight="700">Temporal Transformer</text>
- <text x="20" y="42" fill="#94a3b8" font-size="10">Architecture:</text>
- <text x="32" y="58" fill="#cbd5e1" font-size="9.5">Input: [batch, seq_len, 32]</text>
- <text x="32" y="73" fill="#cbd5e1" font-size="9.5">Project: 32 → d_model=256</text>
- <text x="32" y="88" fill="#cbd5e1" font-size="9.5">Pos. Encoding: Sinusoidal</text>
- <text x="32" y="103" fill="#cbd5e1" font-size="9.5">TransformerEncoder: 4 layers × 8 heads</text>
- <text x="32" y="118" fill="#cbd5e1" font-size="9.5">FFN dim: 512 · GELU activation</text>
- <text x="32" y="133" fill="#cbd5e1" font-size="9.5">Causal mask · FC: 256 → 32</text>
+ <line x1="230" y1="308" x2="230" y2="326" stroke="#0D9488" stroke-width="1.2" marker-end="url(#arrTeal)"/>
+
+ <g transform="translate(50, 328)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="360" height="22" rx="6" fill="#1E293B" stroke="#0D9488" stroke-width="1"/>
+ <text x="180" y="14" text-anchor="middle" fill="#5EEAD4" font-size="9.5" font-weight="600">Output: [S&#x1D4D2;&#x209A;&#x208A;&#x2081;, S&#x1D4D2;&#x209A;&#x208A;&#x2082;, S&#x1D4D2;&#x209A;&#x208A;&#x2083;, S&#x1D4D2;&#x209A;&#x208A;&#x2084;, S&#x1D4D2;&#x209A;&#x208A;&#x2085;]</text>
  </g>
 
- <!-- Transformer visualization -->
- <g transform="translate(550, 448)">
- <rect x="0" y="0" width="240" height="40" rx="8" fill="#022c22" stroke="#10b981" stroke-width="0.8" opacity="0.7"/>
- <text x="120" y="16" text-anchor="middle" fill="#34d399" font-size="9" font-weight="600">Self-Attention × 4 layers (causal)</text>
- <text x="120" y="30" text-anchor="middle" fill="#64748b" font-size="8">nhead=8 · d_model=256 · dim_feedforward=512</text>
+ <!-- ===== TRANSFORMER PATH (x: 470-860) ===== -->
+ <rect x="470" y="155" width="400" height="200" rx="10" fill="url(#zoneTrans)" stroke="#334155" stroke-width="1" filter="url(#shadow)"/>
+ <rect x="470" y="155" width="400" height="3" fill="#10B981" opacity="0.4"/>
+ <text x="670" y="177" text-anchor="middle" fill="#10B981" font-size="10" font-weight="700" letter-spacing="2">PATH B — TRANSFORMER</text>
+
+ <g transform="translate(490, 188)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="360" height="50" rx="8" fill="#1E293B" stroke="#10B981" stroke-width="1.2"/>
+ <rect x="0" y="0" width="4" height="50" rx="2" fill="#10B981"/>
+ <text x="16" y="16" fill="#6EE7B7" font-size="10" font-weight="600">Linear Embedding</text>
+ <text x="16" y="32" fill="#94A3B8" font-size="9">32D → 256D · Positional Encoding</text>
  </g>
 
- <!-- GNN Model -->
- <g transform="translate(1010, 326)" filter="url(#softShadow)">
- <rect x="0" y="0" width="260" height="170" rx="12" fill="url(#nodeGNN)" stroke="#7c3aed" stroke-width="1.5"/>
- <rect x="0" y="0" width="6" height="170" rx="3" fill="#7c3aed"/>
- <text x="20" y="22" fill="#a78bfa" font-size="13" font-weight="700">GNN Dynamics Model (TGAT)</text>
- <text x="20" y="42" fill="#94a3b8" font-size="10">Architecture:</text>
- <text x="32" y="58" fill="#cbd5e1" font-size="9.5">Graph: nodes=time windows</text>
- <text x="32" y="73" fill="#cbd5e1" font-size="9.5">GATConv × 2 layers · heads=4</text>
- <text x="32" y="88" fill="#cbd5e1" font-size="9.5">Edge dim: 8 (time delta + flags)</text>
- <text x="32" y="103" fill="#cbd5e1" font-size="9.5">Temporal LSTM: hidden=128</text>
- <text x="32" y="118" fill="#cbd5e1" font-size="9.5">Global mean pool → FC</text>
- <text x="32" y="133" fill="#64748b" font-size="9">Dropout: 0.2 · ELU activation</text>
+ <line x1="670" y1="238" x2="670" y2="256" stroke="#10B981" stroke-width="1.2" marker-end="url(#arrGreen)"/>
+
+ <g transform="translate(490, 258)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="360" height="50" rx="8" fill="#1E293B" stroke="#10B981" stroke-width="1.2"/>
+ <rect x="0" y="0" width="4" height="50" rx="2" fill="#10B981"/>
+ <text x="16" y="16" fill="#6EE7B7" font-size="10" font-weight="600">Multi-Head Attention (8 heads)</text>
+ <text x="16" y="32" fill="#94A3B8" font-size="9">d_k=32 · Causal self-attention · LayerNorm</text>
  </g>
 
- <!-- GNN visualization -->
- <g transform="translate(1030, 448)">
- <rect x="0" y="0" width="220" height="40" rx="8" fill="#2e1065" stroke="#7c3aed" stroke-width="0.8" opacity="0.7"/>
- <text x="110" y="16" text-anchor="middle" fill="#a78bfa" font-size="9" font-weight="600">GAT Layers (4 heads) + LSTM</text>
- <text x="110" y="30" text-anchor="middle" fill="#64748b" font-size="8">Temporal graph attention network</text>
+ <line x1="670" y1="308" x2="670" y2="326" stroke="#10B981" stroke-width="1.2" marker-end="url(#arrGreen)"/>
+
+ <g transform="translate(490, 328)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="360" height="22" rx="6" fill="#1E293B" stroke="#10B981" stroke-width="1"/>
+ <text x="180" y="14" text-anchor="middle" fill="#6EE7B7" font-size="9.5" font-weight="600">Output: [S&#x1D4D2;&#x209A;&#x208A;&#x2081;, S&#x1D4D2;&#x209A;&#x208A;&#x2082;, S&#x1D4D2;&#x209A;&#x208A;&#x2083;, S&#x1D4D2;&#x209A;&#x208A;&#x2084;, S&#x1D4D2;&#x209A;&#x208A;&#x2085;]</text>
  </g>
 
- <!-- Arrows from models to output -->
- <line x1="180" y1="496" x2="180" y2="555" stroke="#22d3ee" stroke-width="1.3" marker-end="url(#arrCyan)" class="flow"/>
- <line x1="670" y1="496" x2="670" y2="555" stroke="#34d399" stroke-width="1.3" marker-end="url(#arrEmerald)" class="flow"/>
- <line x1="1140" y1="496" x2="1140" y2="555" stroke="#a78bfa" stroke-width="1.3" marker-end="url(#arrPurple)" class="flow"/>
+ <!-- ===== GNN PATH (x: 910-1300) ===== -->
+ <rect x="910" y="155" width="400" height="200" rx="10" fill="url(#zoneGNN)" stroke="#334155" stroke-width="1" filter="url(#shadow)"/>
+ <rect x="910" y="155" width="400" height="3" fill="#3B82F6" opacity="0.4"/>
+ <text x="1110" y="177" text-anchor="middle" fill="#3B82F6" font-size="10" font-weight="700" letter-spacing="2">PATH C — GNN (TGAT + EVOLVEGCN)</text>
 
- <!-- ==================== ROW 3: FORECAST HORIZON (y: 560–680) ==================== -->
- <rect x="30" y="558" width="1540" height="125" rx="14" fill="url(#zoneEnsemble)" stroke="#92400e" stroke-width="1" filter="url(#zoneShadow)"/>
- <rect x="30" y="558" width="1540" height="4" rx="2" fill="#fbbf24" opacity="0.5"/>
- <text x="50" y="582" fill="#fbbf24" font-size="11" font-weight="700" letter-spacing="2">K-STEP FORWARD FORECAST HORIZON (K = 5)</text>
+ <g transform="translate(930, 188)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="360" height="50" rx="8" fill="#1E293B" stroke="#3B82F6" stroke-width="1.2"/>
+ <rect x="0" y="0" width="4" height="50" rx="2" fill="#3B82F6"/>
+ <text x="16" y="16" fill="#93C5FD" font-size="10" font-weight="600">GATConv Layers (×2)</text>
+ <text x="16" y="32" fill="#94A3B8" font-size="9">heads=4 · Time-decay attention</text>
+ </g>
+
+ <line x1="1110" y1="238" x2="1110" y2="256" stroke="#3B82F6" stroke-width="1.2" marker-end="url(#arr)"/>
+
+ <g transform="translate(930, 258)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="360" height="50" rx="8" fill="#1E293B" stroke="#3B82F6" stroke-width="1.2"/>
+ <rect x="0" y="0" width="4" height="50" rx="2" fill="#3B82F6"/>
+ <text x="16" y="16" fill="#93C5FD" font-size="10" font-weight="600">EvolveGCN</text>
+ <text x="16" y="32" fill="#94A3B8" font-size="9">RNN weight updates · Dynamic graph</text>
+ </g>
+
+ <line x1="1110" y1="308" x2="1110" y2="326" stroke="#3B82F6" stroke-width="1.2" marker-end="url(#arr)"/>
+
+ <g transform="translate(930, 328)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="360" height="22" rx="6" fill="#1E293B" stroke="#3B82F6" stroke-width="1"/>
+ <text x="180" y="14" text-anchor="middle" fill="#93C5FD" font-size="9.5" font-weight="600">Temporal LSTM → [S&#x1D4D2;&#x209A;&#x208A;&#x2081;, S&#x1D4D2;&#x209A;&#x208A;&#x2082;, S&#x1D4D2;&#x209A;&#x208A;&#x2083;, S&#x1D4D2;&#x209A;&#x208A;&#x2084;, S&#x1D4D2;&#x209A;&#x208A;&#x2085;]</text>
+ </g>
+
+ <!-- Convergence arrows -->
+ <line x1="330" y1="339" x2="460" y2="380" stroke="#0D9488" stroke-width="1" stroke-dasharray="3 4"/>
+ <line x1="670" y1="350" x2="670" y2="380" stroke="#10B981" stroke-width="1" stroke-dasharray="3 4"/>
+ <line x1="1110" y1="350" x2="1110" y2="380" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3 4"/>
+ <text x="680" y="370" fill="#94A3B8" font-size="8.5">concat</text>
+
+ <!-- ===== ENSEMBLE (y: 384-448) ===== -->
+ <rect x="30" y="384" width="1540" height="64" rx="10" fill="url(#zoneEnsemble)" stroke="#334155" stroke-width="1" filter="url(#shadow)"/>
+ <rect x="30" y="384" width="1540" height="3" fill="#F59E0B" opacity="0.4"/>
+
+ <g transform="translate(600, 398)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="400" height="38" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-width="1.4"/>
+ <rect x="0" y="0" width="4" height="38" rx="2" fill="#F59E0B"/>
+ <text x="200" y="13" text-anchor="middle" fill="#FCD34D" font-size="10" font-weight="600">Ensemble Fusion</text>
+ <text x="200" y="30" text-anchor="middle" fill="#94A3B8" font-size="8.5">Weighted concatenation: LSTM(0.35) + Transformer(0.35) + GNN(0.30)</text>
+ </g>
+
+ <!-- Down to Rollout -->
+ <line x1="800" y1="448" x2="800" y2="472" stroke="#F59E0B" stroke-width="1.2" marker-end="url(#arrAmber)"/>
+
+ <!-- ===== K-STEP ROLLOUT (y: 476-562) ===== -->
+ <rect x="30" y="476" width="1540" height="86" rx="10" fill="url(#zoneEnsemble)" stroke="#334155" stroke-width="1" filter="url(#shadow)"/>
+ <rect x="30" y="476" width="1540" height="3" fill="#F59E0B" opacity="0.4"/>
+ <text x="50" y="500" fill="#F59E0B" font-size="10" font-weight="700" letter-spacing="2">K-STEP FORWARD ROLLOUT (K = 5)</text>
 
  <!-- Step boxes -->
- <g transform="translate(50, 592)" filter="url(#softShadow)">
- <rect x="0" y="0" width="100" height="72" rx="10" fill="#0c4a6e" stroke="#22d3ee" stroke-width="1.2"/>
- <text x="50" y="18" text-anchor="middle" fill="#22d3ee" font-size="9" font-weight="600">STEP 0</text>
- <text x="50" y="34" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">S₀</text>
- <text x="50" y="50" text-anchor="middle" fill="#64748b" font-size="8.5">Initial State</text>
- <text x="50" y="64" text-anchor="middle" fill="#64748b" font-size="8">t=0</text>
+ <g transform="translate(50, 510)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="160" height="38" rx="6" fill="#1E293B" stroke="#3B82F6" stroke-width="1.2"/>
+ <text x="80" y="14" text-anchor="middle" fill="#93C5FD" font-size="9" font-weight="600">S&#x1D4D2;&#x209A;&#x208A;&#x2081;</text>
+ <text x="80" y="28" text-anchor="middle" fill="#94A3B8" font-size="8.5">P(S&#x1D4D2;&#x209A;&#x208A;&#x2081; | S&#x1D4D2;, G&#x1D4D2;)</text>
+ </g>
+ <line x1="210" y1="529" x2="260" y2="529" stroke="#3B82F6" stroke-width="1" marker-end="url(#arr)"/>
+
+ <g transform="translate(270, 510)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="160" height="38" rx="6" fill="#1E293B" stroke="#0D9488" stroke-width="1.2"/>
+ <text x="80" y="14" text-anchor="middle" fill="#5EEAD4" font-size="9" font-weight="600">S&#x1D4D2;&#x209A;&#x208A;&#x2082;</text>
+ <text x="80" y="28" text-anchor="middle" fill="#94A3B8" font-size="8.5">P(S&#x1D4D2;&#x209A;&#x208A;&#x2082; | S&#x1D4D2;&#x209A;&#x208A;&#x2081;, G&#x1D4D2;&#x209A;&#x208A;&#x2081;)</text>
+ </g>
+ <line x1="430" y1="529" x2="480" y2="529" stroke="#0D9488" stroke-width="1" marker-end="url(#arrTeal)"/>
+
+ <g transform="translate(490, 510)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="160" height="38" rx="6" fill="#1E293B" stroke="#10B981" stroke-width="1.2"/>
+ <text x="80" y="14" text-anchor="middle" fill="#6EE7B7" font-size="9" font-weight="600">S&#x1D4D2;&#x209A;&#x208A;&#x2083;</text>
+ <text x="80" y="28" text-anchor="middle" fill="#94A3B8" font-size="8.5">P(S&#x1D4D2;&#x209A;&#x208A;&#x2083; | S&#x1D4D2;&#x209A;&#x208A;&#x2082;, G&#x1D4D2;&#x209A;&#x208A;&#x2082;)</text>
+ </g>
+ <line x1="650" y1="529" x2="700" y2="529" stroke="#10B981" stroke-width="1" marker-end="url(#arrGreen)"/>
+
+ <g transform="translate(710, 510)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="160" height="38" rx="6" fill="#1E293B" stroke="#F59E0B" stroke-width="1.2"/>
+ <text x="80" y="14" text-anchor="middle" fill="#FCD34D" font-size="9" font-weight="600">S&#x1D4D2;&#x209A;&#x208A;&#x2084;</text>
+ <text x="80" y="28" text-anchor="middle" fill="#94A3B8" font-size="8.5">P(S&#x1D4D2;&#x209A;&#x208A;&#x2084; | S&#x1D4D2;&#x209A;&#x208A;&#x2083;, G&#x1D4D2;&#x209A;&#x208A;&#x2083;)</text>
+ </g>
+ <line x1="870" y1="529" x2="920" y2="529" stroke="#F59E0B" stroke-width="1" marker-end="url(#arrAmber)"/>
+
+ <g transform="translate(930, 510)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="160" height="38" rx="6" fill="#1E293B" stroke="#EF4444" stroke-width="1.3"/>
+ <text x="80" y="14" text-anchor="middle" fill="#FCA5A5" font-size="9" font-weight="600">S&#x1D4D2;&#x209A;&#x208A;&#x2085;</text>
+ <text x="80" y="28" text-anchor="middle" fill="#94A3B8" font-size="8.5">P(S&#x1D4D2;&#x209A;&#x208A;&#x2085; | S&#x1D4D2;&#x209A;&#x208A;&#x2084;, G&#x1D4D2;&#x209A;&#x208A;&#x2084;)</text>
  </g>
 
- <line x1="160" y1="628" x2="200" y2="628" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrCyan)" class="flow"/>
+ <line x1="1090" y1="529" x2="1140" y2="529" stroke="#EF4444" stroke-width="1" marker-end="url(#arrRed)"/>
 
- <g transform="translate(210, 592)" filter="url(#softShadow)">
- <rect x="0" y="0" width="100" height="72" rx="10" fill="#0e4d5c" stroke="#06b6d4" stroke-width="1"/>
- <text x="50" y="18" text-anchor="middle" fill="#22d3ee" font-size="9" font-weight="600">STEP 1</text>
- <text x="50" y="34" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">S₁</text>
- <text x="50" y="50" text-anchor="middle" fill="#64748b" font-size="8.5">P(S₁|S₀,G₀)</text>
- <text x="50" y="64" text-anchor="middle" fill="#64748b" font-size="8">t=1</text>
+ <g transform="translate(1150, 510)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="160" height="38" rx="6" fill="#1E293B" stroke="#EF4444" stroke-width="1"/>
+ <text x="80" y="14" text-anchor="middle" fill="#FCA5A5" font-size="9" font-weight="600">Max Probability</text>
+ <text x="80" y="28" text-anchor="middle" fill="#94A3B8" font-size="8.5">max(P over all steps)</text>
  </g>
 
- <line x1="320" y1="628" x2="360" y2="628" stroke="#06b6d4" stroke-width="1.5" marker-end="url(#arrCyan)" class="flow"/>
+ <!-- Down to output -->
+ <line x1="1230" y1="548" x2="1230" y2="590" stroke="#EF4444" stroke-width="1.2" marker-end="url(#arrRed)"/>
 
- <g transform="translate(370, 592)" filter="url(#softShadow)">
- <rect x="0" y="0" width="100" height="72" rx="10" fill="#115e59" stroke="#10b981" stroke-width="1"/>
- <text x="50" y="18" text-anchor="middle" fill="#34d399" font-size="9" font-weight="600">STEP 2</text>
- <text x="50" y="34" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">S₂</text>
- <text x="50" y="50" text-anchor="middle" fill="#64748b" font-size="8.5">P(S₂|S₁,G₁)</text>
- <text x="50" y="64" text-anchor="middle" fill="#64748b" font-size="8">t=2</text>
+ <!-- ===== OUTPUT (y: 594-720) ===== -->
+ <rect x="30" y="594" width="1540" height="126" rx="10" fill="url(#zoneOutput)" stroke="#334155" stroke-width="1" filter="url(#shadow)"/>
+ <rect x="30" y="594" width="1540" height="3" fill="#EF4444" opacity="0.4"/>
+ <text x="50" y="618" fill="#EF4444" font-size="10" font-weight="700" letter-spacing="2">OUTPUT · RISK SCORING &amp; MITRE CLASSIFICATION</text>
+
+ <g transform="translate(50, 632)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="260" height="62" rx="8" fill="#1E293B" stroke="#EF4444" stroke-width="1.3"/>
+ <rect x="0" y="0" width="4" height="62" rx="2" fill="#EF4444"/>
+ <text x="16" y="16" fill="#FCA5A5" font-size="10" font-weight="600">6-Class Softmax</text>
+ <text x="16" y="32" fill="#94A3B8" font-size="9">Normal · Recon · Init Access</text>
+ <text x="16" y="46" fill="#94A3B8" font-size="9">· Execution · Lateral · C2/Exfil</text>
+ <text x="16" y="60" fill="#64748B" font-size="8.5">Argmax → predicted_stage</text>
  </g>
 
- <line x1="480" y1="628" x2="520" y2="628" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrEmerald)" class="flow"/>
+ <line x1="320" y1="663" x2="390" y2="663" stroke="#EF4444" stroke-width="1.2" marker-end="url(#arrRed)"/>
 
- <g transform="translate(530, 592)" filter="url(#softShadow)">
- <rect x="0" y="0" width="100" height="72" rx="10" fill="#065f46" stroke="#10b981" stroke-width="1"/>
- <text x="50" y="18" text-anchor="middle" fill="#34d399" font-size="9" font-weight="600">STEP 3</text>
- <text x="50" y="34" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">S₃</text>
- <text x="50" y="50" text-anchor="middle" fill="#64748b" font-size="8.5">P(S₃|S₂,G₂)</text>
- <text x="50" y="64" text-anchor="middle" fill="#64748b" font-size="8">t=3</text>
+ <g transform="translate(400, 632)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="260" height="62" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-width="1.3"/>
+ <rect x="0" y="0" width="4" height="62" rx="2" fill="#F59E0B"/>
+ <text x="16" y="16" fill="#FCD34D" font-size="10" font-weight="600">MITRE Tactic Mapping</text>
+ <text x="16" y="32" fill="#94A3B8" font-size="9">14 tactics · 193 techniques</text>
+ <text x="16" y="46" fill="#94A3B8" font-size="9">TA0043 → TA0040 progression</text>
+ <text x="16" y="60" fill="#64748B" font-size="8.5">Per-prediction attribution</text>
  </g>
 
- <line x1="640" y1="628" x2="680" y2="628" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrEmerald)" class="flow"/>
+ <line x1="670" y1="663" x2="740" y2="663" stroke="#F59E0B" stroke-width="1.2" marker-end="url(#arrAmber)"/>
 
- <g transform="translate(690, 592)" filter="url(#softShadow)">
- <rect x="0" y="0" width="100" height="72" rx="10" fill="#4c1d95" stroke="#a78bfa" stroke-width="1"/>
- <text x="50" y="18" text-anchor="middle" fill="#a78bfa" font-size="9" font-weight="600">STEP 4</text>
- <text x="50" y="34" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">S₄</text>
- <text x="50" y="50" text-anchor="middle" fill="#64748b" font-size="8.5">P(S₄|S₃,G₃)</text>
- <text x="50" y="64" text-anchor="middle" fill="#64748b" font-size="8">t=4</text>
+ <g transform="translate(750, 632)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="260" height="62" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-width="1.3"/>
+ <rect x="0" y="0" width="4" height="62" rx="2" fill="#F59E0B"/>
+ <text x="16" y="16" fill="#FCD34D" font-size="10" font-weight="600">Risk Score</text>
+ <text x="16" y="32" fill="#94A3B8" font-size="9">P = max(softmax probabilities)</text>
+ <text x="16" y="46" fill="#F59E0B" font-size="9" font-weight="600">P &gt; 0.70 → CRITICAL</text>
+ <text x="16" y="60" fill="#94A3B8" font-size="8.5">P 0.40-0.70 → WARN · P &lt; 0.40 → NORMAL</text>
  </g>
 
- <line x1="800" y1="628" x2="840" y2="628" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrPurple)" class="flow"/>
+ <line x1="1020" y1="663" x2="1090" y2="663" stroke="#F59E0B" stroke-width="1.2" marker-end="url(#arrAmber)"/>
 
- <!-- Step 5 - Final Alert -->
- <g transform="translate(850, 586)" filter="url(#softShadow)">
- <rect x="0" y="0" width="120" height="78" rx="12" fill="#701a75" stroke="#ec4899" stroke-width="2"/>
- <rect x="0" y="0" width="120" height="78" rx="12" fill="#be123c" opacity="0.15"/>
- <text x="60" y="22" text-anchor="middle" fill="#fb7185" font-size="9" font-weight="600">STEP 5</text>
- <text x="60" y="40" text-anchor="middle" fill="#fecdd3" font-size="13" font-weight="700">S₅ · ALERT</text>
- <text x="60" y="56" text-anchor="middle" fill="#94a3b8" font-size="8.5">P(S₅|S₄,G₄)</text>
- <text x="60" y="70" text-anchor="middle" fill="#fb7185" font-size="8.5" font-weight="600">P &gt; 0.70 → QUARANTINE</text>
+ <g transform="translate(1100, 632)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="260" height="62" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-width="1.3"/>
+ <rect x="0" y="0" width="4" height="62" rx="2" fill="#F59E0B"/>
+ <text x="16" y="16" fill="#FCD34D" font-size="10" font-weight="600">SHAP DeepExplainer</text>
+ <text x="16" y="32" fill="#94A3B8" font-size="9">Per-feature attribution · Top-K</text>
+ <text x="16" y="46" fill="#94A3B8" font-size="9">Captum attention heatmaps</text>
+ <text x="16" y="60" fill="#64748B" font-size="8.5">Human-readable explanations</text>
  </g>
 
- <!-- Ensemble merge indicator -->
- <line x1="800" y1="540" x2="910" y2="586" stroke="#f97316" stroke-width="1.5" marker-end="url(#arrAmber)" stroke-dasharray="5 3"/>
+ <!-- Probability curve -->
+ <line x1="1380" y1="663" x2="1440" y2="663" stroke="#EF4444" stroke-width="1" marker-end="url(#arrRed)"/>
 
- <!-- Forecast output label -->
- <text x="1010" y="620" fill="#fbbf24" font-size="10" font-weight="600">Forecast: [S₁, S₂, S₃, S₄, S₅]</text>
- <text x="1010" y="638" fill="#64748b" font-size="9">Autoregressive loop — each prediction feeds next step</text>
-
- <!-- ==================== ROW 4: CLASSIFIER OUTPUT (y: 690–810) ==================== -->
- <rect x="30" y="690" width="1540" height="120" rx="14" fill="url(#zoneOutput)" stroke="#86198f" stroke-width="1" filter="url(#zoneShadow)"/>
- <rect x="30" y="690" width="1540" height="4" rx="2" fill="#ec4899" opacity="0.5"/>
- <text x="50" y="714" fill="#ec4899" font-size="11" font-weight="700" letter-spacing="2">CLASSIFIER OUTPUT — MITRE ATT&amp;CK STAGE PREDICTION</text>
-
- <!-- MITRE Stage Classifier -->
- <g transform="translate(50, 726)" filter="url(#softShadow)">
- <rect x="0" y="0" width="260" height="68" rx="10" fill="#4a044e" stroke="#ec4899" stroke-width="1.5"/>
- <rect x="0" y="0" width="6" height="68" rx="3" fill="#ec4899"/>
- <text x="20" y="22" fill="#f9a8d4" font-size="11" font-weight="700">StageClassifier (6-class)</text>
- <text x="20" y="40" fill="#94a3b8" font-size="9.5">LayerNorm → ReLU → Dropout</text>
- <text x="20" y="55" fill="#94a3b8" font-size="9.5">32 → 128 → 64 → 6 classes</text>
- <text x="20" y="68" fill="#64748b" font-size="8.5">Softmax → argmax → predicted_stage</text>
+ <g transform="translate(1450, 634)" filter="url(#shadowSm)">
+ <rect x="0" y="0" width="100" height="62" rx="8" fill="#1E293B" stroke="#EF4444" stroke-width="1.2"/>
+ <rect x="0" y="0" width="4" height="62" rx="2" fill="#EF4444"/>
+ <text x="50" y="14" text-anchor="middle" fill="#FCA5A5" font-size="9.5" font-weight="600">Risk Level</text>
+ <text x="50" y="34" text-anchor="middle" fill="#6EE7B7" font-size="8">NORMAL</text>
+ <text x="50" y="48" text-anchor="middle" fill="#FCD34D" font-size="8">WARN</text>
+ <text x="50" y="60" text-anchor="middle" fill="#EF4444" font-size="8">CRITICAL</text>
  </g>
 
- <!-- Arrow -->
- <line x1="320" y1="760" x2="400" y2="760" stroke="#ec4899" stroke-width="1.5" marker-end="url(#arrRose)" class="flow"/>
+ <!-- ===== SIDEBAR STATS ===== -->
+ <rect x="1410" y="72" width="150" height="648" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1" opacity="0.6"/>
+ <text x="1485" y="98" text-anchor="middle" fill="#94A3B8" font-size="9" font-weight="600" letter-spacing="1">MODEL SPECS</text>
 
- <!-- 6 Class labels -->
- <g transform="translate(410, 726)" filter="url(#softShadow)">
- <rect x="0" y="0" width="680" height="68" rx="10" fill="#1e1b4b" stroke="#6366f1" stroke-width="1"/>
- <rect x="0" y="0" width="5" height="68" rx="3" fill="#6366f1"/>
- <text x="18" y="22" fill="#e2e8f0" font-size="11" font-weight="600">MITRE Stage Probabilities</text>
- <text x="18" y="40" fill="#94a3b8" font-size="9">P(Normal) · P(Recon) · P(Initial Access) · P(Lateral) · P(C2) · P(Exfil)</text>
- <text x="18" y="55" fill="#64748b" font-size="8.5">Argmax → predicted_stage · max prob → infiltration_probability</text>
+ <g transform="translate(1425, 116)">
+ <text x="0" y="12" fill="#5EEAD4" font-size="8.5" font-weight="600">Architecture</text>
+ <text x="0" y="28" fill="#F8FAFC" font-size="14" font-weight="700">3 Models</text>
+ <text x="0" y="42" fill="#64748B" font-size="8">Ensemble weighted</text>
  </g>
+ <line x1="1420" y1="162" x2="1550" y2="162" stroke="#334155" stroke-width="0.5"/>
 
- <!-- Arrow -->
- <line x1="1100" y1="760" x2="1180" y2="760" stroke="#f97316" stroke-width="1.5" marker-end="url(#arrAmber)" class="flow"/>
-
- <!-- Explainability block -->
- <g transform="translate(1190, 726)" filter="url(#softShadow)">
- <rect x="0" y="0" width="240" height="68" rx="10" fill="#4c1d95" stroke="#a78bfa" stroke-width="1.2"/>
- <rect x="0" y="0" width="5" height="68" rx="3" fill="#a78bfa"/>
- <text x="18" y="22" fill="#c4b5fd" font-size="11" font-weight="600">Explainability Layer</text>
- <text x="18" y="40" fill="#94a3b8" font-size="9">SHAP DeepExplainer · Captum</text>
- <text x="18" y="55" fill="#94a3b8" font-size="9">Top-K features + Flagged flows</text>
+ <g transform="translate(1425, 176)">
+ <text x="0" y="12" fill="#5EEAD4" font-size="8.5" font-weight="600">Hidden Dim</text>
+ <text x="0" y="28" fill="#F8FAFC" font-size="14" font-weight="700">128</text>
+ <text x="0" y="42" fill="#64748B" font-size="8">LSTM / 256 Transformer</text>
  </g>
+ <line x1="1420" y1="222" x2="1550" y2="222" stroke="#334155" stroke-width="0.5"/>
 
- <!-- ==================== ROW 5: MODEL COMPARISON TABLE (y: 818–940) ==================== -->
- <rect x="30" y="816" width="1540" height="135" rx="14" fill="#1e293b" stroke="#334155" stroke-width="1" filter="url(#zoneShadow)" opacity="0.8"/>
- <rect x="30" y="816" width="1540" height="4" rx="2" fill="#a78bfa" opacity="0.3"/>
- <text x="50" y="840" fill="#94a3b8" font-size="11" font-weight="700" letter-spacing="2">MODEL COMPARISON MATRIX</text>
-
- <!-- Table headers -->
- <g transform="translate(50, 850)">
- <text x="0" y="16" fill="#64748b" font-size="9.5" font-weight="600">PROPERTY</text>
- <text x="210" y="16" fill="#22d3ee" font-size="9.5" font-weight="600">LSTM</text>
- <text x="450" y="16" fill="#34d399" font-size="9.5" font-weight="600">TRANSFORMER</text>
- <text x="720" y="16" fill="#a78bfa" font-size="9.5" font-weight="600">GNN (TGAT)</text>
+ <g transform="translate(1425, 236)">
+ <text x="0" y="12" fill="#6EE7B7" font-size="8.5" font-weight="600">Attention</text>
+ <text x="0" y="28" fill="#F8FAFC" font-size="14" font-weight="700">8-head</text>
+ <text x="0" y="42" fill="#64748B" font-size="8">Scaled dot-product</text>
  </g>
- <line x1="50" y1="862" x2="1550" y2="862" stroke="#334155" stroke-width="0.5"/>
+ <line x1="1420" y1="282" x2="1550" y2="282" stroke="#334155" stroke-width="0.5"/>
 
- <!-- Row 1 -->
- <g transform="translate(50, 874)">
- <text x="0" y="14" fill="#94a3b8" font-size="9.5">State dim</text>
- <text x="210" y="14" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">32</text>
- <text x="450" y="14" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">32</text>
- <text x="720" y="14" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">32</text>
+ <g transform="translate(1425, 296)">
+ <text x="0" y="12" fill="#93C5FD" font-size="8.5" font-weight="600">GAT Heads</text>
+ <text x="0" y="28" fill="#F8FAFC" font-size="14" font-weight="700">4</text>
+ <text x="0" y="42" fill="#64748B" font-size="8">GATConv per layer</text>
  </g>
- <line x1="50" y1="886" x2="1550" y2="886" stroke="#1e293b" stroke-width="0.3"/>
+ <line x1="1420" y1="342" x2="1550" y2="342" stroke="#334155" stroke-width="0.5"/>
 
- <!-- Row 2 -->
- <g transform="translate(50, 898)">
- <text x="0" y="14" fill="#94a3b8" font-size="9.5">Hidden dim</text>
- <text x="210" y="14" text-anchor="middle" fill="#67e8f9" font-size="9.5">128</text>
- <text x="450" y="14" text-anchor="middle" fill="#6ee7b7" font-size="9.5">256 (d_model)</text>
- <text x="720" y="14" text-anchor="middle" fill="#c4b5fd" font-size="9.5">128</text>
+ <g transform="translate(1425, 356)">
+ <text x="0" y="12" fill="#FCD34D" font-size="8.5" font-weight="600">Rollout Steps</text>
+ <text x="0" y="28" fill="#F8FAFC" font-size="14" font-weight="700">K=5</text>
+ <text x="0" y="42" fill="#64748B" font-size="8">Autoregressive</text>
  </g>
- <line x1="50" y1="910" x2="1550" y2="910" stroke="#1e293b" stroke-width="0.3"/>
+ <line x1="1420" y1="402" x2="1550" y2="402" stroke="#334155" stroke-width="0.5"/>
 
- <!-- Row 3 -->
- <g transform="translate(50, 922)">
- <text x="0" y="14" fill="#94a3b8" font-size="9.5">Key mechanism</text>
- <text x="210" y="14" text-anchor="middle" fill="#67e8f9" font-size="9.5">LSTM (2 layers)</text>
- <text x="450" y="14" text-anchor="middle" fill="#6ee7b7" font-size="9.5">Self-Attention (8 heads)</text>
- <text x="720" y="14" text-anchor="middle" fill="#c4b5fd" font-size="9.5">GATConv + LSTM</text>
+ <g transform="translate(1425, 416)">
+ <text x="0" y="12" fill="#FCA5A5" font-size="8.5" font-weight="600">Classifier</text>
+ <text x="0" y="28" fill="#F8FAFC" font-size="14" font-weight="700">6-Class</text>
+ <text x="0" y="42" fill="#64748B" font-size="8">Softmax output</text>
  </g>
- <line x1="50" y1="934" x2="1550" y2="934" stroke="#1e293b" stroke-width="0.3"/>
+ <line x1="1420" y1="462" x2="1550" y2="462" stroke="#334155" stroke-width="0.5"/>
 
- <!-- Row 4 -->
- <g transform="translate(50, 946)">
- <text x="0" y="14" fill="#94a3b8" font-size="9.5">Dropout</text>
- <text x="210" y="14" text-anchor="middle" fill="#67e8f9" font-size="9.5">0.2</text>
- <text x="450" y="14" text-anchor="middle" fill="#6ee7b7" font-size="9.5">0.1</text>
- <text x="720" y="14" text-anchor="middle" fill="#c4b5fd" font-size="9.5">0.2</text>
+ <g transform="translate(1425, 476)">
+ <text x="0" y="12" fill="#FCD34D" font-size="8.5" font-weight="600">Threshold</text>
+ <text x="0" y="28" fill="#F8FAFC" font-size="14" font-weight="700">P &gt; 0.70</text>
+ <text x="0" y="42" fill="#64748B" font-size="8">Alert trigger</text>
  </g>
+ <line x1="1420" y1="522" x2="1550" y2="522" stroke="#334155" stroke-width="0.5"/>
 
- <!-- ==================== RIGHT SIDEBAR: Ensemble Weights ==================== -->
- <rect x="1410" y="82" width="150" height="730" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1" opacity="0.7"/>
- <text x="1485" y="110" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="600" letter-spacing="1">ARCHITECTURE</text>
-
- <g transform="translate(1425, 125)">
- <text x="0" y="14" fill="#22d3ee" font-size="9" font-weight="600">Input State</text>
- <text x="0" y="30" fill="#64748b" font-size="8">46 features</text>
- <text x="0" y="42" fill="#64748b" font-size="8">→ 32-dim vector</text>
- </g>
- <line x1="1420" y1="172" x2="1550" y2="172" stroke="#334155" stroke-width="0.5"/>
-
- <g transform="translate(1425, 185)">
- <text x="0" y="14" fill="#22d3ee" font-size="9" font-weight="600">Models</text>
- <text x="0" y="28" fill="#e2e8f0" font-size="14" font-weight="700">3</text>
- <text x="0" y="42" fill="#64748b" font-size="8">World models</text>
- <text x="0" y="54" fill="#64748b" font-size="8">LSTM + Transformer + GNN</text>
- </g>
- <line x1="1420" y1="248" x2="1550" y2="248" stroke="#334155" stroke-width="0.5"/>
-
- <g transform="translate(1425, 261)">
- <text x="0" y="14" fill="#fbbf24" font-size="9" font-weight="600">Rollout K</text>
- <text x="0" y="30" fill="#e2e8f0" font-size="18" font-weight="700">5</text>
- <text x="0" y="46" fill="#64748b" font-size="8">Autoregressive</text>
- <text x="0" y="58" fill="#64748b" font-size="8">steps</text>
- </g>
- <line x1="1420" y1="324" x2="1550" y2="324" stroke="#334155" stroke-width="0.5"/>
-
- <g transform="translate(1425, 337)">
- <text x="0" y="14" fill="#ec4899" font-size="9" font-weight="600">Classifier</text>
- <text x="0" y="28" fill="#e2e8f0" font-size="14" font-weight="700">6</text>
- <text x="0" y="42" fill="#64748b" font-size="8">MITRE stages</text>
- <text x="0" y="54" fill="#64748b" font-size="8">Softmax output</text>
- </g>
- <line x1="1420" y1="400" x2="1550" y2="400" stroke="#334155" stroke-width="0.5"/>
-
- <g transform="translate(1425, 413)">
- <text x="0" y="14" fill="#fb7185" font-size="9" font-weight="600">Alert Threshold</text>
- <text x="0" y="28" fill="#e2e8f0" font-size="14" font-weight="700">P&gt;0.70</text>
- <text x="0" y="42" fill="#64748b" font-size="8">SDN quarantine</text>
- </g>
- <line x1="1420" y1="460" x2="1550" y2="460" stroke="#334155" stroke-width="0.5"/>
-
- <g transform="translate(1425, 473)">
- <text x="0" y="14" fill="#a78bfa" font-size="9" font-weight="600">Explainability</text>
- <text x="0" y="28" fill="#e2e8f0" font-size="14" font-weight="700">SHAP</text>
- <text x="0" y="42" fill="#64748b" font-size="8">+ Captum</text>
- <text x="0" y="54" fill="#64748b" font-size="8">Attention maps</text>
- </g>
- <line x1="1420" y1="538" x2="1550" y2="538" stroke="#334155" stroke-width="0.5"/>
-
- <g transform="translate(1425, 551)">
- <text x="0" y="14" fill="#34d399" font-size="9" font-weight="600">Framework</text>
- <text x="0" y="28" fill="#e2e8f0" font-size="14" font-weight="700">PyTorch</text>
- <text x="0" y="42" fill="#64748b" font-size="8">+ PyG</text>
- <text x="0" y="54" fill="#64748b" font-size="8">Geometric</text>
- </g>
- <line x1="1420" y1="610" x2="1550" y2="610" stroke="#334155" stroke-width="0.5"/>
-
- <g transform="translate(1425, 623)">
- <text x="0" y="14" fill="#f97316" font-size="9" font-weight="600">Formulation</text>
- <text x="0" y="30" fill="#e2e8f0" font-size="10" font-weight="700">P(Sₜ₊₁|Sₜ,Gₜ)</text>
- <text x="0" y="46" fill="#64748b" font-size="8">World Model</text>
+ <g transform="translate(1425, 536)">
+ <text x="0" y="12" fill="#EF4444" font-size="8.5" font-weight="600">MITRE</text>
+ <text x="0" y="28" fill="#F8FAFC" font-size="14" font-weight="700">14/14</text>
+ <text x="0" y="42" fill="#64748B" font-size="8">Tactics covered</text>
  </g>
 
  <!-- Footer -->
- <rect x="0" y="958" width="1600" height="22" fill="#0a0f1a" opacity="0.92"/>
- <text x="800" y="972" text-anchor="middle" fill="#475569" font-size="9.5">NetSentinel AI · SIH26153 · 3 Dynamic Models · LSTM · Transformer · GNN (TGAT) · 6-Class MITRE Stage Classifier · K=5 Forecasting</text>
+ <rect x="0" y="1022" width="1600" height="18" fill="#0F172A" opacity="0.95"/>
+ <text x="800" y="1034" text-anchor="middle" fill="#475569" font-size="9">NetSentinel AI · SIH26153 · World Model: 32D input → LSTM(128,2L) + Transformer(256,8H,4L) + GNN(GATConv,4H) → Ensemble(0.35/0.35/0.30) → K=5 Rollout → 6-Class Softmax → MITRE 14 tactics → Risk Score + SHAP</text>
 </svg>
