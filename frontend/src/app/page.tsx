@@ -1,802 +1,719 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useSmoothScroll } from "@/lib/lenis";
-import { motion, useInView } from "framer-motion";
-import CountUp from "react-countup";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Autoplay } from "swiper/modules";
-import type { Swiper as SwiperType } from "swiper";
 import Link from "next/link";
-import { LandingHeader } from "@/components/layout/LandingHeader";
-import {
- Shield,
- Scan,
- Brain,
- Link2,
- Lightbulb,
- ShieldCheck,
- ArrowRight,
- ChevronDown,
- Globe,
- Cpu,
- Activity,
- Zap,
- GitBranch,
- FileSearch,
- CheckCircle2,
- Network,
- type LucideIcon,
-} from "lucide-react";
 
-import "swiper/css";
-import "swiper/css/navigation";
+const VIDEO_URL =
+  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260809_132544_b6ef0174-ed95-45ad-9a2f-ccb8acfbdce8.mp4";
 
-/* ──────────────────────────────────────────────
- TYPE DEFINITIONS
- ────────────────────────────────────────────── */
+export default function HomePage() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openAccordion, setOpenAccordion] = useState<string | null>(null);
 
-interface FeatureCardProps {
- icon: LucideIcon;
- title: string;
- description: string;
- delay: number;
-}
+  const v1Ref = useRef<HTMLVideoElement>(null);
+  const v2Ref = useRef<HTMLVideoElement>(null);
+  const v3Ref = useRef<HTMLVideoElement>(null);
+  const probeRef = useRef<HTMLDivElement>(null);
 
-interface TimelineStep {
- num: string;
- title: string;
- description: string;
- icon: LucideIcon;
-}
+  // Sync body class for mobile nav animations
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.classList.add("nav-open");
+      if (v3Ref.current) {
+        v3Ref.current.play().catch(() => {});
+      }
+    } else {
+      document.body.classList.remove("nav-open");
+    }
+    return () => {
+      document.body.classList.remove("nav-open");
+    };
+  }, [mobileMenuOpen]);
 
-interface StatItem {
- value: string;
- label: string;
- suffix?: string;
- prefix?: string;
- end?: number;
- decimals?: number;
-}
+  // Window listeners for menu close
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    const handleResize = () => {
+      if (window.innerWidth > 1023) setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
-/* ──────────────────────────────────────────────
- CONSTANTS
- ────────────────────────────────────────────── */
+  // Triple Video Synced Playback & Autoplay Fallback
+  useEffect(() => {
+    const v1 = v1Ref.current;
+    const v2 = v2Ref.current;
+    const v3 = v3Ref.current;
+    const videos = [v1, v2, v3].filter(Boolean) as HTMLVideoElement[];
 
-const FEATURES: FeatureCardProps[] = [
- {
- icon: Network,
- title: "Network Traffic Ingestion",
- description:
- "Seamlessly ingest PCAP, CSV, and live Zeek streams. Extract 46 robust features per flow for comprehensive network visibility.",
- delay: 0,
- },
- {
- icon: Cpu,
- title: "Feature Extraction & Normalization",
- description:
- "Transform raw packets into 32-dimensional state vectors with rich temporal context, ready for deep learning models.",
- delay: 0.1,
- },
- {
- icon: Brain,
- title: "World Model Prediction",
- description:
- "LSTM + Transformer architecture learns network dynamics and forecasts attack patterns using learned world models.",
- delay: 0.2,
- },
- {
- icon: GitBranch,
- title: "Kill Chain Mapping",
- description:
- "Maps every prediction to MITRE ATT&CK framework stages, providing structured threat intelligence for SOC teams.",
- delay: 0.3,
- },
- {
- icon: Lightbulb,
- title: "Explainable AI",
- description:
- "LIME and SHAP post-hoc explanations reveal which features drive each prediction, building trust with security analysts.",
- delay: 0.4,
- },
- {
- icon: ShieldCheck,
- title: "Actionable Mitigation",
- description:
- "Generates SOC-ready reports with prioritized remediation steps, enabling rapid response to identified threats.",
- delay: 0.5,
- },
-];
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-const TIMELINE: TimelineStep[] = [
- {
- num: "01",
- title: "Ingest",
- description:
- "Upload PCAP/CSV files or connect live Zeek streams. NetSentinel accepts all major network data formats.",
- icon: Scan,
- },
- {
- num: "02",
- title: "Extract",
- description:
- "46 features are computed per flow and normalized into 32D state vectors with temporal context windows.",
- icon: Cpu,
- },
- {
- num: "03",
- title: "Classify",
- description:
- "World Model + LSTM + Transformer ensemble classifies each flow into attack types with confidence scores.",
- icon: Brain,
- },
- {
- num: "04",
- title: "Explain",
- description:
- "LIME & SHAP generate human-readable explanations for every prediction, highlighting contributing features.",
- icon: Lightbulb,
- },
- {
- num: "05",
- title: "Report",
- description:
- "MITRE-mapped kill chain reports with severity levels and SOC-ready remediation steps are delivered.",
- icon: ShieldCheck,
- },
-];
+    if (reducedMotion) {
+      videos.forEach((v) => {
+        v.pause();
+        v.removeAttribute("autoplay");
+      });
+      return;
+    }
 
-const STATS: StatItem[] = [
- { value: "96.4", label: "Accuracy", suffix: "%", end: 96.4, decimals: 1 },
- { value: "50K+", label: "Flows Analyzed", prefix: "", end: 50000 },
- { value: "7", label: "MITRE Stages", suffix: " Stages" },
- { value: "<200", label: "Latency", suffix: "ms", end: 200 },
-];
+    const onTimeUpdate = () => {
+      if (!v1) return;
+      const masterTime = v1.currentTime;
+      [v2, v3].forEach((v) => {
+        if (v && Math.abs(v.currentTime - masterTime) > 0.12) {
+          try {
+            v.currentTime = masterTime;
+          } catch {}
+        }
+      });
+    };
 
-const TECH_BADGES = [
- "Next.js",
- "TypeScript",
- "Python",
- "FastAPI",
- "LSTM",
- "Transformer",
- "SHAP",
- "LIME",
- "PostgreSQL",
- "Redis",
- "Celery",
- "Docker",
-];
+    if (v1) {
+      v1.addEventListener("timeupdate", onTimeUpdate);
+      const playPromise = v1.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            if (v2) v2.play().catch(() => {});
+            if (v3) v3.play().catch(() => {});
+          })
+          .catch(() => {
+            const onFirstTouch = () => {
+              videos.forEach((v) => v.play().catch(() => {}));
+            };
+            document.addEventListener("pointerdown", onFirstTouch, {
+              once: true,
+            });
+          });
+      }
+    }
 
-const TYPING_WORDS = ["World Models", "LSTM", "MITRE ATT&CK"];
+    return () => {
+      if (v1) v1.removeEventListener("timeupdate", onTimeUpdate);
+    };
+  }, []);
 
-/* ──────────────────────────────────────────────
- ANIMATION VARIANTS
- ────────────────────────────────────────────── */
+  // WAAPI One-Shot Entrance Choreography
+  useEffect(() => {
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-const fadeInUp = {
- hidden: { opacity: 0, y: 30 },
- visible: (delay: number) => ({
- opacity: 1,
- y: 0,
- transition: { duration: 0.6, delay, ease: [0.25, 0.46, 0.45, 0.94] },
- }),
-};
+    if (reducedMotion || !document.documentElement.animate) {
+      document.documentElement.classList.remove("intro");
+      return;
+    }
 
-const staggerContainer = {
- hidden: {},
- visible: {
- transition: { staggerChildren: 0.08 },
- },
-};
+    document.documentElement.classList.add("intro");
 
-const timelineVariants = {
- hidden: { opacity: 0, x: -30 },
- visible: (i: number) => ({
- opacity: 1,
- x: 0,
- transition: { duration: 0.5, delay: i * 0.15, ease: "easeOut" },
- }),
-};
+    const EXPO = "cubic-bezier(.16,1,.3,1)";
+    const QUINT = "cubic-bezier(.22,1,.36,1)";
+    const QUART = "cubic-bezier(.25,1,.5,1)";
+    const TYPE = "cubic-bezier(.22,.85,.24,1)";
 
-/* ──────────────────────────────────────────────
- COMPONENTS
- ────────────────────────────────────────────── */
+    const startChoreography = () => {
+      const probe = probeRef.current;
+      const scaleFactor = probe ? probe.offsetWidth / 100 : 1;
+      const isPhone = window.innerWidth <= 599;
+      const speed = isPhone ? 0.86 : 1.0;
+      const t = (sec: number) => sec * 1000 * speed;
 
-function AnimatedGradientText({ children, className = "" }: { children: React.ReactNode; className?: string }) {
- return (
- <span
- className={`bg-clip-text text-transparent bg-gradient-to-r from-accent-cyan to-blue-500 ${className}`}
- style={{
- backgroundImage: "linear-gradient(135deg, #06b6d4, #3b82f6)",
- WebkitBackgroundClip: "text",
- WebkitTextFillColor: "transparent",
- }}
- >
- {children}
- </span>
- );
-}
+      const logoWrap = document.querySelector(".logo-wrap");
+      const navLinks = Array.from(
+        document.querySelectorAll(".main-nav .stage-nav-item, .main-nav > .stage-nav-link")
+      );
+      const burger = document.querySelector(".burger-btn");
+      const btnTop = document.querySelector(".stage-btn-top");
+      const headlineSpans = Array.from(
+        document.querySelectorAll("h1.stage-hero-title .ln > span")
+      );
+      const subcopy = document.querySelector(".stage-subcopy");
+      const btnCta = document.querySelector(".stage-btn-cta");
+      const rules = Array.from(document.querySelectorAll(".stage-stat-rule"));
+      const nums = Array.from(document.querySelectorAll(".stage-stat-num"));
+      const labs = Array.from(document.querySelectorAll(".stage-stat-lab"));
 
-function GlowOrb({ className = "", style }: { className?: string; style?: React.CSSProperties }) {
- return (
- <div
- className={`absolute rounded-full blur-[120px] opacity-20 pointer-events-none ${className}`}
- style={{
- background: "radial-gradient(circle, rgba(6,182,212,0.35) 0%, rgba(59,130,246,0.15) 50%, transparent 70%)",
- }}
- />
- );
-}
+      const allAnimators: Animation[] = [];
 
-function ScrollDownIndicator() {
- return (
- <motion.div
- className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
- initial={{ opacity: 0 }}
- animate={{ opacity: 1 }}
- transition={{ delay: 2 }}
- >
- <span className="text-text-muted text-xs tracking-widest uppercase font-geist">Scroll</span>
- <motion.div
- animate={{ y: [0, 8, 0] }}
- transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
- >
- <ChevronDown className="w-5 h-5 text-accent-cyan" strokeWidth={1.5} />
- </motion.div>
- </motion.div>
- );
-}
+      // 0.00s — Logo
+      if (logoWrap) {
+        allAnimators.push(
+          logoWrap.animate(
+            [
+              { opacity: 0, transform: "scale(0.9)" },
+              { opacity: 1, transform: "scale(1)" },
+            ],
+            { duration: t(0.7), delay: t(0.0), easing: EXPO, fill: "forwards" }
+          )
+        );
+      }
 
-function TypingText() {
- const [displayed, setDisplayed] = useState("");
- const [wordIndex, setWordIndex] = useState(0);
- const [charIndex, setCharIndex] = useState(0);
- const [isDeleting, setIsDeleting] = useState(false);
+      // 0.12s — Nav links
+      navLinks.forEach((link, i) => {
+        allAnimators.push(
+          link.animate(
+            [
+              { opacity: 0, transform: `translateY(${7 * scaleFactor}px)` },
+              { opacity: 1, transform: "translateY(0)" },
+            ],
+            {
+              duration: t(0.62),
+              delay: t(0.12 + i * 0.055),
+              easing: QUINT,
+              fill: "forwards",
+            }
+          )
+        );
+      });
 
- useEffect(() => {
- const currentWord = TYPING_WORDS[wordIndex] ?? "";
+      // 0.18s — Burger button
+      if (burger) {
+        allAnimators.push(
+          burger.animate(
+            [{ opacity: 0 }, { opacity: 1 }],
+            { duration: t(0.55), delay: t(0.18), easing: QUART, fill: "forwards" }
+          )
+        );
+      }
 
- if (!isDeleting) {
- if (charIndex <= currentWord.length) {
- const timeout = setTimeout(() => {
- setDisplayed(currentWord.slice(0, charIndex));
- setCharIndex(charIndex + 1);
- }, 80);
- return () => clearTimeout(timeout);
- } else {
- const timeout = setTimeout(() => setIsDeleting(true), 2000);
- return () => clearTimeout(timeout);
- }
- } else {
- if (charIndex >= 0) {
- const timeout = setTimeout(() => {
- setDisplayed(currentWord.slice(0, charIndex));
- setCharIndex(charIndex - 1);
- }, 40);
- return () => clearTimeout(timeout);
- } else {
- setIsDeleting(false);
- setWordIndex((prev) => (prev + 1) % TYPING_WORDS.length);
- }
- }
- }, [charIndex, isDeleting, wordIndex]);
+      // 0.28s — Top button
+      if (btnTop) {
+        allAnimators.push(
+          btnTop.animate(
+            [
+              { clipPath: "inset(0 100% 0 0)" },
+              { clipPath: "inset(0 0% 0 0)" },
+            ],
+            { duration: t(0.66), delay: t(0.28), easing: EXPO, fill: "forwards" }
+          )
+        );
+      }
 
-  return (
-    <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-accent-cyan/30 bg-accent-cyan/5 backdrop-blur-md shadow-[0_0_20px_rgba(6,182,212,0.12)]">
-      <span className="relative flex h-2 w-2">
-        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-cyan opacity-75"></span>
-        <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-cyan"></span>
-      </span>
-      <span className="text-xs uppercase tracking-wider text-text-muted font-mono">Prediction Engine:</span>
-      <span className="text-sm font-semibold font-mono text-accent-cyan min-w-[130px] text-left">
-        {displayed}
-        <span className="inline-block w-[2px] h-3.5 ml-0.5 bg-accent-cyan animate-pulse align-middle" />
-      </span>
-    </div>
-  );
-}
+      // 0.34s — Headline lines
+      headlineSpans.forEach((span, i) => {
+        allAnimators.push(
+          span.animate(
+            [
+              { transform: "translateY(120%)" },
+              { transform: "translateY(0%)" },
+            ],
+            {
+              duration: t(0.98),
+              delay: t(0.34 + i * 0.09),
+              easing: TYPE,
+              fill: "forwards",
+            }
+          )
+        );
+      });
 
-/* ─── HERO 3D COMPONENT ─── */
+      // 0.74s — Subcopy
+      if (subcopy) {
+        allAnimators.push(
+          subcopy.animate(
+            [
+              { opacity: 0, transform: `translateY(${14 * scaleFactor}px)` },
+              { opacity: 1, transform: "translateY(0)" },
+            ],
+            { duration: t(0.72), delay: t(0.74), easing: QUINT, fill: "forwards" }
+          )
+        );
+      }
 
-function Hero3D() {
- return (
- <div className="absolute inset-0 -z-10 opacity-40 flex items-center justify-center">
- <div className="w-64 h-64 border border-accent-cyan/20 rounded-full animate-pulse" />
- </div>
- );
-}
+      // 0.90s — Hero CTA
+      if (btnCta) {
+        allAnimators.push(
+          btnCta.animate(
+            [
+              { clipPath: "inset(0 100% 0 0)" },
+              { clipPath: "inset(0 0% 0 0)" },
+            ],
+            { duration: t(0.7), delay: t(0.9), easing: EXPO, fill: "forwards" }
+          )
+        );
+      }
 
-/* ─── STATS COUNTER ─── */
+      // 0.98s — Rules
+      rules.forEach((rule, i) => {
+        allAnimators.push(
+          rule.animate(
+            [{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }],
+            {
+              duration: t(0.6),
+              delay: t(0.98 + i * 0.07),
+              easing: QUART,
+              fill: "forwards",
+            }
+          )
+        );
+      });
 
-function StatCard({ item, index }: { item: StatItem; index: number }) {
- const ref = useRef<HTMLDivElement>(null);
- const isInView = useInView(ref, { once: true, margin: "-50px" });
+      // 1.04s — Numbers
+      nums.forEach((num, i) => {
+        allAnimators.push(
+          num.animate(
+            [
+              { opacity: 0, transform: `translateY(${12 * scaleFactor}px)` },
+              { opacity: 1, transform: "translateY(0)" },
+            ],
+            {
+              duration: t(0.66),
+              delay: t(1.04 + i * 0.085),
+              easing: QUINT,
+              fill: "forwards",
+            }
+          )
+        );
+      });
 
- return (
- <motion.div
- ref={ref}
- variants={fadeInUp}
- initial="hidden"
- animate={isInView ? "visible" : "hidden"}
- custom={index * 0.1}
- className="glass rounded-xl p-6 text-center border border-accent-cyan/20 hover:border-accent-cyan/40 transition-all duration-300 hover:shadow-glow-cyan"
- >
- {isInView && item.end != null ? (
- <CountUp
- start={0}
- end={item.end}
- decimals={item.decimals ?? 0}
- duration={2}
- suffix={item.suffix ?? ""}
- prefix={item.prefix ?? ""}
- separator={","}
- useEasing={true}
- className="block text-3xl md:text-4xl font-geist font-bold text-accent-cyan"
- />
- ) : (
- <span className="block text-3xl md:text-4xl font-geist font-bold text-accent-cyan">
- {item.value}
- </span>
- )}
- <span className="block text-text-secondary text-sm mt-2 tracking-wide">
- {item.label}
- </span>
- </motion.div>
- );
-}
+      // 1.10s — Labels
+      labs.forEach((lab, i) => {
+        allAnimators.push(
+          lab.animate(
+            [
+              { opacity: 0, transform: `translateY(${10 * scaleFactor}px)` },
+              { opacity: 1, transform: "translateY(0)" },
+            ],
+            {
+              duration: t(0.62),
+              delay: t(1.1 + i * 0.085),
+              easing: QUINT,
+              fill: "forwards",
+            }
+          )
+        );
+      });
 
-/* ─── FEATURE CARD ─── */
+      const maxDur = t(1.1 + 2 * 0.085 + 0.62 + 0.1);
+      const finishChoreography = () => {
+        document.documentElement.classList.remove("intro");
+        allAnimators.forEach((a) => {
+          try {
+            a.commitStyles();
+            a.cancel();
+          } catch {
+            a.cancel();
+          }
+        });
+      };
 
-function FeatureCard({ icon: Icon, title, description, delay }: FeatureCardProps) {
- const ref = useRef<HTMLDivElement>(null);
- const isInView = useInView(ref, { once: true, margin: "-40px" });
- const [tilt, setTilt] = useState({ x: 0, y: 0 });
+      const timerId = setTimeout(finishChoreography, maxDur);
+      const safetyId = setTimeout(finishChoreography, 4000);
 
- const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
- const rect = e.currentTarget.getBoundingClientRect();
- const x = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
- const y = ((e.clientY - rect.top) / rect.height - 0.5) * 8;
- setTilt({ x: -y, y: x });
- };
+      return () => {
+        clearTimeout(timerId);
+        clearTimeout(safetyId);
+        document.documentElement.classList.remove("intro");
+      };
+    };
 
- const handleMouseLeave = () => setTilt({ x: 0, y: 0 });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready
+        .then(() => {
+          requestAnimationFrame(startChoreography);
+        })
+        .catch(() => {
+          setTimeout(startChoreography, 500);
+        });
+    } else {
+      setTimeout(startChoreography, 100);
+    }
+  }, []);
 
- return (
- <motion.div
- ref={ref}
- variants={fadeInUp}
- initial="hidden"
- animate={isInView ? "visible" : "hidden"}
- custom={delay}
- onMouseMove={handleMouseMove}
- onMouseLeave={handleMouseLeave}
- style={{ transform: `perspective(800px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}
- transition={{ transform: { type: "spring", stiffness: 200, damping: 15 } }}
- className="group relative rounded-xl p-6 border border-border-default bg-bg-card/80 backdrop-blur-sm hover:border-accent-cyan/40 transition-all duration-300 cursor-default"
- >
- <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-accent-cyan/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
- <div className="relative z-10">
- <div className="w-12 h-12 rounded-lg bg-accent-cyan/10 border border-accent-cyan/20 flex items-center justify-center mb-4 group-hover:shadow-glow-cyan transition-shadow duration-300">
- <Icon className="w-6 h-6 text-accent-cyan" strokeWidth={1.5} />
- </div>
- <h3 className="text-lg font-grotesk font-semibold text-text-primary mb-2 group-hover:text-accent-cyan-light transition-colors">
- {title}
- </h3>
- <p className="text-text-secondary text-sm leading-relaxed">
- {description}
- </p>
- </div>
- </motion.div>
- );
-}
-
-/* ─── TIMELINE ITEM ─── */
-
-function TimelineItem({ step, index }: { step: TimelineStep; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-60px" });
-  const isLeft = index % 2 === 0;
+  const toggleAccordion = (name: string) => {
+    setOpenAccordion((prev) => (prev === name ? null : name));
+  };
 
   return (
-    <motion.div
-      ref={ref}
-      variants={timelineVariants}
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
-      custom={index}
-      className="relative w-full mb-12 last:mb-0"
-    >
-      {/* Center dot — Desktop */}
-      <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 items-center justify-center">
-        <div className="w-5 h-5 rounded-full bg-bg-primary border-2 border-accent-cyan flex items-center justify-center shadow-[0_0_12px_rgba(6,182,212,0.6)]">
-          <div className="w-2 h-2 rounded-full bg-accent-cyan" />
-        </div>
-      </div>
+    <>
+      <div className="probe" ref={probeRef} id="probe" />
 
-      {/* Desktop alternating grid */}
-      <div className="hidden md:grid md:grid-cols-2 gap-12 items-center w-full">
-        {isLeft ? (
-          <>
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              className="glass rounded-xl p-6 border border-border-default hover:border-accent-cyan/40 transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-glow-cyan"
-            >
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-geist text-2xl font-bold text-accent-cyan/60">{step.num}</span>
-                <div className="p-2 rounded-lg bg-accent-cyan/10 border border-accent-cyan/20">
-                  <step.icon className="w-5 h-5 text-accent-cyan" strokeWidth={1.5} />
+      {/* SVG Definitions for color-grading video LUT filter */}
+      <svg className="svgdefs" aria-hidden="true">
+        <defs>
+          <filter id="grade" colorInterpolationFilters="sRGB">
+            <feComponentTransfer>
+              <feFuncR
+                type="table"
+                tableValues="0.0018 0.0105 0.0154 0.0228 0.0307 0.0404 0.0485 0.0585 0.0719 0.0923 0.1205 0.1466 0.1657 0.1866 0.2197 0.2405 0.2485 0.2921 0.3362 0.3465 0.3472 0.3781 0.3781 0.4078 0.4199 0.4391 0.4604 0.4763 0.4798 0.5197 0.5473 0.5720 0.5995 0.6048 0.6232 0.6322 0.6483 0.6734 0.7201 0.7201 0.7410 0.7707 0.7707 0.7790 0.8084 0.8084 0.8390 0.8595 0.8707 0.8870 0.8993 0.9085 0.9132 0.9132 0.9162 0.9162 0.9162 0.9162 0.9162 0.9162 0.9162 0.9162 0.9162 0.9238 0.9300"
+              />
+              <feFuncG
+                type="table"
+                tableValues="0.0023 0.0106 0.0159 0.0250 0.0333 0.0445 0.0535 0.0620 0.0707 0.0827 0.0936 0.1063 0.1214 0.1402 0.1678 0.1727 0.2029 0.2176 0.2461 0.2757 0.2814 0.3050 0.3415 0.3692 0.3826 0.3884 0.4617 0.4617 0.4617 0.4643 0.4643 0.4808 0.5706 0.6005 0.6005 0.6390 0.6390 0.6390 0.6390 0.6390 0.6390 0.6390 0.6390 0.6390 0.6524 0.6664 0.6805 0.6945 0.7086 0.7227 0.7367 0.7508 0.7648 0.7789 0.7929 0.8070 0.8211 0.8351 0.8492 0.8632 0.8773 0.8913 0.9054 0.9195 0.9300"
+              />
+              <feFuncB
+                type="table"
+                tableValues="0.0021 0.0110 0.0187 0.0311 0.0377 0.0466 0.0584 0.0706 0.0791 0.0924 0.1039 0.1145 0.1316 0.1464 0.1614 0.1719 0.1887 0.2014 0.2247 0.2458 0.2954 0.2954 0.3089 0.3938 0.3938 0.3988 0.3988 0.4581 0.4581 0.4762 0.4762 0.4763 0.5374 0.5560 0.5813 0.5813 0.5813 0.5813 0.5835 0.5969 0.6104 0.6238 0.6373 0.6507 0.6642 0.6777 0.6911 0.7046 0.7181 0.7315 0.7449 0.7584 0.7719 0.7853 0.7988 0.8123 0.8257 0.8391 0.8526 0.8661 0.8795 0.8930 0.9065 0.9199 0.9300"
+              />
+            </feComponentTransfer>
+          </filter>
+
+          <filter id="grade2" colorInterpolationFilters="sRGB">
+            <feComponentTransfer>
+              <feFuncR
+                type="table"
+                tableValues="0.0016 0.0092 0.0136 0.0201 0.0270 0.0356 0.0427 0.0515 0.0633 0.0812 0.1060 0.1290 0.1458 0.1642 0.1933 0.2116 0.2187 0.2570 0.2959 0.3049 0.3055 0.3327 0.3327 0.3589 0.3695 0.3864 0.4052 0.4191 0.4222 0.4573 0.4816 0.5034 0.5276 0.5322 0.5484 0.5563 0.5705 0.5926 0.6337 0.6337 0.6521 0.6782 0.6782 0.6855 0.7114 0.7114 0.7383 0.7564 0.7662 0.7806 0.7914 0.7995 0.8036 0.8036 0.8063 0.8063 0.8063 0.8063 0.8063 0.8063 0.8063 0.8063 0.8063 0.8129 0.8184"
+              />
+              <feFuncG
+                type="table"
+                tableValues="0.0015 0.0069 0.0103 0.0163 0.0216 0.0289 0.0348 0.0403 0.0460 0.0538 0.0608 0.0691 0.0789 0.0911 0.1091 0.1123 0.1319 0.1414 0.1600 0.1792 0.1829 0.1983 0.2220 0.2400 0.2487 0.2525 0.3001 0.3001 0.3001 0.3018 0.3018 0.3125 0.3709 0.3903 0.3903 0.4153 0.4153 0.4153 0.4153 0.4153 0.4153 0.4153 0.4153 0.4153 0.4241 0.4332 0.4423 0.4514 0.4606 0.4698 0.4789 0.4880 0.4971 0.5063 0.5154 0.5246 0.5337 0.5428 0.5520 0.5611 0.5702 0.5793 0.5885 0.5977 0.6045"
+              />
+              <feFuncB
+                type="table"
+                tableValues="0.0013 0.0066 0.0112 0.0187 0.0226 0.0280 0.0350 0.0424 0.0475 0.0554 0.0623 0.0687 0.0790 0.0878 0.0968 0.1031 0.1132 0.1208 0.1348 0.1475 0.1772 0.1772 0.1853 0.2363 0.2363 0.2393 0.2393 0.2749 0.2749 0.2857 0.2857 0.2858 0.3224 0.3336 0.3488 0.3488 0.3488 0.3488 0.3501 0.3581 0.3662 0.3743 0.3824 0.3904 0.3985 0.4066 0.4147 0.4228 0.4309 0.4389 0.4469 0.4550 0.4631 0.4712 0.4793 0.4874 0.4954 0.5035 0.5116 0.5197 0.5277 0.5358 0.5439 0.5519 0.5580"
+              />
+            </feComponentTransfer>
+          </filter>
+        </defs>
+      </svg>
+
+      <main className="screen">
+        {/* Layer 1: Primary Graded Plate */}
+        <div className="bg">
+          <video
+            ref={v1Ref}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            src={VIDEO_URL}
+          />
+        </div>
+
+        {/* Layer 2: Second Graded Lift Pass */}
+        <div className="bg2">
+          <video
+            ref={v2Ref}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            src={VIDEO_URL}
+          />
+        </div>
+
+        {/* Layer 3: Responsive Atmospheric Scrim */}
+        <div className="scrim" />
+
+        {/* Layer 4: Precision Scaled UI Frame */}
+        <div className="stage-frame">
+          {/* Header */}
+          <header className="stage-header">
+            <Link href="/" className="logo-wrap" title="NetSentinel AI">
+              <svg
+                className="logo-svg"
+                viewBox="0 0 46 46"
+                fill="none"
+                stroke="#fff"
+                strokeWidth="3"
+                strokeLinecap="square"
+                strokeLinejoin="miter"
+              >
+                <g transform="rotate(0 23 23)">
+                  <path d="M23 0V19.5" />
+                  <path d="M14 10.2L23 19.2L32 10.2" />
+                </g>
+                <g transform="rotate(90 23 23)">
+                  <path d="M23 0V19.5" />
+                  <path d="M14 10.2L23 19.2L32 10.2" />
+                </g>
+                <g transform="rotate(180 23 23)">
+                  <path d="M23 0V19.5" />
+                  <path d="M14 10.2L23 19.2L32 10.2" />
+                </g>
+                <g transform="rotate(270 23 23)">
+                  <path d="M23 0V19.5" />
+                  <path d="M14 10.2L23 19.2L32 10.2" />
+                </g>
+              </svg>
+            </Link>
+
+            <nav className="main-nav" aria-label="Main Navigation">
+              <Link href="#overview" className="stage-nav-link">
+                Overview
+              </Link>
+
+              <div className="stage-nav-item">
+                <Link href="/explain" className="stage-nav-link">
+                  <span>Forecasting</span>
+                  <svg className="nav-chev" viewBox="0 0 11 6">
+                    <path d="M1 1L5.5 5L10 1" />
+                  </svg>
+                </Link>
+                <div className="stage-nav-dropdown">
+                  <Link href="/explain" className="stage-dropdown-link">
+                    World Models (LSTM)
+                  </Link>
+                  <Link href="/explain" className="stage-dropdown-link">
+                    Transformer Dynamics
+                  </Link>
+                  <Link href="/docs" className="stage-dropdown-link">
+                    Temporal State Vectors
+                  </Link>
                 </div>
               </div>
-              <h3 className="text-lg font-grotesk font-semibold text-text-primary mb-2">{step.title}</h3>
-              <p className="text-text-secondary text-sm leading-relaxed">{step.description}</p>
-            </motion.div>
-            <div />
-          </>
-        ) : (
-          <>
-            <div />
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              className="glass rounded-xl p-6 border border-border-default hover:border-accent-cyan/40 transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-glow-cyan"
-            >
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-geist text-2xl font-bold text-accent-cyan/60">{step.num}</span>
-                <div className="p-2 rounded-lg bg-accent-cyan/10 border border-accent-cyan/20">
-                  <step.icon className="w-5 h-5 text-accent-cyan" strokeWidth={1.5} />
+
+              <div className="stage-nav-item">
+                <Link href="/analyze" className="stage-nav-link">
+                  <span>Pipeline</span>
+                  <svg className="nav-chev" viewBox="0 0 11 6">
+                    <path d="M1 1L5.5 5L10 1" />
+                  </svg>
+                </Link>
+                <div className="stage-nav-dropdown">
+                  <Link href="/analyze" className="stage-dropdown-link">
+                    46 Flow Feature Ingestion
+                  </Link>
+                  <Link href="/analyze" className="stage-dropdown-link">
+                    MITRE ATT&CK Mapping
+                  </Link>
+                  <Link href="/explain" className="stage-dropdown-link">
+                    SHAP & LIME Interpretability
+                  </Link>
                 </div>
               </div>
-              <h3 className="text-lg font-grotesk font-semibold text-text-primary mb-2">{step.title}</h3>
-              <p className="text-text-secondary text-sm leading-relaxed">{step.description}</p>
-            </motion.div>
-          </>
-        )}
-      </div>
 
-      {/* Mobile single column with vertical guide */}
-      <div className="md:hidden flex items-start gap-4">
-        <div className="flex flex-col items-center pt-2">
-          <div className="w-3.5 h-3.5 rounded-full bg-accent-cyan shadow-[0_0_10px_rgba(6,182,212,0.8)] shrink-0" />
-          {index < TIMELINE.length - 1 && (
-            <div className="w-0.5 min-h-[80px] bg-gradient-to-b from-accent-cyan/60 to-accent-cyan/10 my-2" />
-          )}
+              <Link href="/analyze" className="stage-nav-link">
+                Console
+              </Link>
+            </nav>
+
+            <button
+              type="button"
+              className="burger-btn"
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+            >
+              <span className="b-bar b1" />
+              <span className="b-bar b2" />
+              <span className="b-bar b3" />
+            </button>
+
+            <Link href="/analyze" className="stage-btn stage-btn-top" aria-label="Launch Console">
+              <span>Launch Console</span>
+              <svg className="stage-btn-arrow" viewBox="0 0 21.5 18">
+                <path d="M0 9H20.1" />
+                <path d="M12.1 1L20.1 9L12.1 17" />
+              </svg>
+            </Link>
+          </header>
+
+          <div className="sp-a" />
+
+          {/* Hero Section */}
+          <section className="stage-hero" id="overview">
+            <h1 className="stage-hero-title">
+              <span className="ln">
+                <span>Attack forecasting built into</span>
+              </span>
+              <span className="ln">
+                <span>every network layer</span>
+              </span>
+            </h1>
+
+            <p className="stage-subcopy">
+              Engineered to forecast, explain, and neutralize
+              <br />
+              multi-stage breaches before perimeter collapse.
+            </p>
+
+            <Link href="/analyze" className="stage-btn stage-btn-cta" aria-label="Launch Console">
+              <span>Launch Console</span>
+              <svg className="stage-btn-arrow" viewBox="0 0 21.5 18">
+                <path d="M0 9H20.1" />
+                <path d="M12.1 1L20.1 9L12.1 17" />
+              </svg>
+            </Link>
+          </section>
+
+          <div className="sp-b" />
+
+          {/* Stats Section */}
+          <section className="stage-stats">
+            <div className="stage-stats-grid">
+              <div className="stage-stat-item s1">
+                <div className="stage-stat-num">96.4%</div>
+                <div className="stage-stat-lab">Accuracy</div>
+              </div>
+
+              <div className="stage-stat-rule r1" />
+
+              <div className="stage-stat-item s2">
+                <div className="stage-stat-num">50K+</div>
+                <div className="stage-stat-lab">Flows Analyzed</div>
+              </div>
+
+              <div className="stage-stat-rule r2" />
+
+              <div className="stage-stat-item s3">
+                <div className="stage-stat-num">&lt;200ms</div>
+                <div className="stage-stat-lab">Forecast Latency</div>
+              </div>
+            </div>
+          </section>
+
+          <div className="sp-c" />
         </div>
-        <motion.div
-          whileHover={{ scale: 1.01 }}
-          className="flex-1 glass rounded-xl p-5 border border-border-default hover:border-accent-cyan/40 transition-all duration-300"
+
+        {/* Layer 5: Mobile Menu Overlay */}
+        <div
+          className="stage-menu-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site Navigation"
         >
-          <div className="flex items-center justify-between mb-2">
-            <span className="font-geist text-xl font-bold text-accent-cyan/60">{step.num}</span>
-            <div className="p-1.5 rounded-lg bg-accent-cyan/10 border border-accent-cyan/20">
-              <step.icon className="w-4 h-4 text-accent-cyan" strokeWidth={1.5} />
+          <div className="stage-menu-tex">
+            <video
+              ref={v3Ref}
+              muted
+              loop
+              playsInline
+              preload="auto"
+              src={VIDEO_URL}
+            />
+          </div>
+          <div className="stage-menu-rule" />
+
+          <div className="stage-menu-content">
+            <div className="stage-menu-eyebrow">NETSENTINEL AI</div>
+
+            <ul className="stage-menu-list">
+              <li className="stage-menu-item">
+                <Link
+                  href="#overview"
+                  className="stage-mrow"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Overview
+                </Link>
+              </li>
+
+              <li
+                className={`stage-menu-item ${
+                  openAccordion === "forecasting" ? "open" : ""
+                }`}
+              >
+                <div
+                  className="stage-mrow"
+                  onClick={() => toggleAccordion("forecasting")}
+                >
+                  <span>Forecasting</span>
+                  <svg className="stage-mrow-chev" viewBox="0 0 11 6">
+                    <path d="M1 1L5.5 5L10 1" />
+                  </svg>
+                </div>
+                <ul className="stage-menu-sublist">
+                  <li>
+                    <Link
+                      href="/explain"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      World Models (LSTM)
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/explain"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      Transformer Dynamics
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/docs"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      Temporal State Vectors
+                    </Link>
+                  </li>
+                </ul>
+              </li>
+
+              <li
+                className={`stage-menu-item ${
+                  openAccordion === "pipeline" ? "open" : ""
+                }`}
+              >
+                <div
+                  className="stage-mrow"
+                  onClick={() => toggleAccordion("pipeline")}
+                >
+                  <span>Pipeline</span>
+                  <svg className="stage-mrow-chev" viewBox="0 0 11 6">
+                    <path d="M1 1L5.5 5L10 1" />
+                  </svg>
+                </div>
+                <ul className="stage-menu-sublist">
+                  <li>
+                    <Link
+                      href="/analyze"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      46 Flow Features
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/analyze"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      MITRE ATT&CK Mapping
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/explain"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      SHAP & LIME Explanations
+                    </Link>
+                  </li>
+                </ul>
+              </li>
+
+              <li className="stage-menu-item">
+                <Link
+                  href="/docs"
+                  className="stage-mrow"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Documentation
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="stage-menu-footer">
+            <Link
+              href="/analyze"
+              className="stage-btn-menu"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <span>Launch Console</span>
+              <svg className="stage-btn-arrow" viewBox="0 0 21.5 18">
+                <path d="M0 9H20.1" />
+                <path d="M12.1 1L20.1 9L12.1 17" />
+              </svg>
+            </Link>
+            <div className="stage-menu-note">
+              96.4% Accuracy &nbsp;/&nbsp; &lt;200ms Latency
             </div>
           </div>
-          <h3 className="text-base font-grotesk font-semibold text-text-primary mb-1">{step.title}</h3>
-          <p className="text-text-secondary text-xs sm:text-sm leading-relaxed">{step.description}</p>
-        </motion.div>
-      </div>
-    </motion.div>
+        </div>
+      </main>
+    </>
   );
-}
-
-/* ─── TECH MARQUEE ─── */
-
-function TechMarquee() {
-  const marqueeItems = [...TECH_BADGES, ...TECH_BADGES];
-
-  return (
-    <div className="relative overflow-hidden w-full max-w-full py-6">
-      <div className="flex whitespace-nowrap overflow-hidden">
-        <motion.div
-          className="flex gap-4 shrink-0"
-          animate={{ x: [0, -TECH_BADGES.length * 140] }}
-          transition={{ repeat: Infinity, duration: 25, ease: "linear" }}
-        >
-          {marqueeItems.map((tech, i) => (
-            <span
-              key={i}
-              className="inline-flex items-center px-4 py-2 rounded-full border border-border-default bg-bg-secondary/60 text-text-secondary text-sm font-geist hover:border-accent-cyan/30 hover:text-accent-cyan transition-colors duration-200"
-            >
-              {tech}
-            </span>
-          ))}
-        </motion.div>
-      </div>
-      {/* Fade edges */}
-      <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-bg-primary to-transparent pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-bg-primary to-transparent pointer-events-none" />
-    </div>
-  );
-}
-
-/* ──────────────────────────────────────────────
- MAIN PAGE
- ────────────────────────────────────────────── */
-
-export default function Home() {
- useSmoothScroll();
-
-  return (
-    <main className="relative min-h-screen bg-bg-primary text-text-primary overflow-x-hidden">
-      <LandingHeader />
-
-      {/* ════════════ HERO SECTION ════════════ */}
-      <section className="relative min-h-screen flex items-center justify-center px-4 pt-28 pb-16">
- {/* Background elements */}
- <Hero3D />
- <GlowOrb className="top-1/4 -left-32 w-[500px] h-[500px]" />
- <GlowOrb className="bottom-1/4 -right-32 w-[400px] h-[400px]" />
-
- {/* Grid overlay */}
- <div
- className="absolute inset-0 -z-10 opacity-[0.03]"
- style={{
- backgroundImage: "linear-gradient(rgba(6,182,212,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(6,182,212,0.3) 1px, transparent 1px)",
- backgroundSize: "60px 60px",
- }}
- />
-
- {/* Content */}
- <motion.div
- className="relative z-10 text-center max-w-4xl mx-auto"
- initial={{ opacity: 0 }}
- animate={{ opacity: 1 }}
- transition={{ duration: 1 }}
- >
- {/* Badge */}
- <motion.div
- initial={{ opacity: 0, y: -20 }}
- animate={{ opacity: 1, y: 0 }}
- transition={{ delay: 0.2 }}
- className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-accent-cyan/20 bg-accent-cyan/5 mb-8"
- >
- <Activity className="w-4 h-4 text-accent-cyan" />
- <span className="text-sm text-accent-cyan font-geist tracking-wide">
- AI-Powered Network Attack Forecasting
- </span>
- </motion.div>
-
-          {/* Headline */}
-          <motion.h1
-            className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-grotesk font-extrabold tracking-tight mb-6 leading-tight"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-          >
-            <AnimatedGradientText>NetSentinel</AnimatedGradientText>{" "}
-            <span className="text-text-primary">AI</span>
-          </motion.h1>
-
- {/* Subheadline */}
- <motion.p
- className="text-lg sm:text-xl text-text-secondary max-w-2xl mx-auto mb-8 leading-relaxed"
- initial={{ opacity: 0, y: 20 }}
- animate={{ opacity: 1, y: 0 }}
- transition={{ delay: 0.5, duration: 0.6 }}
- >
- Predict threats before they breach your network.
- <br className="hidden sm:block" />
- <span className="text-text-muted">Advanced AI models for proactive cybersecurity defense.</span>
- </motion.p>
-
- {/* Typing effect */}
- <motion.div
- className="h-8 mb-10"
- initial={{ opacity: 0 }}
- animate={{ opacity: 1 }}
- transition={{ delay: 1 }}
- >
- <TypingText />
- </motion.div>
-
- {/* CTA Buttons */}
- <motion.div
- className="flex flex-col sm:flex-row items-center justify-center gap-4"
- initial={{ opacity: 0, y: 20 }}
- animate={{ opacity: 1, y: 0 }}
- transition={{ delay: 0.7 }}
- >
- <Link
- href="/analyze"
- className="group relative inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-accent-cyan to-blue-600 text-white font-semibold text-lg hover:shadow-glow-cyan transition-all duration-300 hover:scale-105"
- >
- <span>Launch Dashboard</span>
- <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" strokeWidth={2} />
- <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-accent-cyan to-blue-600 opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-300 -z-10" />
- </Link>
-
- <Link
- href="/docs"
- className="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-border-strong text-text-primary font-semibold text-lg hover:border-accent-cyan/40 hover:text-accent-cyan transition-all duration-300 hover:bg-accent-cyan/5"
- >
- <span>View Documentation</span>
- <FileSearch className="w-5 h-5" strokeWidth={1.5} />
- </Link>
- </motion.div>
- </motion.div>
-
- <ScrollDownIndicator />
- </section>
-
- {/* ════════════ STATS BAR ════════════ */}
- <section className="relative py-16 px-4 border-y border-border-subtle">
- <div className="max-w-6xl mx-auto">
- <motion.div
- className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6"
- variants={staggerContainer}
- initial="hidden"
- whileInView="visible"
- viewport={{ once: true, margin: "-60px" }}
- >
- {STATS.map((stat, i) => (
- <StatCard key={stat.label} item={stat} index={i} />
- ))}
- </motion.div>
- </div>
- </section>
-
-      {/* ════════════ FEATURES SECTION ════════════ */}
-      <section id="features" className="relative py-24 px-4">
- <div className="max-w-6xl mx-auto">
- {/* Section header */}
- <motion.div
- className="text-center mb-16"
- initial={{ opacity: 0, y: 20 }}
- whileInView={{ opacity: 1, y: 0 }}
- viewport={{ once: true }}
- transition={{ duration: 0.6 }}
- >
- <h2 className="text-3xl sm:text-4xl md:text-5xl font-grotesk font-bold mb-4">
- How <AnimatedGradientText>NetSentinel AI</AnimatedGradientText> Works
- </h2>
- <p className="text-text-secondary max-w-xl mx-auto">
- A six-stage pipeline that transforms raw network traffic into actionable threat intelligence.
- </p>
- </motion.div>
-
- {/* Feature grid */}
- <motion.div
- className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
- variants={staggerContainer}
- initial="hidden"
- whileInView="visible"
- viewport={{ once: true, margin: "-40px" }}
- >
- {FEATURES.map((feature) => (
- <FeatureCard key={feature.title} {...feature} />
- ))}
- </motion.div>
- </div>
- </section>
-
-      {/* ════════════ HOW IT WORKS TIMELINE ════════════ */}
-      <section id="pipeline" className="relative py-24 px-4 border-t border-border-subtle">
- <div className="max-w-5xl mx-auto">
- {/* Section header */}
- <motion.div
- className="text-center mb-16"
- initial={{ opacity: 0, y: 20 }}
- whileInView={{ opacity: 1, y: 0 }}
- viewport={{ once: true }}
- transition={{ duration: 0.6 }}
- >
- <h2 className="text-3xl sm:text-4xl md:text-5xl font-grotesk font-bold mb-4">
- From <AnimatedGradientText>Traffic</AnimatedGradientText> to <AnimatedGradientText>Intelligence</AnimatedGradientText>
- </h2>
- <p className="text-text-secondary max-w-xl mx-auto">
- Five stages. Zero guesswork. Every prediction backed by explainable AI.
- </p>
- </motion.div>
-
- {/* Timeline */}
- <div className="relative">
- {/* Center line — desktop */}
- <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-accent-cyan/30 via-accent-cyan/15 to-transparent -translate-x-1/2" />
-
- <motion.div
- variants={staggerContainer}
- initial="hidden"
- whileInView="visible"
- viewport={{ once: true, margin: "-40px" }}
- >
- {TIMELINE.map((step, i) => (
- <TimelineItem key={step.num} step={step} index={i} />
- ))}
- </motion.div>
- </div>
- </div>
- </section>
-
- {/* ════════════ TECH STACK MARQUEE ════════════ */}
- <section className="relative py-16 border-t border-border-subtle">
- <motion.div
- className="text-center mb-8"
- initial={{ opacity: 0 }}
- whileInView={{ opacity: 1 }}
- viewport={{ once: true }}
- >
- <p className="text-text-muted text-sm font-geist tracking-widest uppercase">
- Built with Modern Technology
- </p>
- </motion.div>
- <TechMarquee />
- </section>
-
- {/* ════════════ CTA SECTION ════════════ */}
- <section className="relative py-24 px-4">
- {/* Gradient bg */}
- <div className="absolute inset-0 -z-10">
- <div
- className="absolute inset-0 opacity-20"
- style={{
- background: "radial-gradient(ellipse at center, rgba(6,182,212,0.15) 0%, rgba(59,130,246,0.08) 40%, transparent 70%)",
- }}
- />
- </div>
-
- <motion.div
- className="max-w-3xl mx-auto text-center"
- initial={{ opacity: 0, y: 30 }}
- whileInView={{ opacity: 1, y: 0 }}
- viewport={{ once: true }}
- transition={{ duration: 0.7 }}
- >
- <h2 className="text-3xl sm:text-4xl md:text-5xl font-grotesk font-bold mb-4">
- Ready to <AnimatedGradientText>Forecast Attacks</AnimatedGradientText>?
- </h2>
- <p className="text-text-secondary text-lg mb-8 max-w-xl mx-auto">
- Launch the dashboard to analyze your network traffic with AI-powered precision.
- </p>
- <Link
- href="/analyze"
- className="group relative inline-flex items-center gap-3 px-10 py-5 rounded-xl bg-gradient-to-r from-accent-cyan to-blue-600 text-white font-semibold text-xl hover:shadow-glow-cyan transition-all duration-300 hover:scale-105"
- >
- <span>Get Started</span>
- <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" strokeWidth={2} />
- <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-accent-cyan to-blue-600 opacity-0 group-hover:opacity-100 blur-2xl transition-opacity duration-300 -z-10" />
- </Link>
-
- <div className="flex items-center justify-center gap-6 mt-8 text-text-muted text-sm">
- <span className="flex items-center gap-1.5">
- <CheckCircle2 className="w-4 h-4 text-accent-green" />
- Free to use
- </span>
- <span className="flex items-center gap-1.5">
- <CheckCircle2 className="w-4 h-4 text-accent-green" />
- No signup required
- </span>
- <span className="flex items-center gap-1.5">
- <CheckCircle2 className="w-4 h-4 text-accent-green" />
- MITRE ATT&CK aligned
- </span>
- </div>
- </motion.div>
- </section>
-
- {/* ════════════ FOOTER ════════════ */}
- <footer className="border-t border-border-subtle py-8 px-4">
- <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
- <div className="flex items-center gap-2">
- <Shield className="w-5 h-5 text-accent-cyan" strokeWidth={1.5} />
- <span className="text-sm text-text-muted">
- NetSentinel AI {"©"} 2025 — Built for SIH 2025
- </span>
- </div>
- <nav className="flex items-center gap-6">
- <Link href="/about" className="text-sm text-text-muted hover:text-accent-cyan transition-colors">
- About
- </Link>
- <Link href="/docs" className="text-sm text-text-muted hover:text-accent-cyan transition-colors">
- Docs
- </Link>
- <Link href="/analyze" className="text-sm text-text-muted hover:text-accent-cyan transition-colors">
- Dashboard
- </Link>
- </nav>
- </div>
- </footer>
-
- </main>
- );
 }

@@ -23,7 +23,7 @@ export default function AnimatedCounter({
 	const ref = useRef<HTMLSpanElement>(null);
 
 	const { start } = useCountUp({
-		ref,
+		ref: ref as React.RefObject<HTMLElement>,
 		end,
 		start: 0,
 		duration,

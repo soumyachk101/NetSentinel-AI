@@ -101,3 +101,32 @@ alembic/versions/*.pyc
 *.prof
 *.lprof
 memory_profiler*
+
+# Media, video renders, presentation & pitch files (keep GitHub clean)
+video/
+temp_frames/
+*.mp4
+*.wav
+*.mov
+*.avi
+NetSentinel_AI_Presentation.mp4
+pitch-sih2026.*
+index.html
+scene*.png
+scene_check.png
+_fix_indent.py
+create_video.py
+create_video_v2.py
+generate_scenes.py
+write_video_script.py
+
+# Non-essential assets (only *-premium.svg and README.md are tracked)
+assets/*.html
+assets/*.json
+assets/*.png
+assets/attack-forecasting-flow.svg
+assets/data-flow-diagram.svg
+assets/inference-sequence.svg
+assets/mitre-killchain-diagram.svg
+assets/model-architecture-diagram.svg
+assets/system-architecture.svg

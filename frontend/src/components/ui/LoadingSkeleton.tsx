@@ -15,6 +15,8 @@ function ShimmerBlock({ className, style }: { className?: string; style?: CSSPro
 
 // --- Card Skeleton ---
 
+export const LoadingSkeleton = CardSkeleton;
+
 export function CardSkeleton({ className }: { className?: string }) {
  return (
  <div
