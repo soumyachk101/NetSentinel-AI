@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NetSentinel AI — Cinematic Reveal</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap');
+:root{--cyan:#00f0ff;--red:#ff2244;--purple:#b347ea;--green:#00ff88;--amber:#ffaa00;--bg:#06080d;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:#000;overflow:hidden;width:100vw;height:100vh;font-family:'Rajdhani',sans-serif;}
+#three-canvas,#main-canvas{position:fixed;top:0;left:0;width:100%;height:100%;}
+#three-canvas{z-index:1;}#main-canvas{z-index:2;}
+.scanlines{position:fixed;top:0;left:0;width:100%;height:100%;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.04) 2px,rgba(0,0,0,0.04) 4px);z-index:3;pointer-events:none;}
+.vignette{position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,0.8) 100%);z-index:4;pointer-events:none;}
+.lb-top,.lb-bot{position:fixed;left:0;right:0;height:8vh;background:#000;z-index:5;transition:height 0.8s cubic-bezier(0.4,0,0.2,1);}
+.lb-top{top:0;}.lb-bot{bottom:0;}
+.lb-top.wide,.lb-bot.wide{height:12vh;}
+#loading{position:fixed;top:0;left:0;width:100%;height:100%;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;transition:opacity 0.8s ease;}
+#loading.hidden{opacity:0;pointer-events:none;}
+.load-title{font-family:'Orbitron',sans-serif;font-size:18px;color:var(--cyan);letter-spacing:0.3em;margin-bottom:30px;}
+.load-bar-track{width:300px;height:2px;background:rgba(255,255,255,0.08);border-radius:1px;overflow:hidden;}
+.load-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width 0.3s ease;box-shadow:0 0 10px var(--cyan);}
+.load-status{font-family:'Share Tech Mono',monospace;font-size:11px;color:rgba(255,255,255,0.4);margin-top:15px;letter-spacing:0.15em;}
+#start-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(6,8,13,0.85);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:200;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 0.6s ease;}
+#start-overlay.visible{opacity:1;pointer-events:all;}
+.start-btn{font-family:'Orbitron',sans-serif;font-size:16px;color:var(--cyan);letter-spacing:0.3em;padding:16px 48px;border:1px solid var(--cyan);background:rgba(0,240,255,0.05);cursor:pointer;transition:all 0.3s ease;text-transform:uppercase;}
+.start-btn:hover{background:rgba(0,240,255,0.15);box-shadow:0 0 30px rgba(0,240,255,0.3),inset 0 0 30px rgba(0,240,255,0.05);}
+.start-hint{font-family:'Share Tech Mono',monospace;font-size:11px;color:rgba(255,255,255,0.3);margin-top:20px;letter-spacing:0.2em;}
+.subtitle-text{font-family:'Rajdhani',sans-serif;font-size:14px;color:var(--cyan);letter-spacing:0.3em;margin-top:15px;text-transform:uppercase;}
+</style>
+</head>
+<body>
+<canvas id="three-canvas"></canvas>
+<canvas id="main-canvas"></canvas>
+<div class="scanlines"></div>
+<div class="vignette"></div>
+<div class="lb-top" id="lb-top"></div>
+<div class="lb-bot" id="lb-bot"></div>
+<div id="loading">
+ <div class="load-title" id="load-title"></div>
+ <div class="load-bar-track"><div class="load-bar-fill" id="load-bar"></div></div>
+ <div class="load-status" id="load-status"></div>
+</div>
+<div id="start-overlay">
+ <div class="start-btn" id="start-btn">&#9654; &nbsp;LAUNCH CINEMATIC</div>
+ <div class="start-hint">HEADPHONES RECOMMENDED</div>
+ <div class="subtitle-text">NETSENTINEL AI</div>
+</div>
+<script>
+"use strict";
+const lerp=(a,b,t)=>a+(b-a)*t;
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+const TAU=Math.PI*2;
+const rand=(lo,hi)=>Math.random()*(hi-lo)+lo;
+const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+const easeIO=t=>t<.5?2*t*t:-1+(4-2*t)*t;
+const easeO=t=>1-(1-t)*(1-t);
+const easeOC=t=>1-Math.pow(1-t,3);
+const easeI=t=>t*t*t;
+const easeOB=t=>{const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2);};
+const C={bg:'#06080d',cyan:'#00f0ff',red:'#ff2244',purple:'#b347ea',green:'#00ff88',amber:'#ffaa00',white:'#e8e8e8',gray:'#3a3f55',dim:'#1a1e2e'};
+const W=1920,H=1080;
+
+// ═══ AUDIO ENGINE ═══
+class AudioEngine{
+constructor(){this.ctx=null;this.master=null;this.compressor=null;this.reverb=null;this.ready=false;this.startTime=0;}
+init(){
+this.ctx=new(window.AudioContext||window.webkitAudioContext)();
+this.compressor=this.ctx.createDynamicsCompressor();
+this.compressor.threshold.value=-18;this.compressor.ratio.value=6;
+this.compressor.connect(this.ctx.destination);
+this.master=this.ctx.createGain();this.master.gain.value=0.55;this.master.connect(this.compressor);
+this.reverb=this.ctx.createConvolver();this.reverb.buffer=this._ir(2.5,2.5);
+this.rvGain=this.ctx.createGain();this.rvGain.gain.value=0.12;
+this.reverb.connect(this.rvGain);this.rvGain.connect(this.master);
+this.ready=true;}
+_ir(dur,decay){const sr=this.ctx.sampleRate,len=sr*dur,b=this.ctx.createBuffer(2,len,sr);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay);}return b;}
+_osc(type,freq,t,dur,amp){const o=this.ctx.createOscillator();o.type=type;o.frequency.value=freq;const g=this._g(t,amp);o.connect(g);o.start(t);o.stop(t+dur);}
+_sweep(type,f1,f2,t,dur,amp){const o=this.ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(Math.max(20,f1),t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+dur);const g=this._g(t,amp);o.connect(g);o.start(t);o.stop(t+dur);}
+_noise(t,dur,amp){const n=this.ctx.sampleRate*dur,b=this.ctx.createBuffer(1,n,this.ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=this.ctx.createBufferSource();s.buffer=b;const g=this._g(t,amp);const f=this.ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=3000;f.Q.value=0.5;s.connect(f);f.connect(g);s.start(t);s.stop(t+dur);}
+_fm(cf,mf,mi,t,dur){const c=this.ctx.createOscillator();c.type='sine';c.frequency.value=cf;const m=this.ctx.createOscillator();m.type='sine';m.frequency.value=mf;const mg=this.ctx.createGain();mg.gain.value=mi;m.connect(mg);mg.connect(c.frequency);const g=this._g(t,0.08);c.connect(g);m.start(t);m.stop(t+dur);c.start(t);c.stop(t+dur);}
+_g(t,v){const g=this.ctx.createGain();g.gain.value=v;g.connect(this.master);g.connect(this.reverb);return g;}
+t(){return this.ctx.currentTime-this.startTime;}
+bassDrop(freq,t,dur=1.2){const o=this.ctx.createOscillator();o.type='sine';o.frequency.setValueAtTime(freq*2,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,freq),t+0.3);const g=this._g(t,0.7);const e=this.ctx.createGain();e.gain.setValueAtTime(1,t);e.gain.exponentialRampToValueAtTime(0.001,t+dur);o.connect(e);e.connect(g);o.start(t);o.stop(t+dur);const o2=this.ctx.createOscillator();o2.type='sawtooth';o2.frequency.value=freq;const g2=this._g(t,0.1);const f=this.ctx.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(200,t);f.frequency.exponentialRampToValueAtTime(40,t+dur);o2.connect(f);f.connect(g2);o2.start(t);o2.stop(t+dur);}
+impact(t){this._noise(t,0.35,0.4);this._noise(t+0.02,0.15,0.2);this.bassDrop(32,t,0.7);this.bassDrop(48,t+0.05,0.5);}
+glitch(t){for(let i=0;i<10;i++){const f=150+Math.random()*2500,d=0.008+Math.random()*0.04,o=Math.random()*0.08;this._sweep('square',f,f*(0.4+Math.random()),t+o,d,0.06);}this._noise(t,0.1,0.2);}
+click(t){this._sweep('square',2500,600,t,0.025,0.04);}
+ding(freq,t,dur=0.5){this._osc('sine',freq,t,dur,0.12);this._osc('sine',freq*2,t,dur,0.04);this._osc('sine',freq*3,t,dur*0.4,0.015);}
+powerChord(freq,t,dur=3){[1,1.25,1.5,2].forEach(iv=>{this._osc('sawtooth',freq*iv,t,dur,0.03);this._osc('sine',freq*iv,t,dur,0.05);});}
+whoosh(t){this._noise(t,0.25,0.12);this._sweep('sawtooth',80,1800,t,0.25,0.04);}
+siren(t,dur=3){for(let i=0;i<30;i++){const f=350+200*Math.sin(i*0.4);this._sweep('square',f,f*1.02,t+i*(dur/30),dur/30,0.05);}}
+beep(freq,t,dur=0.08){this._osc('square',freq,t,dur,0.03);}
+zap(t){this._sweep('sawtooth',900,150,t,0.12,0.08);this._noise(t,0.06,0.15);}
+ascending(s,c,iv,t){for(let i=0;i<c;i++)this._osc('sine',s+i*iv,t+i*0.12,0.25,0.06);}
+typeTick(t){this._osc('square',1200+Math.random()*400,t,0.008,0.015);}
+riser(f1,f2,t,dur=2){this._sweep('sawtooth',f1,f2,t,dur,0.1);this._sweep('square',f1*0.5,f2*0.5,t,dur,0.04);}
+drone(freq,t,dur=10,amp=0.06){const o=this.ctx.createOscillator();o.type='sine';o.frequency.value=freq;const g=this._g(t,amp);o.connect(g);o.start(t);o.stop(t+dur);}
+tensionRiser(t,dur=3){[55,110,165,220,330,440,550].forEach((f,i)=>{const s=t+(i/7)*dur*0.7;this._sweep('sawtooth',f*0.8,f*1.5,s,dur*0.4,0.02);});}
+fmBell(freq,t,dur=1){this._fm(freq,freq*2.4,freq*1.5,t,dur);this._fm(freq*2,freq*4.8,freq*0.5,t,dur*0.5);}
+}
+
+// ═══ THREE.JS BACKGROUND ═══
+class NetworkBG{
+constructor(canvas){
+this.canvas=canvas;
+this.W=canvas.width=window.innerWidth*devicePixelRatio;
+this.H=canvas.height=window.innerHeight*devicePixelRatio;
+canvas.style.width=window.innerWidth+'px';canvas.style.height=window.innerHeight+'px';
+this.scene=new THREE.Scene();
+this.camera=new THREE.PerspectiveCamera(60,this.W/this.H,0.1,500);
+this.renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+this.renderer.setSize(this.W,this.H);this.renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+this.camera.position.z=25;this.time=0;this.intensity=0.4;this._init();}
+_init(){
+// Nodes
+const N=200,sp=35,pos=new Float32Array(N*3);
+for(let i=0;i<N;i++){pos[i*3]=(Math.random()-0.5)*sp;pos[i*3+1]=(Math.random()-0.5)*sp;pos[i*3+2]=(Math.random()-0.5)*sp;}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const sc=document.createElement('canvas');sc.width=sc.height=64;const s2=sc.getContext('2d');
+const gr=s2.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(0,240,255,0.7)');gr.addColorStop(0.15,'rgba(0,240,255,0.2)');gr.addColorStop(0.5,'rgba(0,240,255,0.03)');gr.addColorStop(1,'rgba(0,240,255,0)');s2.fillStyle=gr;s2.fillRect(0,0,64,64);
+const tex=new THREE.CanvasTexture(sc);
+const mat=new THREE.PointsMaterial({map:tex,size:0.7,transparent:true,opacity:0.5,depthWrite:false,blending:THREE.AdditiveBlending});
+this.points=new THREE.Points(g,mat);this.scene.add(this.points);this.nodePos=pos;this.nodeCount=N;
+// Lines
+this._buildLines();
+// Dust
+const N2=150,p2=new Float32Array(N2*3),sp2=50;
+for(let i=0;i<N2;i++){p2[i*3]=(Math.random()-0.5)*sp2;p2[i*3+1]=(Math.random()-0.5)*sp2;p2[i*3+2]=(Math.random()-0.5)*sp2;}
+const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.BufferAttribute(p2,3));
+const m2=new THREE.PointsMaterial({color:0x7744ff,size:0.1,transparent:true,opacity:0.25,depthWrite:false,blending:THREE.AdditiveBlending});
+this.dust=new THREE.Points(g2,m2);this.scene.add(this.dust);
+// Hubs
+this.hubs=[];
+[{x:-8,y:5,z:-5},{x:7,y:-3,z:-8},{x:0,y:-6,z:3},{x:5,y:7,z:-3}].forEach(hp=>{
+const c2=document.createElement('canvas');c2.width=c2.height=128;const x=c2.getContext('2d');
+const g3=x.createRadialGradient(64,64,0,64,64,64);g3.addColorStop(0,'rgba(179,71,234,0.5)');g3.addColorStop(0.3,'rgba(179,71,234,0.1)');g3.addColorStop(1,'rgba(179,71,234,0)');x.fillStyle=g3;x.fillRect(0,0,128,128);
+const mesh=new THREE.Mesh(new THREE.SphereGeometry(0.5,12,12),new THREE.MeshBasicMaterial({color:0xb347ea,transparent:true,opacity:0.25}));
+mesh.position.set(hp.x,hp.y,hp.z);this.scene.add(mesh);this.hubs.push(mesh);
+});
+}
+_buildLines(){if(this.lines)this.scene.remove(this.lines);const p=this.nodePos,md=6,vs=[];
+for(let i=0;i<this.nodeCount;i++)for(let j=i+1;j<this.nodeCount;j++){const dx=p[i*3]-p[j*3],dy=p[i*3+1]-p[j*3+1],dz=p[i*3+2]-p[j*3+2];if(dx*dx+dy*dy+dz*dz<md*md){vs.push(p[i*3],p[i*3+1],p[i*3+2],p[j*3],p[j*3+1],p[j*3+2]);}}
+const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(vs,3));
+this.lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x00f0ff,transparent:true,opacity:0.06,blending:THREE.AdditiveBlending,depthWrite:false}));
+this.scene.add(this.lines);}
+setIntensity(v){this.intensity=clamp(v,0,1);}
+update(t){
+this.time=t;const sp=0.03*this.intensity;
+this.points.rotation.y=t*sp;this.points.rotation.x=Math.sin(t*0.015)*0.1;
+this.lines.rotation.copy(this.points.rotation);
+this.dust.rotation.y=-t*0.015;
+this.hubs.forEach((h,i)=>{h.scale.setScalar(1+0.2*Math.sin(t*0.4+i*1.5));h.material.opacity=0.15+0.1*Math.sin(t*0.3+i);});
+this.camera.position.x=Math.sin(t*0.04)*2;this.camera.position.y=Math.cos(t*0.025)*1.5;this.camera.lookAt(0,0,0);
+this.renderer.render(this.scene,this.camera);}
+resize(){this.W=this.canvas.width=window.innerWidth*devicePixelRatio;this.H=this.canvas.height=window.innerHeight*devicePixelRatio;this.canvas.style.width=window.innerWidth+'px';this.canvas.style.height=window.innerHeight+'px';this.renderer.setSize(this.W,this.H);this.camera.aspect=this.W/this.H;this.camera.updateProjectionMatrix();}
+}
+
+// ═══ 2D RENDERER ═══
+class Renderer2D{
+constructor(canvas){
+this.canvas=canvas;this.ctx=canvas.getContext('2d');
+this.DPR=Math.min(window.devicePixelRatio||1,2);
+canvas.width=W*this.DPR;canvas.height=H*this.DPR;
+canvas.style.width=W+'px';canvas.style.height=H+'px';
+this.ctx.scale(this.DPR,this.DPR);
+this.particles=[];for(let i=0;i<80;i++)this.particles.push({x:Math.random()*W,y:Math.random()*H,vx:rand(-0.3,0.3),vy:rand(-0.3,0.3),r:rand(0.5,2.5),color:pick([C.cyan,C.purple,C.green,C.white]),ba:rand(0.03,0.12)});}
+clear(){this.ctx.clearRect(0,0,W,H);}
+particles(t){const c=this.ctx;this.particles.forEach(p=>{p.x=(p.x+p.vx+W)%W;p.y=(p.y+p.vy+H)%H;const a=p.ba*(0.5+0.5*Math.sin(t*0.03+p.x*0.01));c.globalAlpha=Math.max(0.01,a);c.beginPath();c.arc(p.x,p.y,p.r,0,TAU);c.fillStyle=p.color;c.fill();});c.globalAlpha=1;}
+grid(t){const c=this.ctx,step=80;for(let x=0;x<W;x+=step){const a=0.025+0.015*Math.sin(t*0.012+x*0.004);c.globalAlpha=a;c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.strokeStyle=C.cyan;c.lineWidth=0.5;c.stroke();}for(let y=0;y<H;y+=step){const a=0.025+0.015*Math.sin(t*0.012+y*0.004);c.globalAlpha=a;c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.strokeStyle=C.cyan;c.lineWidth=0.5;c.stroke();}c.globalAlpha=1;}
+text(x,y,s,size=20,color=C.white,ha='center',va='center',glow=null,weight='normal',alpha=1){alpha=clamp(alpha,0,1);const c=this.ctx;c.globalAlpha=alpha;c.font=`${weight} ${size}px 'Orbitron',Rajdhani,sans-serif`;c.fillStyle=color;c.textAlign=ha;c.textBaseline=va;if(glow){c.shadowColor=glow[1];c.shadowBlur=glow[0];}c.fillText(s,x,y);c.shadowBlur=0;c.globalAlpha=1;}
+rect(x,y,w,h,fc,ec=null,alpha=1,lw=1.5){alpha=clamp(alpha,0,1);const c=this.ctx,r=8;c.globalAlpha=alpha;c.fillStyle=fc;c.strokeStyle=ec||C.gray;c.lineWidth=lw;c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath();c.fill();if(ec&&lw>0)c.stroke();c.globalAlpha=1;}
+circle(x,y,r,fc,ec=null,lw=2,alpha=1){alpha=clamp(alpha,0,1);const c=this.ctx;c.globalAlpha=alpha;c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=fc;c.fill();if(ec){c.strokeStyle=ec;c.lineWidth=lw;c.stroke();}c.globalAlpha=1;}
+bar(x,y,w,h,fc,ec=null,alpha=1){alpha=clamp(alpha,0,1);const c=this.ctx;c.globalAlpha=alpha;c.fillStyle=fc;if(ec){c.strokeStyle=ec;c.lineWidth=1;c.strokeRect(x,y,w,h);}c.fillRect(x,y,w,h);c.globalAlpha=1;}
+line(x1,y1,x2,y2,color=C.cyan,lw=1.5,alpha=1){alpha=clamp(alpha,0,1);const c=this.ctx;c.globalAlpha=alpha;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=lw;c.stroke();c.globalAlpha=1;}
+arc(cx,cy,r,t1,t2,color,lw=2,alpha=1){alpha=clamp(alpha,0,1);const c=this.ctx;c.globalAlpha=alpha;c.beginPath();c.arc(cx,cy,r,t1,t2);c.strokeStyle=color;c.lineWidth=lw;c.stroke();c.globalAlpha=1;}
+wedge(cx,cy,r,t1,t2,fc,ec=null,alpha=1){alpha=clamp(alpha,0,1);const c=this.ctx;c.globalAlpha=alpha;c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,r,t1,t2);c.closePath();c.fillStyle=fc;c.fill();if(ec){c.strokeStyle=ec;c.lineWidth=1;c.stroke();}c.globalAlpha=1;}
+scanlineFX(y,h=3){const c=this.ctx;const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'rgba(0,240,255,0)');g.addColorStop(0.5,'rgba(0,240,255,0.08)');g.addColorStop(1,'rgba(0,240,255,0)');c.fillStyle=g;c.fillRect(0,y,W,h);}
+}
+
+// ═══ SCENE DEFINITIONS ═══
+const SCENES=[
+{fn:'scene_title',frames:180},
+{fn:'scene_problem',frames:180},
+{fn:'scene_pipeline',frames:180},
+{fn:'scene_models',frames:180},
+{fn:'scene_mitre',frames:195},
+{fn:'scene_forecast',frames:180},
+{fn:'scene_dashboard',frames:180},
+{fn:'scene_outro',frames:150},
+];
+const TOTAL_FRAMES=SCENES.reduce((s,sc)=>s+sc.frames,0);
+
+// ── Scene: Title ──
+function scene_title(R,total,t,audio,threeBg){
+const cx=W/2,cy=H/2;
+threeBg.setIntensity(0.3+0.3*easeIO(clamp(t*2,0,1)));
+R.grid(t);
+R.particles(t);
+// Scan sweep
+const sy=((t*H*1.4)%(H+200))-100;
+R.line(0,sy,W,sy,C.cyan,1.5,0.4);
+R.scanlineFX(sy-20,60);
+// Shield
+const sa=easeIO(clamp(t*2,0,1));
+const sr2=200*sa;
+if(sr2>1)R.circle(cx,cy+20,sr2,'#0d1520',C.cyan,2.5,0.75*sa);
+const ang=(t/total)*TAU*4;
+if(sr2>10){const rx=cx+sr2*0.85*Math.cos(ang),ry=cy+20+sr2*0.85*Math.sin(ang);R.circle(rx,ry,6,C.cyan,C.cyan,0,0.9);}
+// Ring pulses
+for(let i=0;i<3;i++){const rr=sr2+40+i*35+10*Math.sin(t*0.08+i);if(rr>1)R.circle(cx,cy+20,rr,'none',C.cyan,0.8,0.15-0.04*i);}
+// Title
+const tt=easeO(clamp((t-0.08)/0.4,0,1));
+const sc=0.3+0.7*easeO(clamp((t-0.08)/0.5,0,1));
+const oy=60*(1-easeO(clamp((t-0.08)/0.5,0,1)));
+if(tt>0){R.text(cx,cy+20+oy,'NetSentinel',72*sc,C.white,'center','middle',[6,C.cyan],'bold',tt);R.text(cx,cy-50+oy*0.7,'AI',90*sc,C.cyan,'center','middle',[8,C.cyan],'bold',tt);}
+const st=easeO(clamp((t-0.35)/0.3,0,1));
+if(st>0){R.text(cx,cy-110,'NETWORK ATTACK FORECASTING',20*st,C.white,'center','middle',null,'normal',st*0.9);R.text(cx,cy-148,'World Models · K-Step Prediction · MITRE ATT&CK',14*st,C.cyan,'center','middle',null,'normal',st*0.7);}
+const bt=easeO(clamp((t-0.55)/0.3,0,1));
+if(bt>0){R.rect(cx-90,75,180,34,'#1a0808',C.red,bt);R.text(cx,92,'SIH 2026 | NTRO',13,C.red,'center','middle',null,'bold',bt);}
+// Hex ring decoration
+for(let i=0;i<12;i++){const ha=t*TAU+i*(TAU/12);const hx=cx+sr2*1.4*Math.cos(ha),hy=cy+20+sr2*1.4*Math.sin(ha);if(sa>0.2)R.circle(hx,hy,3,'#0a1520',C.cyan,0.8,sa*0.5);}
+}
+
+// ── Scene: Problem ──
+function scene_problem(R,total,t,audio,threeBg){
+const cx=W/2,cy=H/2;threeBg.setIntensity(0.8);R.grid(t);R.particles(t);
+// Binary rain
+const cols=20,colW=W/cols;
+for(let c=0;c<cols;c++){const off=((t*3.5+c*37)%600)/600,yBase=(1-off)*H;
+for(let row=0;row<10;row++){const by=yBase-row*26;if(by>0&&by<H){const bits='';for(let k=0;k<8;k++)bits+=Math.random()>0.5?'1':'0';const col2=Math.random()<0.15?C.red:C.gray;R.text(c*colW+colW/2,by,bits,7,col2,'center','middle',null,'normal',Math.max(0,0.5-row*0.05));}}}
+// Attacks
+const at=easeIO(clamp(t*1.5,0,1));
+if(at>0){
+const nodes=[[350,700],[750,740],[1150,700],[1600,660]];
+nodes.forEach((ax,ay,i)=>{const p=1+0.3*Math.sin(t*4+i);R.circle(ax,ay,20*p,C.red,C.red,0,0.7*at);R.text(ax,ay,'!',18,C.white,'center','middle',null,'bold',at);});
+nodes.forEach(([ax,ay],i)=>{const pg=easeIO(clamp((t-0.15-i*0.04)/0.45,0,1));if(pg>0){const ex=lerp(ax,cx,pg),ey=lerp(ay,cy,pg);R.line(ax,ay,ex,ey,C.red,1.5,0.5*pg);}});
+}
+const pt=easeO(clamp((t-0.25)/0.35,0,1));
+if(pt>0){R.text(cx,cy+60,'TRADITIONAL IDS IS REACTIVE',36,C.white,'center','middle',[4,C.red],'bold',pt);R.text(cx,cy+20,'Detects AFTER the breach',20,C.red,'center','middle',null,'normal',pt);R.text(cx,cy-20,'Misses attack trajectory',16,C.gray,'center','middle',null,'normal',pt*0.8);}
+const st2=easeO(clamp((t-0.6)/0.3,0,1));
+if(st2>0){R.rect(cx-220,185,440,46,'#001a12',C.green,st2);R.text(cx,208,'▶ NetSentinel = FORECAST',20,C.green,'center','middle',null,'bold',st2);}
+}
+
+// ── Scene: Pipeline ──
+function scene_pipeline(R,total,t,audio,threeBg){
+const cx=W/2,cy=H/2;threeBg.setIntensity(0.5);R.grid(t);R.particles(t);
+const phases=['INGEST','WORLD MODEL','MITRE MAP','TRIAGE','ALERT'];
+const cols2=[C.gray,C.cyan,C.purple,C.amber,C.green];
+const n=phases.length,sp=280,sx=cx-(n-1)*sp/2;
+for(let i=0;i<n;i++){
+const px=sx+i*sp,py=cy;
+const ba=easeO(clamp((t-i*0.05)/0.22,0,1));
+if(ba>0){const bw=150,bh=85;R.rect(px-bw/2,py-bh/2,bw,bh,'#080c18',cols2[i],ba);R.text(px,py+8,phases[i],14,cols2[i],'center','middle',null,'bold',ba);R.text(px,py-24,'P'+(i+1),9,C.gray,'center','middle',null,'normal',ba*0.7);}
+if(i<n-1){const nx=sx+(i+1)*sp;R.line(px+75,py,nx-75,py,C.gray,1,0.3*ba);
+const pkt=((t*2+i*15)%60)/60;const pktX=lerp(px+85,nx-85,pkt);const pktA=0.7*ba*(1-Math.abs(pkt-0.5)*2);
+if(pktA>0.01){R.circle(pktX,py,5,C.cyan,C.cyan,0,pktA);for(let j=1;j<=3;j++){const tt2=Math.max(0,pkt-j*0.04),tx=lerp(px+85,nx-85,tt2);R.circle(tx,py,3-j,C.cyan,'none',0,pktA*0.3);}}}}
+const kt=easeO(clamp((t-0.45)/0.3,0,1));
+if(kt>0){R.text(cx,cy-95,'K=5 Forward Rollout → P(Sₚ₊₁) ... P(Sₚ₊₅)',16,C.cyan,'center','middle',[2,'#002233'],null,kt);const barY=cy-135;for(let k=0;k<5;k++){const prob=0.4+0.5*(k/5);const bw=16,bh=prob*50,bx=cx-65+k*28;R.bar(bx,barY,bw,bh,'#00c8d4','#00c8d4',kt*0.8);R.text(bx+bw/2,barY-16,'t+'+(k+1),8,C.gray,'center','middle',null,'normal',kt);}}
+}
+
+// ── Scene: Models ──
+function scene_models(R,total,t,audio,threeBg){
+const cx=W/2,cy=H/2;threeBg.setIntensity(0.6);R.grid(t);R.particles(t);
+const nodes=[[cx-300,cy+160,'LSTM','0.35',C.cyan],[cx+300,cy+160,'Transformer','0.35',C.purple],[cx,cy-70,'GNN/Tu00a0TGAT','0.30',C.amber]];
+for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){R.line(nodes[i][0],nodes[i][1],nodes[j][0],nodes[j][1],C.gray,1,0.25);}
+const it=easeO(clamp((t-0.04)/0.18,0,1));
+if(it>0){R.rect(cx-85,cy+225,170,36,'#080c18',C.cyan,it);R.text(cx,cy+243,'Input Sₚ (32D)',12,C.white,'center','middle',null,'normal',it);nodes.forEach(([x,y])=>R.line(cx,cy+225,x,y,C.cyan,1,0.4*it));}
+nodes.forEach(([x,y,name,w2,col2],i)=>{const nt2=easeO(clamp((t-0.14-i*0.07)/0.28,0,1));if(nt2>0){const r2=52;R.circle(x,y,r2,'#080c18',col2,2,nt2);R.text(x,y+4,name,14,C.white,'center','middle',null,'bold',nt2);R.text(x,y-20,'w = '+w2,9,col2,'center','middle',null,'normal',nt2);const pls=0.5+0.5*Math.sin(t*5+i*2);R.circle(x,y,r2*0.35*pls,col2,'none',0,nt2*0.25);}});
+const ft=easeO(clamp((t-0.52)/0.22,0,1));
+if(ft>0){const ox=cx,oy=cy+55;R.circle(ox,oy,38,'#080c18',C.green,2,ft);R.text(ox,oy,'Ensemble',9,C.white,'center','middle',null,'bold',ft);R.text(ox,oy-16,'Forecast',8,C.green,'center','middle',null,'normal',ft);nodes.forEach(([x,y])=>R.line(x,y,ox,oy,col2,1.5,0.5*ft));}
+const lt=easeO(clamp((t-0.68)/0.2,0,1));
+if(lt>0)R.text(cx,115,'LSTM + Transformer + TGAT → World Model Ensemble',16,C.white,'center','middle',[2,'#222222'],'normal',lt);
+}
+
+// ── Scene: MITRE ──
+function scene_mitre(R,total,t,audio,threeBg){
+const cx=W/2,cy=H/2;threeBg.setIntensity(0.7);R.grid(t);R.particles(t);
+const tactics=[
+['Recon','#4a9eff','LOW'],['Init Access','#7c6fff','MED'],['Execution','#b347ea','HIGH'],
+['Persistence','#ff7b00','HIGH'],['Priv Esc','#ff5500','HIGH'],['Cred Access','#ff3300','HIGH'],
+['Discovery','#ff2244','CRIT'],['Lateral Mvmt','#ff0055','CRIT'],['Collection','#ff2266','CRIT'],
+['C2','#ff0044','CRIT'],['Exfil','#ff0022','CRIT'],['Impact','#ff0000','MAX'],];
+const n=tactics.length,bw=108,gap=14,tw=n*bw+(n-1)*gap,yb=H/2-25,x0=(W-tw)/2;
+tactics.forEach(([name,col2,lvl],i)=>{const bx=x0+i*(bw+gap);const at2=easeI(clamp((t-i*0.035)/0.18,0,1));
+if(at2>0){R.rect(bx,yb,bw,62,'#0d0a14',col2,0.3+0.7*at2);R.bar(bx,yb+52,bw*at2,7,col2,'none',0.7);R.text(bx+bw/2,yb+30,name,8,C.white,'center','middle',null,'bold',at2);R.text(bx+bw/2,yb+12,lvl,6,col2,'center','middle',null,'normal',at2);
+if(i<n-1)R.line(bx+bw,yb+32,bx+bw+gap,yb+32,C.gray,1,0.3*at2);}});
+const tt2=easeO(clamp((t-0.08)/0.25,0,1));
+if(tt2>0){R.text(W/2,yb+88,'MITRE ATT&CK Enterprise Tactics (12 Tactics)',17,C.white,'center','middle',null,'bold',tt2);R.text(W/2,yb+62,'NetSentinel forecasts progression through the kill chain → early intervention',11,C.cyan,'center','middle',null,'normal',tt2*0.7);}
+}
+
+// ── Scene: Forecast ──
+function scene_forecast(R,total,t,audio,threeBg){
+const cx=W/2,cy=H/2;threeBg.setIntensity(0.6);R.grid(t);R.particles(t);
+const st0=easeO(clamp(t/0.18,0,1));
+if(st0>0){R.circle(cx-350,cy,52,'#0a1825',C.cyan,3,st0);R.text(cx-350,cy,'Sₚ',24,C.cyan,'center','middle',[4,C.cyan],'bold',st0);R.text(cx-350,cy-36,'Current State',9,C.gray,'center','middle',null,'normal',st0);}
+for(let k=0;k<5;k++){const kt2=easeO(clamp((t-0.12-k*0.07)/0.28,0,1));if(kt2<=0)continue;
+const px=cx-350+(k+1)*155,py=cy,prob=clamp(0.4+k*0.13,0,0.95);
+R.line(cx-350+50+k*155,cy,px-50,cy,C.cyan,1.5,kt2*0.4);
+const intensity=Math.floor(255*prob);const col2='#ff'+((255-intensity)<<16|0).toString(16).slice(-2)+((intensity/3)<<16|0).toString(16).slice(-2);
+R.circle(px,py,28+k*5,'#0d0a14',col2,2.5,kt2);R.text(px,py,'t+'+(k+1),11,C.white,'center','middle',null,'bold',kt2);R.text(px,py-36,'P='+prob.toFixed(2),8,col2,'center','middle',null,'normal',kt2);
+const dotT=((t*0.5+k*20)%40)/40;const dX=lerp(cx-300+k*155,px-50,dotT);R.circle(dX,cy,4,C.cyan,C.cyan,0,kt2*0.6);}
+const ft2=easeO(clamp((t-0.65)/0.25,0,1));
+if(ft2>0){R.text(cx,130,'P(Sₚₒₖ | Sₚ, Gₚ) where k = 1...5',15,C.white,'center','middle',[2,'#222222'],'normal',ft2);R.text(cx,100,'Each step predicts the next network state',11,C.cyan,'center','middle',null,'normal',ft2*0.7);}
+}
+
+// ── Scene: Dashboard ──
+function scene_dashboard(R,total,t,audio,threeBg){
+const cx=W/2,cy=H/2;threeBg.setIntensity(0.5);R.grid(t);R.particles(t);
+const gcx=cx,gcy=cy+70,gr=195;
+R.wedge(gcx,gcy,gr,Math.PI,TAU,'#080812','none',1);
+for(let i=0;i<4;i++){const sc2=[C.green,C.amber,C.cyan,C.red][i];const lim2=[0.25,0.5,0.75,1][i];R.wedge(gcx,gcy,gr,Math.PI,Math.PI+lim2*Math.PI,sc2,'none',0.18);}
+const risk=easeO(clamp(t/0.55,0,1));
+if(risk>0){const rv=0.5+0.42*risk;const na=Math.PI+rv*Math.PI;R.line(gcx,gcy,gcx+(gr-38)*Math.cos(na),gcy+(gr-38)*Math.sin(na),rv>0.7?C.red:C.amber,4,1);R.circle(gcx,gcy,9,C.white,C.cyan,2,1);}
+const rt2=easeO(clamp((t-0.25)/0.28,0,1));
+if(rt2>0){const rv2=0.5+0.42*risk;R.text(gcx,gcy-55,(rv2*100).toFixed(0)+'%',42,rv2>0.7?C.red:C.amber,'center','middle',[3,rv2>0.7?'#330000':'#332200'],'bold',rt2);R.text(gcx,gcy-85,rv2>0.7?'CRITICAL':'WARNING',13,rv2>0.7?C.red:C.amber,'center','middle',null,'bold',rt2);}
+const bars=[['Reconnaissance',0.18,C.cyan],['Lateral Mvmt',0.85,C.red],['Exfiltration',0.60,C.amber],['Impact',0.32,C.purple]];
+const bt2=easeO(clamp((t-0.45)/0.28,0,1));
+if(bt2>0){const bx=180,by=115;bars.forEach(([label,val,col2],i)=>{const bby=by+i*48;R.text(bx,bby+10,label,11,C.white,'left','middle',null,'normal',bt2);R.bar(bx+155,bby,285*bt2,16,'#111122',C.gray,bt2);R.bar(bx+155,bby,285*val*bt2,16,col2,'none',bt2);R.text(bx+455,bby+10,(val*100).toFixed(0)+'%',11,col2,'right','middle',null,'bold',bt2);});}
+}
+
+// ── Scene: Outro ──
+function scene_outro(R,total,t,audio,threeBg){
+const cx=W/2,cy=H/2;threeBg.setIntensity(0.5);R.grid(t);R.particles(t);
+for(let i=0;i<4;i++){const rr2=55+i*50+12*Math.sin(t*0.06+i);R.circle(cx,cy+40,rr2,'none',C.cyan,1.2,0.12+0.06*i);}
+const t1=easeO(clamp((t-0.04)/0.35,0,1));
+if(t1>0)R.text(cx,cy+40,'NetSentinel AI',65,C.white,'center','middle',[7,C.cyan],'bold',t1);
+const t2=easeO(clamp((t-0.3)/0.35,0,1));
+if(t2>0){R.text(cx,cy-35,'AI-Based Network Attack Forecasting',21,C.cyan,'center','middle',null,'bold',t2);R.text(cx,cy-72,'World Models · K-Step Prediction · MITRE ATT&CK · SHAP Explainability',12,C.white,'center','middle',null,'normal',t2*0.7);}
+const t3=easeO(clamp((t-0.6)/0.3,0,1));
+if(t3>0){R.text(cx,cy-140,'SIH 2026 | NTRO | BlockChain & Cybersecurity',12,C.red,'center','middle',null,'bold',t3);R.text(cx,cy-165,'github.com/netsentinel-ai/netsentinel-ai',10,C.gray,'center','middle',null,'normal',t3*0.7);}
+}
+
+// ═══ CINEMATIC ENGINE ═══
+const sceneFns=[scene_title,scene_problem,scene_pipeline,scene_models,scene_mitre,scene_forecast,scene_dashboard,scene_outro];
+const sceneLabels=['INIT','THREAT','PIPELINE','MODELS','MITRE','FORECAST','DASHBOARD','END'];
+const sceneLabelColors=[C.cyan,C.red,C.cyan,C.purple,C.amber,C.cyan,C.green,C.cyan];
+
+class Cinematic{
+constructor(){
+this.R=new Renderer2D(document.getElementById('main-canvas'));
+this.three=new NetworkBG(document.getElementById('three-canvas'));
+this.audio=new AudioEngine();
+this.frame=0;this.running=false;this.started=false;
+this.lbTop=document.getElementById('lb-top');this.lbBot=document.getElementById('lb-bot');
+this._loadSequence();this._resize();}
+_loadSequence(){
+const steps=[
+{txt:'INITIALIZING',pct:10},
+{txt:'LOADING THREE.JS',pct:22},
+{txt:'LOADING AUDIO ENGINE',pct:40},
+{txt:'BUILDING NETWORK GRAPH',pct:58},
+{txt:'INITIALIZING RENDERERS',pct:72},
+{txt:'PREPARING SCENES',pct:86},
+{txt:'READY',pct:100},
+];
+let si=0;
+const bar=document.getElementById('load-bar');
+const status=document.getElementById('load-status');
+const title=document.getElementById('load-title');
+const tick=()=>{if(si<steps.length){title.textContent=steps[si].txt;status.textContent='STATUS: '+steps[si].txt;bar.style.width=steps[si].pct+'%';si++;setTimeout(tick,350+Math.random()*400);}else{setTimeout(()=>{document.getElementById('loading').classList.add('hidden');document.getElementById('start-overlay').classList.add('visible');},500);}};
+title.textContent='NetSentinel AI';status.textContent='STATUS: SYSTEM BOOT...';bar.style.width='0%';setTimeout(tick,500);
+}
+start(){
+if(this.started)return;this.started=true;
+this.audio.init();this.audio.startTime=this.audio.ctx.currentTime;
+document.getElementById('start-overlay').classList.remove('visible');
+document.getElementById('lb-top').classList.add('wide');document.getElementById('lb-bot').classList.add('wide');
+this._scheduleAudio();this.running=true;this._loop();}
+_loop(){
+if(!this.running)return;
+this.frame++;
+const R=this.R;R.clear();
+const total=sceneFns.length;let acc=0;let si2=0;
+for(let i=0;i<total;i++){if(this.frame>=acc&&this.frame<acc+SCENES[i].frames){si2=i;break;}acc+=SCENES[i].frames;}
+const localT=this.frame-acc;const ft=SCENES[si2].frames;
+sceneFns[si2](R,TOTAL_FRAMES,localT,this.audio,this.three);
+// Camera shake occasionally
+if(localT<10){const sh=this.R.getCameraShake(2.5*(1-localT/10));R.ctx.save();R.ctx.translate(sh.x,sh.y);sceneFns[si2](R,TOTAL_FRAMES,localT,this.audio,this.three);R.ctx.restore();}
+// Cinematic bars pulse
+if(localT<20)this.lbTop.classList.add('wide'),this.lbBot.classList.add('wide');
+if(this.frame>TOTAL_FRAMES-30){const fo=1-(this.frame-(TOTAL_FRAMES-30))/30;document.getElementById('main-canvas').style.opacity=fo;document.getElementById('three-canvas').style.opacity=fo;}
+if(this.frame>=TOTAL_FRAMES){this.running=false;document.getElementById('main-canvas').style.opacity=0;document.getElementById('three-canvas').style.opacity=0;return;}
+this.three.update(this.frame*0.1);
+requestAnimationFrame(()=>this._loop());}
+_scheduleAudio(){const a=this.audio;const ctxT=a.ctx.currentTime;
+// 0:00 Boot
+a.drone(60,ctxT,18,0.04);
+a.drone(90,ctxT+1,18,0.03);
+a.click(ctxT+0.1);
+// 0:01 Title
+a._osc('sine',60,ctxT+1,4,0.08);
+a.fmBell(440,ctxT+1.2,2.5);
+a.ding(523,ctxT+2,0.8);
+// 0:03 Problem - binary rain ambiance
+a.drone(35,ctxT+3,12,0.05);
+a._noise(ctxT+3,8,0.02);
+for(let i=0;i<20;i++)a.typeTick(ctxT+3.5+i*0.5);
+// 0:06 Transition riser + impact
+a.riser(60,200,ctxT+5.8,2.2);
+a.impact(ctxT+8.0);
+// 0:08 Pipeline
+a._osc('sine',55,ctxT+8,6,0.05);
+a.powerChord(110,ctxT+8,5);
+a.click(ctxT+8.1);
+for(let i=0;i<5;i++)a.click(ctxT+8.2+i*0.15);
+for(let k=0;k<5;k++){a.ding(600+k*80,ctxT+9.5+k*0.3,0.3);}
+// 0:13 Model reveal
+a.fmBell(523,ctxT+13,3);
+a.click(ctxT+13.5);
+a._sweep('sawtooth',80,440,ctxT+14,1.5,0.04);
+a.zap(ctxT+14.8);
+a.impact(ctxT+15.2);
+a.tensionRiser(ctxT+16,2.5);
+// 0:19 MITRE
+a.impact(ctxT+19.5);
+a.drone(35,ctxT+20,5,0.06);
+a.siren(ctxT+20,4);
+for(let i=0;i<10;i++)a.beep(800,ctxT+22+i*0.3,0.08);
+// 0:25 Forecast
+a.fmBell(659,ctxT+25,3);
+a.impact(ctxT+26.5);
+a.ascending(300,5,60,ctxT+27);
+a.impact(ctxT+30);
+a.tensionRiser(ctxT+31,2);
+// 0:33 Dashboard
+a.powerChord(82,ctxT+33,4);
+a.impact(ctxT+33.5);
+a.whoosh(ctxT+35);
+a.drone(80,ctxT+36,5,0.04);
+for(let i=0;i<3;i++){a._osc('sine',440+i*100,ctxT+38+i*0.3,1,0.04);a.click(ctxT+38+i*0.3+0.2);}
+// 0:40 Outro
+a.impact(ctxT+40.5);
+a.fmBell(392,ctxT+41,4);
+a.drone(65,ctxT+42,8,0.04);
+for(let i=0;i<6;i++){a.ding(600-i*80,ctxT+44+i*0.5,0.5);}
+a.impact(ctxT+50);
+// 0:53 Climax
+a.powerChord(110,ctxT+53,3);
+a.impact(ctxT+53.3);
+a.tensionRiser(ctxT+54,3);
+a.impact(ctxT+57);
+}
+_resize(){window.addEventListener('resize',()=>this.three.resize());}
+}
+
+// ═══ BOOT ═══
+window.addEventListener('load',()=>{
+const c=new Cinematic();
+document.getElementById('start-btn').addEventListener('click',()=>c.start());
+document.getElementById('start-overlay').addEventListener('click',e=>{if(e.target===document.getElementById('start-overlay'))c.start();});
+// Auto-start hint
+setTimeout(()=>{if(!c.started){const ov=document.getElementById('start-overlay');if(ov)ov.classList.add('visible');}},600);
+});
+</script>
+</body>
+</html>

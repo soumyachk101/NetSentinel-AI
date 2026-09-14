@@ -2,8 +2,8 @@
 
 import { type ReactNode } from "react";
 import Sidebar from "./Sidebar";
-import MobileNav from "./MobileNav";
-import Header from "./Header";
+import { Header } from "./Header";
+import { MobileNav } from "./MobileNav";
 import { cn } from "@/lib/utils";
 
 export function AppShell({ children }: { children: ReactNode }) {

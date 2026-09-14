@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NetSentinel AI — SIH26153 Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+ TOKEN SYSTEM
+ ============================================ */
+:root {
+ --ground: #F7F6F3;
+ --surface: #FFFFFF;
+ --surface-raised: #FDFCFB;
+ --surface-sunken: #F0EFEA;
+ --ink-primary: #1A1A18;
+ --ink-secondary: #5C5B57;
+ --ink-tertiary: #8C8A84;
+ --ink-faint: #B5B3AE;
+ --ink-on-accent: #FFFFFF;
+ --accent: #C45C2A;
+ --accent-soft: #F5E6DE;
+ --accent-muted: #D4835E;
+ --accent-glow: rgba(196, 92, 42, 0.12);
+ --semantic-critical: #C42A2A;
+ --semantic-critical-bg: #FDF0F0;
+ --semantic-warn: #C4902A;
+ --semantic-warn-bg: #FDF6EC;
+ --semantic-ok: #2A8C4A;
+ --semantic-ok-bg: #EDF7F1;
+ --semantic-info: #2A6EC4;
+ --semantic-info-bg: #EEF3FD;
+ --border: #E3E1DA;
+ --border-strong: #C9C6BF;
+ --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+ --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+ --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+ --text-xs: 0.75rem;
+ --text-sm: 0.875rem;
+ --text-base: 1rem;
+ --text-lg: 1.125rem;
+ --text-xl: 1.375rem;
+ --text-2xl: 1.75rem;
+ --text-3xl: 2.25rem;
+ --text-4xl: 3rem;
+ --text-5xl: 4rem;
+ --gutter: clamp(1.25rem, 4vw, 3.5rem);
+ --section-gap: 5rem;
+ --card-pad: 1.5rem;
+ --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+ --duration-fast: 180ms;
+ --duration-med: 360ms;
+ --duration-slow: 600ms;
+}
+
+@media (prefers-color-scheme: dark) {
+ :root:not([data-theme="light"]) {
+ --ground: #141413; --surface: #1E1E1C; --surface-raised: #262624; --surface-sunken: #181816;
+ --ink-primary: #EBEAE6; --ink-secondary: #A5A39E; --ink-tertiary: #78766F; --ink-faint: #55544F;
+ --accent: #E07040; --accent-soft: #3A2218; --accent-muted: #D4835E; --accent-glow: rgba(224, 112, 64, 0.15);
+ --semantic-critical: #F06060; --semantic-critical-bg: #3A1818;
+ --semantic-warn: #E0B040; --semantic-warn-bg: #3A2E10;
+ --semantic-ok: #40C870; --semantic-ok-bg: #0E2A18;
+ --semantic-info: #4A90F0; --semantic-info-bg: #101E3A;
+ --border: #2E2D2A; --border-strong: #444240;
+ }
+}
+
+:root[data-theme="dark"] {
+ --ground: #141413; --surface: #1E1E1C; --surface-raised: #262624; --surface-sunken: #181816;
+ --ink-primary: #EBEAE6; --ink-secondary: #A5A39E; --ink-tertiary: #78766F; --ink-faint: #55544F;
+ --accent: #E07040; --accent-soft: #3A2218; --accent-muted: #D4835E; --accent-glow: rgba(224, 112, 64, 0.15);
+ --semantic-critical: #F06060; --semantic-critical-bg: #3A1818;
+ --semantic-warn: #E0B040; --semantic-warn-bg: #3A2E10;
+ --semantic-ok: #40C870; --semantic-ok-bg: #0E2A18;
+ --semantic-info: #4A90F0; --semantic-info-bg: #101E3A;
+ --border: #2E2D2A; --border-strong: #444240;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+ font-family: var(--font-body);
+ font-size: var(--text-base);
+ line-height: 1.6;
+ color: var(--ink-primary);
+ background: var(--ground);
+ overflow-x: hidden;
+}
+::selection { background: var(--accent-soft); color: var(--accent); }
+
+/* Theme toggle */
+.theme-toggle {
+ position: fixed; top: 1.25rem; right: 1.25rem; z-index: 1000;
+ width: 2.5rem; height: 2.5rem; border-radius: 50%;
+ border: 1px solid var(--border); background: var(--surface);
+ color: var(--ink-secondary); cursor: pointer;
+ display: flex; align-items: center; justify-content: center;
+ transition: all var(--duration-fast) var(--ease-out);
+ backdrop-filter: blur(12px);
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+/* TOC */
+.toc {
+ position: fixed; left: 1.25rem; top: 50%; transform: translateY(-50%); z-index: 100;
+ display: flex; flex-direction: column; gap: 0.5rem;
+}
+.toc-dot {
+ width: 8px; height: 8px; border-radius: 50%; background: var(--ink-faint);
+ cursor: pointer; transition: all var(--duration-fast); border: none; padding: 0;
+}
+.toc-dot:hover, .toc-dot.active { background: var(--accent); transform: scale(1.4); }
+@media (max-width: 900px) { .toc { display: none; } }
+
+/* Layout */
+.container { max-width: 1200px; margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section-gap); }
+.section-label {
+ font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500;
+ letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;
+}
+.section-title {
+ font-family: var(--font-display); font-size: var(--text-4xl); font-weight: 400;
+ line-height: 1.1; color: var(--ink-primary); text-wrap: balance; margin-bottom: 1.25rem;
+}
+.section-title em { font-style: italic; color: var(--accent); }
+
+/* Hero */
+.hero { padding-block: 6rem 4rem; position: relative; overflow: hidden; }
+.hero::before {
+ content: ''; position: absolute; top: -30%; right: -15%; width: 55%; height: 160%;
+ background: radial-gradient(ellipse at center, var(--accent-glow) 0%, transparent 70%); pointer-events: none;
+}
+.hero-eyebrow {
+ font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500;
+ letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem;
+ display: flex; align-items: center; gap: 0.75rem;
+}
+.hero-eyebrow::before { content: ''; width: 2rem; height: 1px; background: var(--accent); }
+.hero h1 {
+ font-family: var(--font-display); font-size: var(--text-5xl); font-weight: 400;
+ line-height: 1.05; color: var(--ink-primary); text-wrap: balance; margin-bottom: 1.5rem; max-width: 900px;
+}
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero-subtitle {
+ font-size: var(--text-lg); color: var(--ink-secondary); line-height: 1.6;
+ max-width: 640px; margin-bottom: 2.5rem; font-weight: 300;
+}
+.hero-meta { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.hero-badge {
+ display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem;
+ border-radius: 100px; font-size: var(--text-sm); font-weight: 500;
+ border: 1px solid var(--border); background: var(--surface); color: var(--ink-secondary);
+}
+.hero-badge.accent { background: var(--accent); color: var(--ink-on-accent); border-color: var(--accent); }
+.hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.7; }
+
+/* Problem grid */
+.problem-grid {
+ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+ gap: 1px; background: var(--border); border: 1px solid var(--border);
+ border-radius: 12px; overflow: hidden; margin-top: 2rem;
+}
+.problem-card {
+ background: var(--surface); padding: var(--card-pad);
+ transition: background var(--duration-fast) var(--ease-out);
+}
+.problem-card:hover { background: var(--surface-raised); }
+.problem-card .card-icon { margin-bottom: 0.75rem; display: block; }
+.problem-card h3 {
+ font-family: var(--font-body); font-size: var(--text-base); font-weight: 600;
+ color: var(--ink-primary); margin-bottom: 0.5rem;
+}
+.problem-card p { font-size: var(--text-sm); color: var(--ink-secondary); line-height: 1.55; }
+
+/* Innovation strip */
+.innovation-strip {
+ background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+ padding-block: 3rem;
+}
+.innovation-inner {
+ max-width: 1200px; margin-inline: auto; padding-inline: var(--gutter);
+ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;
+}
+.innovation-item { text-align: center; }
+.innovation-value {
+ font-family: var(--font-display); font-size: var(--text-3xl); color: var(--accent); line-height: 1; margin-bottom: 0.5rem;
+}
+.innovation-label { font-size: var(--text-sm); color: var(--ink-secondary); }
+
+/* Architecture diagram */
+.arch-canvas {
+ background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+ padding: var(--card-pad); margin-top: 2rem; overflow-x: auto;
+}
+.arch-svg { width: 100%; min-width: 900px; height: auto; }
+
+/* Pipeline */
+.pipeline { margin-top: 2rem; }
+.pipeline-step {
+ display: grid; grid-template-columns: auto 1fr; gap: 1.5rem;
+ padding-block: 1.5rem; border-bottom: 1px solid var(--border); align-items: start;
+}
+.pipeline-step:last-child { border-bottom: none; }
+.step-number {
+ font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 600; color: var(--accent);
+ width: 2.5rem; height: 2.5rem; display: flex; align-items: center; justify-content: center;
+ border: 1px solid var(--accent); border-radius: 50%; flex-shrink: 0;
+}
+.step-content h3 {
+ font-family: var(--font-body); font-size: var(--text-lg); font-weight: 600;
+ color: var(--ink-primary); margin-bottom: 0.35rem;
+}
+.step-content p { font-size: var(--text-sm); color: var(--ink-secondary); line-height: 1.6; max-width: 700px; }
+.step-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+.step-tag {
+ font-family: var(--font-mono); font-size: 0.6875rem; padding: 0.2rem 0.6rem;
+ border-radius: 100px; background: var(--accent-soft); color: var(--accent); font-weight: 500;
+}
+
+/* Model cards */
+.model-grid {
+ display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin-top: 2rem;
+}
+.model-card {
+ background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem;
+ transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+}
+.model-card:hover { border-color: var(--accent-muted); box-shadow: 0 4px 24px var(--accent-glow); }
+.model-card-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+.model-icon {
+ width: 2.5rem; height: 2.5rem; border-radius: 8px; background: var(--accent-soft);
+ color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.model-icon svg { width: 1.25rem; height: 1.25rem; }
+.model-card-header h3 { font-family: var(--font-body); font-size: var(--text-base); font-weight: 600; }
+.model-card-header .model-type {
+ font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-tertiary); display: block;
+}
+.model-specs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+.model-spec { font-size: var(--text-sm); }
+.model-spec .spec-label {
+ font-size: 0.6875rem; color: var(--ink-tertiary); font-weight: 500;
+ text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 0.15rem;
+}
+.model-spec .spec-value { font-weight: 500; color: var(--ink-primary); }
+.model-role {
+ margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);
+ font-size: var(--text-sm); color: var(--ink-secondary); line-height: 1.5;
+}
+
+/* Tech stack */
+.tech-table-wrap {
+ margin-top: 2rem; border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+}
+.tech-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.tech-table thead { background: var(--surface-sunken); }
+.tech-table th {
+ font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 600;
+ text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-tertiary);
+ padding: 0.85rem 1.25rem; text-align: left; border-bottom: 1px solid var(--border);
+}
+.tech-table td {
+ padding: 0.85rem 1.25rem; border-bottom: 1px solid var(--border); color: var(--ink-primary); vertical-align: top;
+}
+.tech-table tr:last-child td { border-bottom: none; }
+.tech-table tr:hover td { background: var(--surface-raised); }
+.tech-table .tech-name { font-weight: 600; }
+.tech-table .tech-version { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-tertiary); }
+
+/* Workflow */
+.sequence-flow { margin-top: 2rem; }
+.sequence-step {
+ display: grid; grid-template-columns: 3rem 1fr auto; gap: 1rem; align-items: start;
+ padding-block: 1rem; border-left: 2px solid var(--border); margin-left: 1.5rem;
+ padding-left: 1.5rem; position: relative;
+}
+.sequence-step:last-child { border-left-color: transparent; }
+.sequence-step::before {
+ content: ''; position: absolute; left: -0.5rem; top: 1.25rem;
+ width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--accent); border: 2px solid var(--ground);
+}
+.seq-num { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 600; color: var(--ink-faint); padding-top: 0.2rem; }
+.seq-content h4 { font-size: var(--text-base); font-weight: 600; color: var(--ink-primary); margin-bottom: 0.25rem; }
+.seq-content p { font-size: var(--text-sm); color: var(--ink-secondary); line-height: 1.5; }
+.seq-code {
+ font-family: var(--font-mono); font-size: 0.6875rem; padding: 0.35rem 0.65rem;
+ border-radius: 6px; background: var(--surface-sunken); color: var(--ink-tertiary); white-space: nowrap;
+}
+
+/* MITRE */
+.mitre-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.5rem; margin-top: 2rem; }
+.mitre-card {
+ display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.9rem 1rem;
+ background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+ transition: border-color var(--duration-fast);
+}
+.mitre-card:hover { border-color: var(--border-strong); }
+.mitre-severity { width: 0.5rem; height: 2rem; border-radius: 3px; flex-shrink: 0; margin-top: 0.1rem; }
+.mitre-severity.critical { background: var(--semantic-critical); }
+.mitre-severity.high { background: var(--semantic-warn); }
+.mitre-severity.medium { background: var(--semantic-info); }
+.mitre-severity.low { background: var(--ink-faint); }
+.mitre-info .mitre-id { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 600; color: var(--accent); }
+.mitre-info .mitre-name { font-size: var(--text-sm); font-weight: 500; color: var(--ink-primary); }
+.mitre-info .mitre-detect { font-size: 0.75rem; color: var(--ink-tertiary); margin-top: 0.15rem; }
+
+/* Benchmarks */
+.bench-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 2rem; }
+.bench-card {
+ background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; text-align: center;
+}
+.bench-metric { font-family: var(--font-display); font-size: var(--text-3xl); color: var(--accent); line-height: 1; margin-bottom: 0.25rem; }
+.bench-metric .unit { font-family: var(--font-body); font-size: var(--text-sm); color: var(--ink-tertiary); font-weight: 400; }
+.bench-label { font-size: var(--text-sm); color: var(--ink-secondary); margin-bottom: 0.75rem; }
+.bench-bar-wrap { display: flex; height: 0.5rem; border-radius: 100px; overflow: hidden; gap: 2px; }
+.bench-bar { height: 100%; border-radius: 100px; transition: width var(--duration-slow) var(--ease-out); }
+.bench-bar.baseline { background: var(--ink-faint); }
+.bench-bar.netsentinel { background: var(--accent); }
+.bench-legend { display: flex; gap: 1rem; justify-content: center; margin-top: 0.75rem; font-size: var(--text-xs); color: var(--ink-tertiary); }
+.bench-legend span::before {
+ content: ''; display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%;
+ margin-right: 0.35rem; vertical-align: middle;
+}
+.bench-legend .bl::before { background: var(--ink-faint); }
+.bench-legend .nl::before { background: var(--accent); }
+
+/* Datasets */
+.dataset-table-wrap { margin-top: 2rem; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.dataset-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.dataset-table thead { background: var(--surface-sunken); }
+.dataset-table th {
+ font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 600;
+ text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-tertiary);
+ padding: 0.75rem 1.25rem; text-align: left; border-bottom: 1px solid var(--border);
+}
+.dataset-table td { padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--border); color: var(--ink-primary); }
+.dataset-table tr:last-child td { border-bottom: none; }
+.dataset-table tr:hover td { background: var(--surface-raised); }
+.dataset-name { font-weight: 600; }
+.dataset-records { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-tertiary); }
+
+/* Deployment */
+.deploy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 2rem; }
+.deploy-card {
+ background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem;
+ transition: border-color var(--duration-fast) var(--ease-out);
+}
+.deploy-card:hover { border-color: var(--accent-muted); }
+.deploy-card h4 { font-size: var(--text-base); font-weight: 600; color: var(--ink-primary); margin-bottom: 0.35rem; }
+.deploy-card p { font-size: var(--text-sm); color: var(--ink-secondary); line-height: 1.5; }
+.deploy-tag {
+ font-family: var(--font-mono); font-size: 0.6875rem; color: var(--accent); background: var(--accent-soft);
+ padding: 0.2rem 0.6rem; border-radius: 100px; display: inline-block; margin-top: 0.75rem;
+}
+
+/* API */
+.api-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0.75rem; margin-top: 2rem; }
+.api-endpoint {
+ display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1.1rem;
+ background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+ transition: border-color var(--duration-fast);
+}
+.api-endpoint:hover { border-color: var(--border-strong); }
+.api-method {
+ font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600;
+ padding: 0.25rem 0.5rem; border-radius: 4px; flex-shrink: 0;
+}
+.api-method.post { background: #E6F0FF; color: #2A6EC4; }
+.api-method.get { background: #E6F7EE; color: #2A8C4A; }
+.api-detail .api-path { font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 500; color: var(--ink-primary); }
+.api-detail .api-desc { font-size: 0.75rem; color: var(--ink-tertiary); margin-top: 0.15rem; }
+
+/* Code block */
+.code-block {
+ margin-top: 2rem; padding: 1.25rem; background: var(--surface); border: 1px solid var(--border);
+ border-radius: 10px; font-family: var(--font-mono); font-size: var(--text-sm);
+ color: var(--ink-secondary); line-height: 1.7; overflow-x: auto;
+}
+.code-block .ck { color: var(--ink-tertiary); }
+.code-block .cv { color: var(--accent); }
+.code-block .cs { color: var(--semantic-ok); }
+.code-block .cn { color: var(--semantic-warn); }
+
+/* Closing */
+.closing { padding-block: 4rem var(--section-gap); text-align: center; }
+.closing-quote {
+ font-family: var(--font-display); font-size: var(--text-3xl); font-style: italic;
+ color: var(--ink-primary); line-height: 1.3; max-width: 700px; margin-inline: auto; text-wrap: balance;
+}
+.closing-quote em { color: var(--accent); font-style: italic; }
+.closing-sub {
+ margin-top: 1.5rem; font-family: var(--font-mono); font-size: var(--text-xs);
+ color: var(--ink-tertiary); letter-spacing: 0.08em; text-transform: uppercase;
+}
+
+/* Footer */
+.footer-rule { border: none; border-top: 1px solid var(--border); margin-block: 0; }
+
+/* Animations */
+@media (prefers-reduced-motion: no-preference) {
+ .fade-in { opacity: 0; transform: translateY(12px); animation: fadeIn var(--duration-slow) var(--ease-out) forwards; }
+ @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+}
+
+@media (max-width: 900px) {
+ .pipeline-step, .sequence-step { grid-template-columns: 1fr; }
+ .model-specs { grid-template-columns: 1fr; }
+}
+
+/* ============================================
+   PRINT STYLES FOR PDF EXPORT
+   ============================================ */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm;
+  }
+  
+  :root,
+  :root[data-theme="dark"],
+  :root[data-theme="light"],
+  html,
+  body {
+    --ground: #F7F6F3 !important;
+    --surface: #FFFFFF !important;
+    --surface-raised: #FDFCFB !important;
+    --surface-sunken: #F0EFEA !important;
+    --ink-primary: #1A1A18 !important;
+    --ink-secondary: #5C5B57 !important;
+    --ink-tertiary: #8C8A84 !important;
+    --ink-faint: #B5B3AE !important;
+    --ink-on-accent: #FFFFFF !important;
+    --accent: #C45C2A !important;
+    --accent-soft: #F5E6DE !important;
+    --accent-muted: #D4835E !important;
+    --accent-glow: rgba(196, 92, 42, 0.12) !important;
+    --semantic-critical: #C42A2A !important;
+    --semantic-critical-bg: #FDF0F0 !important;
+    --semantic-warn: #C4902A !important;
+    --semantic-warn-bg: #FDF6EC !important;
+    --semantic-ok: #2A8C4A !important;
+    --semantic-ok-bg: #EDF7F1 !important;
+    --semantic-info: #2A6EC4 !important;
+    --semantic-info-bg: #EEF3FD !important;
+    --border: #E3E1DA !important;
+    --border-strong: #C9C6BF !important;
+  }
+
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+  }
+
+  html, body {
+    background: #F7F6F3 !important;
+    color: #1A1A18 !important;
+    font-size: 13px !important;
+  }
+
+  /* Hide interactive web-only chrome */
+  .theme-toggle,
+  .toc {
+    display: none !important;
+  }
+
+  /* Prevent background glow pseudo-element from causing print overflow */
+  .hero::before {
+    display: none !important;
+  }
+
+  /* Keep headings intact */
+  .section-label,
+  .section-title,
+  h1, h2, h3, h4 {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  /* Avoid breaking inside cards and atomic units */
+  .problem-card,
+  .pipeline-step,
+  .model-card,
+  .mitre-card,
+  .bench-card,
+  .deploy-card,
+  .api-endpoint,
+  .sequence-step,
+  .code-block,
+  .arch-canvas,
+  .tech-table-wrap,
+  .dataset-table-wrap,
+  .innovation-strip,
+  .closing-quote {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Section-level page breaks for presentation structure */
+  .hero {
+    min-height: 80vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    padding-block: 4rem 2rem !important;
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+
+  #problem {
+    break-before: page !important;
+    page-break-before: always !important;
+    padding-block: 1.5rem 1rem !important;
+  }
+
+  .innovation-strip {
+    margin-top: 1.5rem !important;
+    padding-block: 1.5rem !important;
+    border-radius: 8px !important;
+  }
+
+  #architecture {
+    break-before: page !important;
+    page-break-before: always !important;
+    padding-block: 1.5rem !important;
+  }
+
+  #pipeline {
+    break-before: page !important;
+    page-break-before: always !important;
+    padding-block: 1.5rem !important;
+  }
+
+  #models {
+    break-before: page !important;
+    page-break-before: always !important;
+    padding-block: 1.5rem !important;
+  }
+
+  #techstack {
+    break-before: page !important;
+    page-break-before: always !important;
+    padding-block: 1.5rem 1rem !important;
+  }
+
+  #workflow {
+    break-before: page !important;
+    page-break-before: always !important;
+    padding-block: 1.5rem !important;
+  }
+
+  #mitre {
+    break-before: page !important;
+    page-break-before: always !important;
+    padding-block: 1.5rem !important;
+  }
+
+  #benchmarks {
+    break-before: page !important;
+    page-break-before: always !important;
+    padding-block: 1.5rem 1rem !important;
+  }
+
+  #deploy {
+    break-before: page !important;
+    page-break-before: always !important;
+    padding-block: 1.5rem !important;
+  }
+
+  #api {
+    break-before: page !important;
+    page-break-before: always !important;
+    padding-block: 1.5rem !important;
+  }
+
+  #closing {
+    break-before: page !important;
+    page-break-before: always !important;
+    min-height: 70vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    padding-block: 3rem !important;
+  }
+
+  /* Ensure architecture SVG scales properly within page margins */
+  .arch-canvas {
+    overflow: visible !important;
+    padding: 0.75rem !important;
+    border: 1px solid var(--border) !important;
+  }
+  .arch-svg {
+    min-width: unset !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* Compact spacing for print */
+  .section {
+    padding-block: 1.5rem !important;
+  }
+  .container {
+    max-width: 100% !important;
+    padding-inline: 0 !important;
+  }
+  .section-title {
+    font-size: 1.85rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  .pipeline-step {
+    padding-block: 0.65rem !important;
+  }
+  .sequence-flow {
+    margin-top: 0.75rem !important;
+  }
+  .sequence-step {
+    padding-block: 0.35rem !important;
+    gap: 0.75rem !important;
+  }
+  .sequence-step::before {
+    top: 0.9rem !important;
+  }
+  .seq-content h4 {
+    font-size: 0.92rem !important;
+    margin-bottom: 0.15rem !important;
+  }
+  .seq-content p {
+    font-size: 0.8rem !important;
+    line-height: 1.35 !important;
+  }
+  .seq-code {
+    padding: 0.15rem 0.45rem !important;
+    font-size: 0.62rem !important;
+  }
+  .model-grid {
+    gap: 0.75rem !important;
+    margin-top: 1rem !important;
+  }
+  .problem-grid {
+    margin-top: 1rem !important;
+  }
+  .mitre-grid {
+    gap: 0.4rem !important;
+    margin-top: 1rem !important;
+  }
+  .bench-grid {
+    gap: 0.75rem !important;
+    margin-top: 1rem !important;
+  }
+  .deploy-grid {
+    gap: 0.75rem !important;
+    margin-top: 1rem !important;
+  }
+  .api-grid {
+    gap: 0.5rem !important;
+    margin-top: 1rem !important;
+  }
+
+  /* Tables */
+  .tech-table-wrap,
+  .dataset-table-wrap {
+    overflow: visible !important;
+    margin-top: 1rem !important;
+  }
+  .tech-table th, .tech-table td,
+  .dataset-table th, .dataset-table td {
+    padding: 0.5rem 0.75rem !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle light/dark theme">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+</button>
+
+<nav class="toc" aria-label="Page sections">
+ <button class="toc-dot" data-target="hero" title="Overview"></button>
+ <button class="toc-dot" data-target="problem" title="Problem"></button>
+ <button class="toc-dot" data-target="innovation" title="Innovation"></button>
+ <button class="toc-dot" data-target="architecture" title="Architecture"></button>
+ <button class="toc-dot" data-target="pipeline" title="Pipeline"></button>
+ <button class="toc-dot" data-target="models" title="Models"></button>
+ <button class="toc-dot" data-target="techstack" title="Tech Stack"></button>
+ <button class="toc-dot" data-target="workflow" title="Workflow"></button>
+ <button class="toc-dot" data-target="mitre" title="MITRE"></button>
+ <button class="toc-dot" data-target="benchmarks" title="Benchmarks"></button>
+ <button class="toc-dot" data-target="datasets" title="Datasets"></button>
+ <button class="toc-dot" data-target="deploy" title="Deployment"></button>
+ <button class="toc-dot" data-target="api" title="API"></button>
+ <button class="toc-dot" data-target="closing" title="Closing"></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero section" id="hero">
+ <div class="container">
+ <div class="hero-eyebrow">Smart India Hackathon 2026 &mdash; Problem SIH26153</div>
+ <h1>NetSentinel <em>AI</em></h1>
+ <p class="hero-subtitle">AI-based Network Attack Forecasting from Network Traffic Data using World Models. Don't just detect intrusions &mdash; forecast attacker progression through the kill chain before breach execution.</p>
+ <div class="hero-meta">
+ <span class="hero-badge accent"><span class="dot"></span>NTRO &middot; Cybersecurity</span>
+ <span class="hero-badge"><span class="dot"></span>World Models &middot; PyTorch</span>
+ <span class="hero-badge"><span class="dot"></span>Air-Gapped Ready</span>
+ <span class="hero-badge"><span class="dot"></span>MITRE ATT&amp;CK</span>
+ </div>
+ </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section" id="problem">
+ <div class="container">
+ <div class="section-label">The Problem</div>
+ <h2 class="section-title">Traditional IDS sees only<br>the <em>present</em>. We see the <em>future</em>.</h2>
+ <p style="color:var(--ink-secondary);max-width:700px;font-size:var(--text-lg);font-weight:300;">
+ Traditional ML classifiers treat each network flow in isolation and map it to a flat benign/malicious label. This discards the temporal, causal, and graph topology of real-world multi-stage cyber attacks.
+ </p>
+ <div class="problem-grid">
+ <div class="problem-card">
+ <svg class="card-icon" width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="6" stroke="var(--accent)" stroke-width="2"/><path d="M10 16h4l2-6 4 12 2-6h4" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <h3>Reactive, Not Predictive</h3>
+ <p>Conventional IDS alerts only after an attack succeeds. By then, damage is done. NetSentinel forecasts 5 steps ahead.</p>
+ </div>
+ <div class="problem-card">
+ <svg class="card-icon" width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="var(--accent)" stroke-width="2"/><circle cx="16" cy="16" r="4" fill="var(--accent)" opacity="0.3"/><line x1="16" y1="4" x2="16" y2="10" stroke="var(--accent)" stroke-width="2"/><line x1="16" y1="22" x2="16" y2="28" stroke="var(--accent)" stroke-width="2"/><line x1="4" y1="16" x2="10" y2="16" stroke="var(--accent)" stroke-width="2"/><line x1="22" y1="16" x2="28" y2="16" stroke="var(--accent)" stroke-width="2"/></svg>
+ <h3>Flow Isolation Blindspot</h3>
+ <p>Classifiers see individual flows, missing the rhythmic SYN patterns, beaconing intervals, and lateral movement sequences.</p>
+ </div>
+ <div class="problem-card">
+ <svg class="card-icon" width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 4L28 10v12L16 28 4 22V10L16 4z" stroke="var(--accent)" stroke-width="2" fill="none"/><path d="M16 4v24M4 10l24 12M28 10L4 22" stroke="var(--accent)" stroke-width="1.5" opacity="0.5"/></svg>
+ <h3>High False Positive Rate</h3>
+ <p>Static models flag 14.2% false positives, flooding SOC analysts. NetSentinel's world model cuts this to under 4%.</p>
+ </div>
+ <div class="problem-card">
+ <svg class="card-icon" width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="8" cy="8" r="3" fill="var(--accent)" opacity="0.4"/><circle cx="24" cy="8" r="3" fill="var(--accent)" opacity="0.4"/><circle cx="16" cy="24" r="3" fill="var(--accent)" opacity="0.4"/><line x1="10" y1="9" x2="14" y2="22" stroke="var(--accent)" stroke-width="1.5"/><line x1="22" y1="9" x2="18" y2="22" stroke="var(--accent)" stroke-width="1.5"/><line x1="11" y1="8" x2="21" y2="8" stroke="var(--accent)" stroke-width="1.5"/></svg>
+ <h3>No Topology Awareness</h3>
+ <p>Traditional ML ignores network graph structure. NetSentinel's GNN preserves host-to-host causal links for lateral movement detection.</p>
+ </div>
+ <div class="problem-card">
+ <svg class="card-icon" width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="24" rx="4" stroke="var(--accent)" stroke-width="2"/><rect x="12" y="12" width="8" height="8" rx="2" fill="var(--accent)" opacity="0.3" stroke="var(--accent)" stroke-width="1.5"/><line x1="12" y1="16" x2="4" y2="16" stroke="var(--accent)" stroke-width="1.5"/><line x1="20" y1="16" x2="28" y2="16" stroke="var(--accent)" stroke-width="1.5"/><line x1="16" y1="12" x2="16" y2="4" stroke="var(--accent)" stroke-width="1.5"/><line x1="16" y1="20" x2="16" y2="28" stroke="var(--accent)" stroke-width="1.5"/></svg>
+ <h3>Air-Gapped Sovereign Need</h3>
+ <p>NTRO/CII environments require 100% offline execution. No cloud APIs, no third-party telemetry dependencies.</p>
+ </div>
+ <div class="problem-card">
+ <svg class="card-icon" width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="var(--accent)" stroke-width="2"/><path d="M16 8v8l5 3" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="2" fill="var(--accent)"/></svg>
+ <h3>Black-Box Predictions</h3>
+ <p>Deep learning models lack explainability. NetSentinel couples every forecast with SHAP attribution and attention matrices.</p>
+ </div>
+ </div>
+ </div>
+</section>
+
+<!-- INNOVATION STRIP -->
+<section class="innovation-strip" id="innovation">
+ <div class="innovation-inner">
+ <div class="innovation-item"><div class="innovation-value">5</div><div class="innovation-label">K-Step Forecast Horizon</div></div>
+ <div class="innovation-item"><div class="innovation-value">0.94</div><div class="innovation-label">F1-Score (vs 0.82 baseline)</div></div>
+ <div class="innovation-item"><div class="innovation-value">3.8%</div><div class="innovation-label">False Positive Rate</div></div>
+ <div class="innovation-item"><div class="innovation-value">14</div><div class="innovation-label">MITRE ATT&amp;CK Tactics</div></div>
+ <div class="innovation-item"><div class="innovation-value">46</div><div class="innovation-label">Flow Features Extracted</div></div>
+ <div class="innovation-item"><div class="innovation-value">32D</div><div class="innovation-label">State Vector Embedding</div></div>
+ </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section class="section" id="architecture">
+ <div class="container">
+ <div class="section-label">System Architecture</div>
+ <h2 class="section-title">Five-layer architecture,<br><em>zero external dependencies</em>.</h2>
+ <p style="color:var(--ink-secondary);max-width:700px;font-size:var(--text-lg);font-weight:300;">
+ Modular microservices architecture built for sovereign deployment. Each layer communicates via well-defined contracts.
+ </p>
+ <div class="arch-canvas">
+ <svg viewBox="0 0 1100 700" class="arch-svg" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <filter id="shadow"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#00000010"/></filter>
+ <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1">
+ <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.15"/><stop offset="100%" stop-color="var(--accent)" stop-opacity="0.05"/>
+ </linearGradient>
+ <marker id="ah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="var(--ink-faint)"/></marker>
+ <marker id="ah-accent" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="var(--accent)"/></marker>
+ <!-- Network packet icon -->
+ <g id="icon-packet">
+ <rect x="-8" y="-5" width="16" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <line x1="-3" y1="-5" x2="-3" y2="5" stroke="currentColor" stroke-width="1"/><line x1="3" y1="-5" x2="3" y2="5" stroke="currentColor" stroke-width="1"/>
+ </g>
+ <!-- Feature icon -->
+ <g id="icon-feature">
+ <circle cx="0" cy="0" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M-2 -1 L1 -1 L2 3 L-1 2 Z" fill="currentColor" opacity="0.4"/>
+ </g>
+ <!-- Model icon -->
+ <g id="icon-model">
+ <rect x="-7" y="-5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <circle cx="0" cy="0" r="2" fill="currentColor" opacity="0.5"/>
+ <line x1="-7" y1="-2" x2="7" y2="-2" stroke="currentColor" stroke-width="0.75" opacity="0.5"/>
+ </g>
+ <!-- Forecast icon -->
+ <g id="icon-forecast">
+ <path d="M-5 -4 L-5 4 L5 4 L5 -4 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <polyline points="-3,2 -1,-2 1,3 3,-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+ </g>
+ <!-- Infra icon -->
+ <g id="icon-infra">
+ <rect x="-6" y="-5" width="12" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <line x1="-6" y1="-1" x2="6" y2="-1" stroke="currentColor" stroke-width="1"/>
+ <circle cx="0" cy="2.5" r="1.5" fill="currentColor" opacity="0.5"/>
+ </g>
+ </defs>
+
+ <!-- Layer backgrounds with subtle gradient -->
+ <rect x="25" y="40" width="1050" height="100" rx="8" fill="var(--surface-sunken)" opacity="0.5"/>
+ <rect x="25" y="165" width="1050" height="160" rx="8" fill="url(#accentGrad)"/>
+ <rect x="25" y="350" width="1050" height="140" rx="8" fill="var(--surface-sunken)" opacity="0.5"/>
+ <rect x="25" y="515" width="1050" height="80" rx="8" fill="var(--surface-sunken)" opacity="0.5"/>
+ <rect x="25" y="620" width="1050" height="32" rx="6" fill="var(--accent)" opacity="0.1"/>
+
+ <!-- Layer labels -->
+ <text x="38" y="30" font-family="var(--font-mono)" font-size="11" fill="var(--ink-tertiary)" font-weight="600" letter-spacing="2">INGEST LAYER</text>
+ <text x="38" y="155" font-family="var(--font-mono)" font-size="11" fill="var(--ink-tertiary)" font-weight="600" letter-spacing="2">WORLD MODEL LAYER</text>
+ <text x="38" y="340" font-family="var(--font-mono)" font-size="11" fill="var(--ink-tertiary)" font-weight="600" letter-spacing="2">PREDICTION & OUTPUT LAYER</text>
+ <text x="38" y="508" font-family="var(--font-mono)" font-size="11" fill="var(--ink-tertiary)" font-weight="600" letter-spacing="2">INFRASTRUCTURE LAYER</text>
+ <text x="38" y="615" font-family="var(--font-mono)" font-size="11" fill="var(--accent)" font-weight="600" letter-spacing="2">PRESENTATION</text>
+
+ <!-- ===================== INGEST LAYER (enhanced) ===================== -->
+ <!-- PCAP -->
+ <g transform="translate(40, 55)">
+ <rect width="140" height="76" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1" filter="url(#shadow)"/>
+ <use href="#icon-packet" x="20" y="24" width="20" height="20" color="var(--accent)"/>
+ <text x="48" y="28" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--ink-primary)">PCAP Upload</text>
+ <text x="48" y="44" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">offline capture</text>
+ <text x="48" y="56" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">.pcap / .pcapng</text>
+ <!-- mini flow dots -->
+ <circle cx="16" cy="60" r="2" fill="var(--accent)" opacity="0.6"/><circle cx="24" cy="60" r="2" fill="var(--accent)" opacity="0.4"/><circle cx="32" cy="60" r="2" fill="var(--accent)" opacity="0.2"/>
+ </g>
+
+ <!-- CSV -->
+ <g transform="translate(200, 55)">
+ <rect width="140" height="76" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1" filter="url(#shadow)"/>
+ <use href="#icon-feature" x="20" y="24" width="20" height="20" color="var(--accent)"/>
+ <text x="48" y="28" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--ink-primary)">CSV Import</text>
+ <text x="48" y="44" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">batch flow data</text>
+ <text x="48" y="56" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">CICFlowMeter</text>
+ <circle cx="16" cy="60" r="2" fill="var(--accent)" opacity="0.6"/><circle cx="24" cy="60" r="2" fill="var(--accent)" opacity="0.4"/><circle cx="32" cy="60" r="2" fill="var(--accent)" opacity="0.2"/>
+ </g>
+
+ <!-- Zeek -->
+ <g transform="translate(360, 55)">
+ <rect width="140" height="76" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1" filter="url(#shadow)"/>
+ <use href="#icon-packet" x="20" y="24" width="20" height="20" color="var(--accent)"/>
+ <text x="48" y="28" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--ink-primary)">Live Zeek</text>
+ <text x="48" y="44" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">real-time stream</text>
+ <text x="48" y="56" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">NetFlow / IPFIX</text>
+ <circle cx="16" cy="60" r="2" fill="var(--accent)" opacity="0.6"/><circle cx="24" cy="60" r="2" fill="var(--accent)" opacity="0.4"/><circle cx="32" cy="60" r="2" fill="var(--accent)" opacity="0.2"/>
+ </g>
+
+ <!-- Animated flow lines from sources -->
+ <line x1="180" y1="93" x2="520" y2="93" stroke="var(--ink-faint)" stroke-width="1.5" marker-end="url(#ah)"/>
+ <line x1="340" y1="93" x2="520" y2="93" stroke="var(--ink-faint)" stroke-width="1.5" marker-end="url(#ah)"/>
+ <line x1="500" y1="93" x2="520" y2="93" stroke="var(--ink-faint)" stroke-width="1.5" marker-end="url(#ah)"/>
+
+ <!-- Feature Extractor (hero of ingest layer) -->
+ <g transform="translate(530, 55)">
+ <rect width="200" height="76" rx="8" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5" filter="url(#shadow)"/>
+ <text x="100" y="28" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--ink-on-accent)">Feature Extractor</text>
+ <text x="100" y="46" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--ink-on-accent)" opacity="0.9">46 features → 32D vector</text>
+ <text x="100" y="60" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--ink-on-accent)" opacity="0.9">Sₜ (32D) + Gₜ (graph)</text>
+ <!-- flowing data particles -->
+ <circle cx="20" cy="67" r="2" fill="var(--ink-on-accent)" opacity="0.7"><animate attributeName="cx" values="20;180;20" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0.2;0.7" dur="3s" repeatCount="indefinite"/></circle>
+ <circle cx="40" cy="67" r="1.5" fill="var(--ink-on-accent)" opacity="0.5"><animate attributeName="cx" values="40;160;40" dur="2.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.5;0.1;0.5" dur="2.5s" repeatCount="indefinite"/></circle>
+ </g>
+
+ <!-- Animated arrow down -->
+ <line x1="630" y1="131" x2="630" y2="175" stroke="var(--accent)" stroke-width="2" marker-end="url(#ah-accent)">
+ <animate attributeName="stroke-dasharray" values="0,100;100,0" dur="2s" repeatCount="indefinite"/>
+ </line>
+
+ <!-- ===================== WORLD MODEL LAYER (enhanced) ===================== -->
+ <!-- LSTM -->
+ <g transform="translate(40, 185)">
+ <rect width="175" height="115" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1" filter="url(#shadow)"/>
+ <rect x="0" y="0" width="175" height="28" rx="8" fill="var(--surface-sunken)" opacity="0.7"/>
+ <rect x="0" y="12" width="175" height="16" fill="var(--surface-sunken)" opacity="0.7"/>
+ <use href="#icon-model" x="16" y="40" width="22" height="22" color="var(--accent)"/>
+ <text x="48" y="52" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--ink-primary)">LSTM Dynamics</text>
+ <text x="16" y="76" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">32 → 128 → 32</text>
+ <text x="16" y="90" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">2-layer Seq2Seq</text>
+ <text x="16" y="104" font-family="var(--font-mono)" font-size="9" fill="var(--accent)" font-weight="500">weight: 0.35</text>
+ </g>
+
+ <!-- Transformer -->
+ <g transform="translate(235, 185)">
+ <rect width="175" height="115" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1" filter="url(#shadow)"/>
+ <rect x="0" y="0" width="175" height="28" rx="8" fill="var(--surface-sunken)" opacity="0.7"/>
+ <rect x="0" y="12" width="175" height="16" fill="var(--surface-sunken)" opacity="0.7"/>
+ <use href="#icon-forecast" x="16" y="40" width="22" height="22" color="var(--accent)"/>
+ <text x="48" y="52" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--ink-primary)">Transformer</text>
+ <text x="16" y="76" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">256-dim, 8-head attn</text>
+ <text x="16" y="90" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">6-layer encoder</text>
+ <text x="16" y="104" font-family="var(--font-mono)" font-size="9" fill="var(--accent)" font-weight="500">weight: 0.35</text>
+ </g>
+
+ <!-- GNN -->
+ <g transform="translate(430, 185)">
+ <rect width="175" height="115" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1" filter="url(#shadow)"/>
+ <rect x="0" y="0" width="175" height="28" rx="8" fill="var(--surface-sunken)" opacity="0.7"/>
+ <rect x="0" y="12" width="175" height="16" fill="var(--surface-sunken)" opacity="0.7"/>
+ <use href="#icon-model" x="16" y="40" width="22" height="22" color="var(--accent)"/>
+ <text x="48" y="52" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--ink-primary)">GNN / TGAT</text>
+ <text x="16" y="76" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">GATConv + LSTM</text>
+ <text x="16" y="90" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">bipartite host-flow</text>
+ <text x="16" y="104" font-family="var(--font-mono)" font-size="9" fill="var(--accent)" font-weight="500">weight: 0.30</text>
+ </g>
+
+ <!-- Ensemble combiner -->
+ <g transform="translate(730, 210)">
+ <rect width="110" height="64" rx="8" fill="var(--surface-raised)" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4,2" filter="url(#shadow)"/>
+ <text x="55" y="26" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--accent)">Ensemble</text>
+ <text x="55" y="44" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">weighted fusion</text>
+ <text x="55" y="56" text-anchor="middle" font-family="var(--font-mono)" font-size="8" fill="var(--ink-tertiary)" opacity="0.7">0.35/0.35/0.30</text>
+ </g>
+
+ <!-- Arrows into ensemble -->
+ <line x1="215" y1="242" x2="730" y2="242" stroke="var(--ink-faint)" stroke-width="1" marker-end="url(#ah)"/>
+ <line x1="410" y1="242" x2="730" y2="242" stroke="var(--ink-faint)" stroke-width="1" marker-end="url(#ah)"/>
+ <line x1="605" y1="242" x2="730" y2="242" stroke="var(--ink-faint)" stroke-width="1" marker-end="url(#ah)"/>
+
+ <!-- K-Step Rollout -->
+ <g transform="translate(870, 185)">
+ <rect width="175" height="115" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5" filter="url(#shadow)"/>
+ <rect x="0" y="0" width="175" height="28" rx="8" fill="var(--accent)" opacity="0.1"/>
+ <rect x="0" y="12" width="175" height="16" fill="var(--accent)" opacity="0.1"/>
+ <use href="#icon-forecast" x="16" y="40" width="22" height="22" color="var(--accent)"/>
+ <text x="48" y="52" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--accent)">K-Step Rollout</text>
+ <text x="16" y="76" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">P(Sₜ₊₁ | Sₜ)</text>
+ <text x="16" y="90" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">K = 5 steps</text>
+ <text x="16" y="104" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">confidence decay 0.9</text>
+ </g>
+ <line x1="840" y1="242" x2="870" y2="242" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah-accent)"/>
+
+ <!-- Arrow to prediction -->
+ <line x1="957" y1="300" x2="957" y2="365" stroke="var(--accent)" stroke-width="2" marker-end="url(#ah-accent)"/>
+
+ <!-- ===================== PREDICTION & OUTPUT LAYER ===================== -->
+ <!-- MITRE Mapper -->
+ <g transform="translate(40, 368)">
+ <rect width="175" height="105" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1" filter="url(#shadow)"/>
+ <use href="#icon-feature" x="16" y="18" width="22" height="22" color="var(--accent)"/>
+ <text x="48" y="32" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--ink-primary)">MITRE Mapper</text>
+ <text x="16" y="58" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">14 tactics mapped</text>
+ <text x="16" y="72" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">TA0001 – TA0040</text>
+ <text x="16" y="86" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">rule + phase classify</text>
+ </g>
+
+ <!-- SHAP Explainer -->
+ <g transform="translate(235, 368)">
+ <rect width="175" height="105" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1" filter="url(#shadow)"/>
+ <use href="#icon-feature" x="16" y="18" width="22" height="22" color="var(--accent)"/>
+ <text x="48" y="32" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--ink-primary)">SHAP Explainer</text>
+ <text x="16" y="58" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">DeepExplainer</text>
+ <text x="16" y="72" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">top-K features</text>
+ <text x="16" y="86" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">Captum attention</text>
+ </g>
+
+ <!-- Risk Scorer -->
+ <g transform="translate(430, 368)">
+ <rect width="175" height="105" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1" filter="url(#shadow)"/>
+ <use href="#icon-forecast" x="16" y="18" width="22" height="22" color="var(--accent)"/>
+ <text x="48" y="32" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--ink-primary)">Risk Scorer</text>
+ <text x="16" y="58" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">P > 0.70 CRITICAL</text>
+ <text x="16" y="72" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">P 0.40–0.70 WARN</text>
+ <text x="16" y="86" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">P < 0.40 NORMAL</text>
+ </g>
+
+ <!-- SDN Controller -->
+ <g transform="translate(625, 368)">
+ <rect width="175" height="105" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1" filter="url(#shadow)"/>
+ <use href="#icon-infra" x="16" y="18" width="22" height="22" color="var(--accent)"/>
+ <text x="48" y="32" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--ink-primary)">SDN Controller</text>
+ <text x="16" y="58" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">auto quarantine</text>
+ <text x="16" y="72" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">firewall rules</text>
+ <text x="16" y="86" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">ACL deployment</text>
+ </g>
+
+ <!-- Alert Dispatcher -->
+ <g transform="translate(820, 368)">
+ <rect width="175" height="105" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1" filter="url(#shadow)"/>
+ <use href="#icon-packet" x="16" y="18" width="22" height="22" color="var(--accent)"/>
+ <text x="48" y="32" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--ink-primary)">Alert Dispatcher</text>
+ <text x="16" y="58" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">real-time push</text>
+ <text x="16" y="72" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">MITRE technique ID</text>
+ <text x="16" y="86" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">severity badge</text>
+ </g>
+
+ <!-- ===================== INFRASTRUCTURE LAYER ===================== -->
+ <!-- FastAPI -->
+ <g transform="translate(40, 523)">
+ <rect width="220" height="56" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1" filter="url(#shadow)"/>
+ <use href="#icon-infra" x="16" y="17" width="22" height="22" color="var(--accent)"/>
+ <text x="48" y="30" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--ink-primary)">FastAPI Gateway</text>
+ <text x="48" y="46" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">:8000 · REST + SSE</text>
+ </g>
+
+ <!-- Celery + Redis -->
+ <g transform="translate(280, 523)">
+ <rect width="220" height="56" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1" filter="url(#shadow)"/>
+ <use href="#icon-infra" x="16" y="17" width="22" height="22" color="var(--accent)"/>
+ <text x="48" y="30" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--ink-primary)">Celery + Redis</text>
+ <text x="48" y="46" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">:6379 · async queue</text>
+ </g>
+
+ <!-- PostgreSQL + TimescaleDB -->
+ <g transform="translate(520, 523)">
+ <rect width="260" height="56" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1" filter="url(#shadow)"/>
+ <use href="#icon-infra" x="16" y="17" width="22" height="22" color="var(--accent)"/>
+ <text x="48" y="30" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--ink-primary)">PostgreSQL + TimescaleDB</text>
+ <text x="48" y="46" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">:5432 · hypertables · continuous aggregates</text>
+ </g>
+
+ <!-- Next.js Frontend -->
+ <g transform="translate(800, 523)">
+ <rect width="220" height="56" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1" filter="url(#shadow)"/>
+ <use href="#icon-packet" x="16" y="17" width="22" height="22" color="var(--accent)"/>
+ <text x="48" y="30" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--ink-primary)">Next.js Frontend</text>
+ <text x="48" y="46" font-family="var(--font-mono)" font-size="9" fill="var(--ink-tertiary)">:3000 · SOC dashboard</text>
+ </g>
+
+ <!-- Bottom banner -->
+ <g transform="translate(350, 625)">
+ <rect width="400" height="22" rx="4" fill="var(--accent)"/>
+ <text x="200" y="15" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="600" fill="var(--ink-on-accent)">Docker Compose · Air-Gapped · Sovereign Deployment</text>
+ </g>
+ </svg>
+ </div>
+ </div>
+</section>
+
+<!-- PIPELINE -->
+<section class="section" id="pipeline">
+ <div class="container">
+ <div class="section-label">Operational Pipeline</div>
+ <h2 class="section-title">Five phases from raw packets<br>to <em>actionable intelligence</em>.</h2>
+ <div class="pipeline">
+ <div class="pipeline-step">
+ <div class="step-number">01</div>
+ <div class="step-content">
+ <h3>Ingestion &amp; Feature Engineering</h3>
+ <p>Raw PCAP/CSV/Zeek streams enter the system. Zeek/CICFlowMeter/Scapy extract 46 features across 4 categories. A 32-dimensional state vector Sₜ is constructed with Min-Max normalization, and a bipartite host-flow graph Gₜ is built for the GNN branch.</p>
+ <div class="step-tags">
+ <span class="step-tag">PCAP</span><span class="step-tag">Zeek</span><span class="step-tag">CICFlowMeter</span><span class="step-tag">Scapy</span><span class="step-tag">46 features</span><span class="step-tag">32D embedding</span>
+ </div>
+ </div>
+ </div>
+ <div class="pipeline-step">
+ <div class="step-number">02</div>
+ <div class="step-content">
+ <h3>World Model Simulation</h3>
+ <p>The ensemble of LSTM, Transformer, and GNN models processes Sₜ and Gₜ. Each model performs K=5 forward rollouts via autoregressive simulation, computing probability distributions over future states. Confidence decays exponentially by 0.9 per step.</p>
+ <div class="step-tags">
+ <span class="step-tag">LSTM</span><span class="step-tag">Transformer 256D</span><span class="step-tag">GNN/TGAT</span><span class="step-tag">K=5 rollout</span><span class="step-tag">ensemble fusion</span>
+ </div>
+ </div>
+ </div>
+ <div class="pipeline-step">
+ <div class="step-number">03</div>
+ <div class="step-content">
+ <h3>MITRE Mapping &amp; Attribution</h3>
+ <p>Forecasted states are mapped across all 14 MITRE ATT&amp;CK Enterprise Tactics (TA0001 through TA0040). A rule-based technique detector identifies specific techniques with confidence scores. DeepPhase classifier enforces tactic dependency constraints.</p>
+ <div class="step-tags">
+ <span class="step-tag">14 Tactics</span><span class="step-tag">TA0001-TA0040</span><span class="step-tag">DeepPhase</span><span class="step-tag">technique rules</span>
+ </div>
+ </div>
+ </div>
+ <div class="pipeline-step">
+ <div class="step-number">04</div>
+ <div class="step-content">
+ <h3>Triage &amp; Automated Response</h3>
+ <p>A risk scoring engine classifies each forecast: P &gt; 0.70 triggers CRITICAL alerts with instant SDN quarantine rule deployment. SHAP DeepExplainer identifies the top-K contributing features for each alert.</p>
+ <div class="step-tags">
+ <span class="step-tag">risk scoring</span><span class="step-tag">SDN quarantine</span><span class="step-tag">firewall rules</span><span class="step-tag">SHAP</span><span class="step-tag">Captum</span>
+ </div>
+ </div>
+ </div>
+ <div class="pipeline-step">
+ <div class="step-number">05</div>
+ <div class="step-content">
+ <h3>Visualization &amp; Alerting</h3>
+ <p>The Next.js SOC Command Center presents real-time threat gauges, interactive network topology maps, probability timelines with K-step forecast overlays, SHAP feature attribution charts, and MITRE ATT&amp;CK tactic coverage heatmaps.</p>
+ <div class="step-tags">
+ <span class="step-tag">Next.js</span><span class="step-tag">Plotly</span><span class="step-tag">vis.js</span><span class="step-tag">Streamlit</span><span class="step-tag">4 pages / 8 viz</span>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+</section>
+
+<!-- MODELS -->
+<section class="section" id="models">
+ <div class="container">
+ <div class="section-label">Model Ensemble</div>
+ <h2 class="section-title">Three dynamics models,<br><em>one unified forecast</em>.</h2>
+ <p style="color:var(--ink-secondary);max-width:700px;font-size:var(--text-lg);font-weight:300;">
+ Each model contributes unique temporal and topological capabilities. The weighted ensemble combines their strengths.
+ </p>
+ <div class="model-grid">
+ <div class="model-card">
+ <div class="model-card-header">
+ <div class="model-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg></div>
+ <div><h3>LSTM Dynamics</h3><span class="model-type">32 → 128 → 32 · 2-layer</span></div>
+ </div>
+ <div class="model-specs">
+ <div class="model-spec"><span class="spec-label">Architecture</span><span class="spec-value">2-layer Seq2Seq</span></div>
+ <div class="model-spec"><span class="spec-label">Hidden Units</span><span class="spec-value">128</span></div>
+ <div class="model-spec"><span class="spec-label">Dropout</span><span class="spec-value">0.30</span></div>
+ <div class="model-spec"><span class="spec-label">Ensemble Weight</span><span class="spec-value">0.35</span></div>
+ </div>
+ <div class="model-role">Excels at capturing rhythmic traffic patterns — periodic beaconing, C2 callbacks. Efficient CPU inference for edge deployment.</div>
+ </div>
+ <div class="model-card">
+ <div class="model-card-header">
+ <div class="model-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="3" x2="12" y2="9"/><line x1="12" y1="15" x2="12" y2="21"/></svg></div>
+ <div><h3>Temporal Transformer</h3><span class="model-type">256-dim · 8-head · 6-layer</span></div>
+ </div>
+ <div class="model-specs">
+ <div class="model-spec"><span class="spec-label">Architecture</span><span class="spec-value">Encoder-only</span></div>
+ <div class="model-spec"><span class="spec-label">Attention Heads</span><span class="spec-value">8</span></div>
+ <div class="model-spec"><span class="spec-label">Feed-Forward</span><span class="spec-value">1024</span></div>
+ <div class="model-spec"><span class="spec-label">Ensemble Weight</span><span class="spec-value">0.35</span></div>
+ </div>
+ <div class="model-role">Captures long-range dependencies across extended temporal windows. Parallelizable attention for GPU acceleration.</div>
+ </div>
+ <div class="model-card">
+ <div class="model-card-header">
+ <div class="model-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><line x1="7.5" y1="7.5" x2="10.5" y2="16.5"/><line x1="16.5" y1="7.5" x2="13.5" y2="16.5"/></svg></div>
+ <div><h3>GNN / TGAT</h3><span class="model-type">GATConv + LSTM · bipartite</span></div>
+ </div>
+ <div class="model-specs">
+ <div class="model-spec"><span class="spec-label">Graph Type</span><span class="spec-value">Bipartite host-flow</span></div>
+ <div class="model-spec"><span class="spec-label">Node Features</span><span class="spec-value">32-dim</span></div>
+ <div class="model-spec"><span class="spec-label">Edge Features</span><span class="spec-value">8-dim</span></div>
+ <div class="model-spec"><span class="spec-label">Ensemble Weight</span><span class="spec-value">0.30</span></div>
+ </div>
+ <div class="model-role">Preserves network topology and host-to-host communication structure. Detects lateral movement through graph attention weight analysis.</div>
+ </div>
+ </div>
+ </div>
+</section>
+
+<!-- TECH STACK -->
+<section class="section" id="techstack">
+ <div class="container">
+ <div class="section-label">Technology Stack</div>
+ <h2 class="section-title">Production-grade stack,<br><em>fully reproducible</em>.</h2>
+ <div class="tech-table-wrap">
+ <table class="tech-table">
+ <thead><tr><th>Layer</th><th>Technology</th><th>Version</th><th>Purpose</th></tr></thead>
+ <tbody>
+ <tr><td class="tech-name">Deep Learning</td><td><span class="tech-name">PyTorch + PyTorch Geometric</span></td><td><span class="tech-version">2.x</span></td><td>TGAT graph dynamics, EvolveGCN forward simulator</td></tr>
+ <tr><td class="tech-name">Feature Extraction</td><td><span class="tech-name">Zeek + CICFlowMeter + Scapy</span></td><td><span class="tech-version">Latest</span></td><td>46 flow &amp; packet-level statistical features</td></tr>
+ <tr><td class="tech-name">Explainability</td><td><span class="tech-name">SHAP + Captum</span></td><td><span class="tech-version">Latest</span></td><td>Feature attribution &amp; attention visualization</td></tr>
+ <tr><td class="tech-name">API Gateway</td><td><span class="tech-name">FastAPI + Uvicorn</span></td><td><span class="tech-version">0.110+</span></td><td>REST API, async file upload, SSE streaming</td></tr>
+ <tr><td class="tech-name">Task Queue</td><td><span class="tech-name">Celery + Redis</span></td><td><span class="tech-version">7.x / 5.x</span></td><td>Asynchronous PCAP batch processing</td></tr>
+ <tr><td class="tech-name">Database</td><td><span class="tech-name">PostgreSQL + TimescaleDB</span></td><td><span class="tech-version">16 / 2.x</span></td><td>Scalable hypertables for flow records &amp; forecasts</td></tr>
+ <tr><td class="tech-name">SOC Dashboard</td><td><span class="tech-name">Streamlit + Plotly + vis.js</span></td><td><span class="tech-version">Latest</span></td><td>Real-time threat gauge, topology map, curves</td></tr>
+ <tr><td class="tech-name">Frontend</td><td><span class="tech-name">Next.js + React + Tailwind</span></td><td><span class="tech-version">14+</span></td><td>Modern SOC command center interface</td></tr>
+ <tr><td class="tech-name">Containerization</td><td><span class="tech-name">Docker + Docker Compose</span></td><td><span class="tech-version">24+</span></td><td>Fully reproducible offline environment</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+</section>
+
+<!-- WORKFLOW -->
+<section class="section" id="workflow">
+ <div class="container">
+ <div class="section-label">Attack Forecasting Workflow</div>
+ <h2 class="section-title">From raw capture to<br><em>quarantine decision</em>.</h2>
+ <div class="sequence-flow">
+ <div class="sequence-step">
+ <div class="seq-num">01</div>
+ <div class="seq-content">
+ <h4>File Upload &amp; Validation</h4>
+ <p>SOC analyst uploads PCAP/CSV via the web interface or API. File extension and size validated (max 500MB). A UUID session_id is minted and persisted to PostgreSQL.</p>
+ </div>
+ <div class="seq-code">POST /api/v1/analyze</div>
+ </div>
+ <div class="sequence-step">
+ <div class="seq-num">02</div>
+ <div class="seq-content">
+ <h4>Celery Task Queue</h4>
+ <p>Analysis task dispatched to Celery worker via Redis broker. Worker spins up with GPU support. Progress tracked in Redis with real-time status polling.</p>
+ </div>
+ <div class="seq-code">analyze_traffic_task.delay()</div>
+ </div>
+ <div class="sequence-step">
+ <div class="seq-num">03</div>
+ <div class="seq-content">
+ <h4>Feature Extraction</h4>
+ <p>PCAP parsed with Scapy. CICFlowMeter-style 46 features extracted per 60-second sliding window. Normalized to 32D state vector. Bipartite host-flow graph constructed for GNN branch.</p>
+ </div>
+ <div class="seq-code">FeatureExtractor.extract()</div>
+ </div>
+ <div class="sequence-step">
+ <div class="seq-num">04</div>
+ <div class="seq-content">
+ <h4>World Model Inference</h4>
+ <p>LSTM, Transformer, and GNN each perform K=5 forward rollouts. Results fused via weighted ensemble (0.35/0.35/0.30). Each step produces a predicted state and infiltration probability with confidence decay.</p>
+ </div>
+ <div class="seq-code">AttackForecaster.forecast(K=5)</div>
+ </div>
+ <div class="sequence-step">
+ <div class="seq-num">05</div>
+ <div class="seq-content">
+ <h4>MITRE Stage Classification</h4>
+ <p>Forecasted states mapped to MITRE ATT&amp;CK tactics. Rule-based technique detector identifies specific techniques (T1595 scanning, T1021 RDP, T1071 C2 beaconing). DeepPhase classifier validates tactic progression order.</p>
+ </div>
+ <div class="seq-code">MITREStageMapper.map_stage()</div>
+ </div>
+ <div class="sequence-step">
+ <div class="seq-num">06</div>
+ <div class="seq-content">
+ <h4>Explainability &amp; SHAP</h4>
+ <p>SHAP DeepExplainer computes per-feature contribution for each forecast step. Captum attention matrices reveal which past time steps drove each prediction. Top-K features stored with each prediction record.</p>
+ </div>
+ <div class="seq-code">shap.DeepExplainer</div>
+ </div>
+ <div class="sequence-step">
+ <div class="seq-num">07</div>
+ <div class="seq-content">
+ <h4>Risk Triage &amp; Response</h4>
+ <p>Final probability evaluated against thresholds. P &gt; 0.70 triggers CRITICAL alert with SDN quarantine rule. Affected hosts identified. Alert dispatched to SOC dashboard with full MITRE context and feature attribution.</p>
+ </div>
+ <div class="seq-code">GET /api/v1/results/{id}</div>
+ </div>
+ </div>
+ </div>
+</section>
+
+<!-- MITRE -->
+<section class="section" id="mitre">
+ <div class="container">
+ <div class="section-label">MITRE ATT&amp;CK Coverage</div>
+ <h2 class="section-title">Full kill chain,<br><em>14 tactics</em> mapped.</h2>
+ <div class="mitre-grid">
+ <div class="mitre-card"><div class="mitre-severity low"></div><div class="mitre-info"><div class="mitre-id">TA0043</div><div class="mitre-name">Reconnaissance</div><div class="mitre-detect">Port scan detection, SYN flood anomaly scoring</div></div></div>
+ <div class="mitre-card"><div class="mitre-severity low"></div><div class="mitre-info"><div class="mitre-id">TA0042</div><div class="mitre-name">Resource Development</div><div class="mitre-detect">Infrastructure pattern recognition</div></div></div>
+ <div class="mitre-card"><div class="mitre-severity medium"></div><div class="mitre-info"><div class="mitre-id">TA0001</div><div class="mitre-name">Initial Access</div><div class="mitre-detect">Phishing URL patterns, exploit detection</div></div></div>
+ <div class="mitre-card"><div class="mitre-severity high"></div><div class="mitre-info"><div class="mitre-id">TA0002</div><div class="mitre-name">Execution</div><div class="mitre-detect">CLI spawning, script execution anomalies</div></div></div>
+ <div class="mitre-card"><div class="mitre-severity high"></div><div class="mitre-info"><div class="mitre-id">TA0003</div><div class="mitre-name">Persistence</div><div class="mitre-detect">Registry modifications, scheduled task detection</div></div></div>
+ <div class="mitre-card"><div class="mitre-severity high"></div><div class="mitre-info"><div class="mitre-id">TA0004</div><div class="mitre-name">Privilege Escalation</div><div class="mitre-detect">Sudo/SetUID abuse, token manipulation</div></div></div>
+ <div class="mitre-card"><div class="mitre-severity high"></div><div class="mitre-info"><div class="mitre-id">TA0005</div><div class="mitre-name">Defense Evasion</div><div class="mitre-detect">Obfuscation detection, masquerading</div></div></div>
+ <div class="mitre-card"><div class="mitre-severity high"></div><div class="mitre-info"><div class="mitre-id">TA0006</div><div class="mitre-name">Credential Access</div><div class="mitre-detect">LSASS dumps, NTDS access, keylogging</div></div></div>
+ <div class="mitre-card"><div class="mitre-severity critical"></div><div class="mitre-info"><div class="mitre-id">TA0007</div><div class="mitre-name">Discovery</div><div class="mitre-detect">Network share enumeration, system info gathering</div></div></div>
+ <div class="mitre-card"><div class="mitre-severity critical"></div><div class="mitre-info"><div class="mitre-id">TA0008</div><div class="mitre-name">Lateral Movement</div><div class="mitre-detect">RDP/SMB pivoting, Pass-the-Hash detection</div></div></div>
+ <div class="mitre-card"><div class="mitre-severity critical"></div><div class="mitre-info"><div class="mitre-id">TA0009</div><div class="mitre-name">Collection</div><div class="mitre-detect">Screen capture, data staging detection</div></div></div>
+ <div class="mitre-card"><div class="mitre-severity critical"></div><div class="mitre-info"><div class="mitre-id">TA0011</div><div class="mitre-name">Command &amp; Control</div><div class="mitre-detect">Beaconing traffic, C2 channel identification</div></div></div>
+ <div class="mitre-card"><div class="mitre-severity critical"></div><div class="mitre-info"><div class="mitre-id">TA0010</div><div class="mitre-name">Exfiltration</div><div class="mitre-detect">Unusual data transfer, DNS tunneling</div></div></div>
+ <div class="mitre-card"><div class="mitre-severity critical"></div><div class="mitre-info"><div class="mitre-id">TA0040</div><div class="mitre-name">Impact</div><div class="mitre-detect">Data destruction, ransomware, service interruption</div></div></div>
+ </div>
+ </div>
+</section>
+
+<!-- BENCHMARKS -->
+<section class="section" id="benchmarks">
+ <div class="container">
+ <div class="section-label">Performance</div>
+ <h2 class="section-title">Measurable improvement<br>over <em>every baseline</em>.</h2>
+ <div class="bench-grid">
+ <div class="bench-card">
+ <div class="bench-metric">0.94 <span class="unit">F1</span></div>
+ <div class="bench-label">F1-Score</div>
+ <div class="bench-bar-wrap"><div class="bench-bar baseline" style="width:82%"></div><div class="bench-bar netsentinel" style="width:94%"></div></div>
+ <div class="bench-legend"><span class="bl">LR: 0.82</span><span class="nl">NS: 0.94</span></div>
+ </div>
+ <div class="bench-card">
+ <div class="bench-metric">84<span class="unit">%</span></div>
+ <div class="bench-label">Attack Stage Accuracy</div>
+ <div class="bench-bar-wrap"><div class="bench-bar baseline" style="width:58%"></div><div class="bench-bar netsentinel" style="width:84%"></div></div>
+ <div class="bench-legend"><span class="bl">LR: 58%</span><span class="nl">NS: 84%</span></div>
+ </div>
+ <div class="bench-card">
+ <div class="bench-metric">3.8<span class="unit">%</span></div>
+ <div class="bench-label">False Positive Rate</div>
+ <div class="bench-bar-wrap"><div class="bench-bar baseline" style="width:42%"></div><div class="bench-bar netsentinel" style="width:11%"></div></div>
+ <div class="bench-legend"><span class="bl">LR: 14.2%</span><span class="nl">NS: 3.8%</span></div>
+ </div>
+ <div class="bench-card">
+ <div class="bench-metric">8.4<span class="unit">s</span></div>
+ <div class="bench-label">Inference Latency (10k flows)</div>
+ <div class="bench-bar-wrap"><div class="bench-bar baseline" style="width:85%"></div><div class="bench-bar netsentinel" style="width:28%"></div></div>
+ <div class="bench-legend"><span class="bl">LR: 45s</span><span class="nl">NS: 8.4s</span></div>
+ </div>
+ <div class="bench-card">
+ <div class="bench-metric">5<span class="unit">steps</span></div>
+ <div class="bench-label">Forecast Horizon</div>
+ <div class="bench-bar-wrap"><div class="bench-bar baseline" style="width:0%"></div><div class="bench-bar netsentinel" style="width:100%"></div></div>
+ <div class="bench-legend"><span class="bl">Reactive: 0</span><span class="nl">Predictive: K=5</span></div>
+ </div>
+ </div>
+ </div>
+</section>
+
+<!-- DATASETS -->
+<section class="section" id="datasets">
+ <div class="container">
+ <div class="section-label">Training Data</div>
+ <h2 class="section-title">Benchmarked on<br><em>five major datasets</em>.</h2>
+ <div class="dataset-table-wrap">
+ <table class="dataset-table">
+ <thead><tr><th>Dataset</th><th>Records</th><th>Attack Types</th><th>Benign Ratio</th><th>Purpose</th></tr></thead>
+ <tbody>
+ <tr><td class="dataset-name">CIC-IDS2017</td><td class="dataset-records">2.8M flows</td><td>14 types</td><td>80:20</td><td>Primary training</td></tr>
+ <tr><td class="dataset-name">UNSW-NB15</td><td class="dataset-records">2.5M flows</td><td>9 types</td><td>82:18</td><td>Validation &amp; testing</td></tr>
+ <tr><td class="dataset-name">CIC-IDS2018</td><td class="dataset-records">16.3M flows</td><td>16 types</td><td>75:25</td><td>Stress testing</td></tr>
+ <tr><td class="dataset-name">TON-IoT</td><td class="dataset-records">8.5M flows</td><td>9 types</td><td>70:30</td><td>IoT network evaluation</td></tr>
+ <tr><td class="dataset-name">Edge-IIoTset</td><td class="dataset-records">2.1M flows</td><td>14 types</td><td>78:22</td><td>Edge/IoT scenarios</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+</section>
+
+<!-- DEPLOYMENT -->
+<section class="section" id="deploy">
+ <div class="container">
+ <div class="section-label">Deployment</div>
+ <h2 class="section-title">Six deployment modes,<br><em>one platform</em>.</h2>
+ <div class="deploy-grid">
+ <div class="deploy-card">
+ <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" style="margin-bottom:0.5rem;"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="2" y1="8" x2="22" y2="8"/><line x1="8" y1="2" x2="8" y2="8"/></svg>
+ <h4>Full Stack</h4>
+ <p>All 5 containers orchestrated via Docker Compose for development and full evaluation.</p>
+ <span class="deploy-tag">Docker Compose</span>
+ </div>
+ <div class="deploy-card">
+ <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" style="margin-bottom:0.5rem;"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="9"/></svg>
+ <h4>Dashboard Only</h4>
+ <p>Streamlit frontend with mock data for demo and stakeholder presentations.</p>
+ <span class="deploy-tag">Streamlit</span>
+ </div>
+ <div class="deploy-card">
+ <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" style="margin-bottom:0.5rem;"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="7" x2="12" y2="9"/><line x1="12" y1="15" x2="12" y2="17"/></svg>
+ <h4>Worker Only</h4>
+ <p>Celery worker + model inference for batch processing pipelines.</p>
+ <span class="deploy-tag">Celery + GPU</span>
+ </div>
+ <div class="deploy-card">
+ <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" style="margin-bottom:0.5rem;"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="8" y="8" width="8" height="8" rx="1.5" fill="var(--accent)" opacity="0.3"/></svg>
+ <h4>Air-Gapped</h4>
+ <p>No external API dependencies. Purpose-built for NTRO/CII sovereign deployment.</p>
+ <span class="deploy-tag">100% Offline</span>
+ </div>
+ <div class="deploy-card">
+ <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" style="margin-bottom:0.5rem;"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="var(--accent)"/></svg>
+ <h4>Edge</h4>
+ <p>Single-container optimized for resource-constrained hosts at remote sites.</p>
+ <span class="deploy-tag">Single Container</span>
+ </div>
+ <div class="deploy-card">
+ <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" style="margin-bottom:0.5rem;"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10"/></svg>
+ <h4>GPU Accelerated</h4>
+ <p>CUDA-enabled containers for high-throughput model inference environments.</p>
+ <span class="deploy-tag">CUDA</span>
+ </div>
+ </div>
+ </div>
+</section>
+
+<!-- API -->
+<section class="section" id="api">
+ <div class="container">
+ <div class="section-label">REST API</div>
+ <h2 class="section-title">Clean interface,<br><em>SOC-ready integration</em>.</h2>
+ <div class="api-grid">
+ <div class="api-endpoint"><span class="api-method post">POST</span><div class="api-detail"><div class="api-path">/api/v1/analyze</div><div class="api-desc">Upload PCAP/CSV for analysis</div></div></div>
+ <div class="api-endpoint"><span class="api-method get">GET</span><div class="api-detail"><div class="api-path">/api/v1/status/{session_id}</div><div class="api-desc">Check async task status</div></div></div>
+ <div class="api-endpoint"><span class="api-method get">GET</span><div class="api-detail"><div class="api-path">/api/v1/results/{session_id}</div><div class="api-desc">Retrieve forecast results</div></div></div>
+ <div class="api-endpoint"><span class="api-method get">GET</span><div class="api-detail"><div class="api-path">/api/v1/health</div><div class="api-desc">Service health check</div></div></div>
+ <div class="api-endpoint"><span class="api-method get">GET</span><div class="api-detail"><div class="api-path">/api/v1/ready</div><div class="api-desc">Readiness probe</div></div></div>
+ <div class="api-endpoint"><span class="api-method get">GET</span><div class="api-detail"><div class="api-path">/datasets</div><div class="api-desc">List available benchmark datasets</div></div></div>
+ </div>
+ <div class="code-block">
+ <span class="ck">// Response schema</span><br>
+ {<br>
+ &nbsp;&nbsp;<span class="cv">"session_id"</span>: <span class="cs">"uuid"</span>,<br>
+ &nbsp;&nbsp;<span class="cv">"status"</span>: <span class="cs">"processing | completed | failed"</span>,<br>
+ &nbsp;&nbsp;<span class="cv">"predictions"</span>: [{<br>
+ &nbsp;&nbsp;&nbsp;&nbsp;<span class="cv">"infiltration_probability"</span>: <span class="cn">0.87</span>,<br>
+ &nbsp;&nbsp;&nbsp;&nbsp;<span class="cv">"predicted_stage"</span>: <span class="cs">"Lateral Movement"</span>,<br>
+ &nbsp;&nbsp;&nbsp;&nbsp;<span class="cv">"mitre_techniques"</span>: [<span class="cs">"T1021"</span>, <span class="cs">"T1087"</span>],<br>
+ &nbsp;&nbsp;&nbsp;&nbsp;<span class="cv">"top_features"</span>: [{<span class="cv">"feature"</span>: <span class="cs">"fwd_packets_per_sec"</span>, <span class="cv">"shap_value"</span>: <span class="cn">0.34</span>}]<br>
+ &nbsp;&nbsp;}]<br>
+ }
+ </div>
+ </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing" id="closing">
+ <div class="container">
+ <div class="section-label" style="text-align:center;">The Core Thesis</div>
+ <blockquote class="closing-quote">
+ &ldquo;Traditional IDS asks <em>'Is this packet malicious?'</em>.<br>
+ NetSentinel asks <em>'Where is this attack headed?'</em>.&rdquo;
+ </blockquote>
+ <p class="closing-sub">Smart India Hackathon 2026 · SIH26153 · NTRO · Predict the attack, before it predicts you.</p>
+ </div>
+</section>
+
+<hr class="footer-rule">
+
+<script>
+const toggle = document.getElementById('themeToggle');
+const root = document.documentElement;
+function setTheme(t) {
+ if (t === 'dark') root.setAttribute('data-theme', 'dark');
+ else if (t === 'light') root.setAttribute('data-theme', 'light');
+ else root.removeAttribute('data-theme');
+ localStorage.setItem('netsentinel-theme', t);
+ toggle.innerHTML = t === 'dark' ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+}
+const saved = localStorage.getItem('netsentinel-theme');
+if (saved) setTheme(saved);
+else setTheme('light');
+toggle.addEventListener('click', () => {
+ const current = root.getAttribute('data-theme');
+ if (current === 'dark') setTheme('light');
+ else setTheme('dark');
+});
+document.querySelectorAll('.toc-dot').forEach(dot => {
+ dot.addEventListener('click', () => {
+ const target = document.getElementById(dot.dataset.target);
+ if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+ });
+});
+const sections = document.querySelectorAll('.section, .hero, .innovation-strip, .closing');
+const tocDots = document.querySelectorAll('.toc-dot');
+const observer = new IntersectionObserver((entries) => {
+ entries.forEach(entry => {
+ if (entry.isIntersecting) {
+ tocDots.forEach(d => d.classList.remove('active'));
+ const dot = document.querySelector(`.toc-dot[data-target="${entry.target.id}"]`);
+ if (dot) dot.classList.add('active');
+ }
+ });
+}, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

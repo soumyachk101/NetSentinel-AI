@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { AlertTriangleIcon, ShieldCheckIcon } from "@/lib/icons";
+import { AlertIcon as AlertTriangleIcon, ShieldIcon as ShieldCheckIcon } from "@/lib/icons";
 import { cn, formatPercent } from "@/lib/utils";
 
 export function StatusIndicator({

@@ -1,3 +1,5 @@
+"use client";
+
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from "axios";
 import type {
  AnalysisApiResult,

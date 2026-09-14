@@ -1,14 +1,9 @@
-import type {
-	AnalysisResponse,
-	HistoryEntry,
-	SessionDetails,
-	HealthResponse,
-	ExplanationData,
-	ModelComparison,
-	AnalysisApiResult,
-} from "@/types";
+import type { AnalysisApiResult } from "@/types";
 
-export async function analyzeTraffic(file: File, demoMode: boolean): Promise<AnalysisResponse> {
+export async function analyzeTraffic(
+	file: File,
+	demoMode: boolean,
+): Promise<{ session_id: string; status: string; timestamp: string }> {
 	const { runAnalysis } = await import("@/lib/api");
 	const formData = new FormData();
 	if (demoMode) {
@@ -22,4 +17,9 @@ export async function analyzeTraffic(file: File, demoMode: boolean): Promise<Ana
 export async function getAnalysisResult(sessionId: string): Promise<AnalysisApiResult> {
 	const { getAnalysisResult: fetchAnalysisResult } = await import("@/lib/api");
 	return fetchAnalysisResult(sessionId);
+}
+
+export async function getDemoAnalysis(): Promise<AnalysisApiResult> {
+	const { getAnalysisResult: fetchAnalysisResult } = await import("@/lib/api");
+	return fetchAnalysisResult("demo");
 }

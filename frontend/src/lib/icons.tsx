@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 
 type IconProps = {
@@ -281,6 +283,24 @@ export function UploadIcon({ className = "", size = 24 }: IconProps) {
  );
 }
 
+export function CheckIcon({ className = "", size = 24 }: IconProps) {
+ return (
+ <svg
+ width={size}
+ height={size}
+ viewBox="0 0 24 24"
+ fill="none"
+ stroke="currentColor"
+ strokeWidth="2"
+ strokeLinecap="round"
+ strokeLinejoin="round"
+ className={className}
+ >
+ <polyline points="20 6 9 17 4 12" />
+ </svg>
+ );
+}
+
 export function DownloadIcon({ className = "", size = 24 }: IconProps) {
  return (
  <svg
@@ -297,6 +317,83 @@ export function DownloadIcon({ className = "", size = 24 }: IconProps) {
  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
  <polyline points="7 10 12 15 17 10" />
  <line x1="12" y1="15" x2="12" y2="3" />
+ </svg>
+ );
+}
+
+export function BellIcon({ className = "", size = 24 }: IconProps) {
+ return (
+ <svg
+ width={size}
+ height={size}
+ viewBox="0 0 24 24"
+ fill="none"
+ stroke="currentColor"
+ strokeWidth="2"
+ strokeLinecap="round"
+ strokeLinejoin="round"
+ className={className}
+ >
+ <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+ <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+ </svg>
+ );
+}
+
+export function BookOpenIcon({ className = "", size = 24 }: IconProps) {
+ return (
+ <svg
+ width={size}
+ height={size}
+ viewBox="0 0 24 24"
+ fill="none"
+ stroke="currentColor"
+ strokeWidth="2"
+ strokeLinecap="round"
+ strokeLinejoin="round"
+ className={className}
+ >
+ <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+ <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+ </svg>
+ );
+}
+
+export function HelpCircleIcon({ className = "", size = 24 }: IconProps) {
+ return (
+ <svg
+ width={size}
+ height={size}
+ viewBox="0 0 24 24"
+ fill="none"
+ stroke="currentColor"
+ strokeWidth="2"
+ strokeLinecap="round"
+ strokeLinejoin="round"
+ className={className}
+ >
+ <circle cx="12" cy="12" r="10" />
+ <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+ <line x1="12" y1="17" x2="12.01" y2="17" />
+ </svg>
+ );
+}
+
+export function TrendingUpIcon({ className = "", size = 24 }: IconProps) {
+ return (
+ <svg
+ width={size}
+ height={size}
+ viewBox="0 0 24 24"
+ fill="none"
+ stroke="currentColor"
+ strokeWidth="2"
+ strokeLinecap="round"
+ strokeLinejoin="round"
+ className={className}
+ >
+ <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+ <polyline points="16 7 22 7 22 13" />
  </svg>
  );
 }

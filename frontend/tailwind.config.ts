@@ -60,6 +60,7 @@ const config: Config = {
  /* ── Font Families ── */
  fontFamily: {
  mono: [
+ 'var(--font-mono)',
  'JetBrains Mono',
  'SF Mono',
  'Fira Code',
@@ -67,12 +68,16 @@ const config: Config = {
  'monospace',
  ],
  sans: [
+ 'var(--font-sans)',
+ 'Space Grotesk',
  'Inter',
  'Segoe UI',
  'system-ui',
  '-apple-system',
  'sans-serif',
  ],
+ grotesk: ['var(--font-sans)', 'Space Grotesk', 'Inter', 'sans-serif'],
+ geist: ['var(--font-mono)', 'Geist Mono', 'JetBrains Mono', 'monospace'],
  },
 
  /* ── Box Shadows ── */

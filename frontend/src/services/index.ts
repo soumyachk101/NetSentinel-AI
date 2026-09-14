@@ -1,4 +1,6 @@
-export { runAnalysis, getAnalysisResult, getStatus, getDemoAnalysis, checkHealth, getDatasets } from "./analysis";
+export { analyzeTraffic } from "./analysis";
+export { getAnalysisResult } from "./analysis";
 export { getHistory, clearHistory, getSessionDetails } from "./history";
 export { getExplanation, getModelComparison } from "./explain";
-export { checkHealth } from "./health";
+export { check } from "./health";
+export { runAnalysis, getStatus, getDatasets } from "@/lib/api";
