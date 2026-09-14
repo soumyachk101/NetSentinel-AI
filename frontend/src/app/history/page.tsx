@@ -222,15 +222,15 @@ export default function HistoryPage() {
  </span>
  </div>
  </td>
- <td className="py-3 px-4">
- <span className={`
- text-xs font-medium
- ${(entry.status ?? "completed") === "completed" ? "text-emerald-400" : ""}
- ${(entry.status ?? "") === "failed" ? "text-red-400" : ""}
- ${(entry.status ?? "") === "processing" ? "text-cyan-400" : ""}
- `}>
- {entry.status ?? "completed"}
+ <td className="py-3 px-4 text-slate-400 text-xs truncate max-w-[140px]" title={entry.file_name || ""}>
+ {entry.file_name ? (
+ <span className="flex items-center gap-1">
+ <span className="text-accent-cyan">&#9679;</span>
+ {entry.file_name}
  </span>
+ ) : (
+ <span className="italic">No file</span>
+ )}
  </td>
  <td className="py-3 px-4 text-slate-400 text-xs whitespace-nowrap">
  {formatDate(entry.timestamp)}
@@ -272,10 +272,11 @@ export default function HistoryPage() {
  {(selected || detailLoading) && (
  <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={() => setSelected(null)}>
  <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
- <Card
+ <div
  className="relative z-10 w-full max-w-lg max-h-[80vh] overflow-y-auto animate-scale-in"
  onClick={(e) => e.stopPropagation()}
  >
+ <Card className="w-full">
  {detailLoading ? (
  <div className="p-6 space-y-3">
  <div className="h-5 w-40 bg-slate-700/40 rounded animate-pulse" />
@@ -338,6 +339,7 @@ export default function HistoryPage() {
  </>
  ) : null}
  </Card>
+ </div>
  </div>
  )}
  </div>

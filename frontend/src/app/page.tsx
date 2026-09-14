@@ -8,6 +8,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import Link from "next/link";
+import { LandingHeader } from "@/components/layout/LandingHeader";
 import {
  Shield,
  Scan,
@@ -281,68 +282,27 @@ function TypingText() {
  }
  }, [charIndex, isDeleting, wordIndex]);
 
- return (
- <span className="text-text-secondary font-geist text-sm md:text-base">
- {displayed}
- <span className="inline-block w-[2px] h-4 ml-1 bg-accent-cyan animate-pulse" />
- </span>
- );
+  return (
+    <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-accent-cyan/30 bg-accent-cyan/5 backdrop-blur-md shadow-[0_0_20px_rgba(6,182,212,0.12)]">
+      <span className="relative flex h-2 w-2">
+        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-cyan opacity-75"></span>
+        <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-cyan"></span>
+      </span>
+      <span className="text-xs uppercase tracking-wider text-text-muted font-mono">Prediction Engine:</span>
+      <span className="text-sm font-semibold font-mono text-accent-cyan min-w-[130px] text-left">
+        {displayed}
+        <span className="inline-block w-[2px] h-3.5 ml-0.5 bg-accent-cyan animate-pulse align-middle" />
+      </span>
+    </div>
+  );
 }
 
 /* ─── HERO 3D COMPONENT ─── */
 
 function Hero3D() {
- const ref = useRef<HTMLDivElement>(null);
- const [Canvas, setCanvas] = useState<React.ComponentType<{ children: React.ReactNode; camera?: { position?: [number, number, number]; fov?: number } }> | null>(null);
- const [OrbitControls, setOrbitControls] = useState<React.ComponentType<{ enableZoom?: boolean; enablePan?: boolean; autoRotate?: boolean; autoRotateSpeed?: number }> | null>(null);
- const [Icosahedron, setIcosahedron] = useState<React.ComponentType<{ args?: [number, number]; rotation?: [number, number, number] }> | null>(null);
- const AmbientLightComponent = useRef<React.ComponentType<{ intensity?: number }> | null>(null);
- const PointLightComponent = useRef<React.ComponentType<{ position?: [number, number, number]; color?: string; intensity?: number }> | null>(null);
- const MeshStandardMat = useRef<React.ComponentType<{ color?: string; wireframe?: boolean; transparent?: boolean; opacity?: number }> | null>(null);
-
- useEffect(() => {
- let cancelled = false;
- Promise.all([
- import("@react-three/fiber"),
- import("@react-three/drei"),
- ]).then(([fiber, drei]) => {
- if (cancelled) return;
- setCanvas(() => fiber.Canvas);
- setOrbitControls(() => drei.OrbitControls);
- setIcosahedron(() => drei.Icosahedron);
- AmbientLightComponent.current = drei.ambientLight;
- PointLightComponent.current = drei.PointLight;
- MeshStandardMat.current = drei.MeshStandardMaterial;
- });
- return () => { cancelled = true; };
- }, []);
-
- const hasLights = !!AmbientLightComponent.current && !!PointLightComponent.current && !!MeshStandardMat.current;
-
- if (!Canvas || !Icosahedron || !hasLights) {
  return (
- <div ref={ref} className="absolute inset-0 -z-10 opacity-40 flex items-center justify-center">
+ <div className="absolute inset-0 -z-10 opacity-40 flex items-center justify-center">
  <div className="w-64 h-64 border border-accent-cyan/20 rounded-full animate-pulse" />
- </div>
- );
- }
-
- const Ambient = AmbientLightComponent.current;
- const PointL = PointLightComponent.current;
- const Mat = MeshStandardMat.current;
-
- return (
- <div ref={ref} className="absolute inset-0 -z-10 opacity-40">
- <Canvas camera={{ position: [0, 0, 4], fov: 50 }}>
- <Ambient intensity={0.5} />
- <Icosahedron args={[1.5, 2]} rotation={[0.5, 0.5, 0]}>
- <Mat color="#06b6d4" wireframe transparent opacity={0.3} />
- </Icosahedron>
- <PointL position={[10, 10, 10]} color="#3b82f6" intensity={2} />
- {OrbitControls && (
- <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.8} />
- )}
- </Canvas>
  </div>
  );
 }
@@ -435,78 +395,119 @@ function FeatureCard({ icon: Icon, title, description, delay }: FeatureCardProps
 /* ─── TIMELINE ITEM ─── */
 
 function TimelineItem({ step, index }: { step: TimelineStep; index: number }) {
- const ref = useRef<HTMLDivElement>(null);
- const isInView = useInView(ref, { once: true, margin: "-60px" });
- const isLeft = index % 2 === 0;
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-60px" });
+  const isLeft = index % 2 === 0;
 
- return (
- <motion.div
- ref={ref}
- variants={timelineVariants}
- initial="hidden"
- animate={isInView ? "visible" : "hidden"}
- custom={index}
- className="relative flex items-center mb-12 last:mb-0"
- >
- {/* Connecting line */}
- {index < TIMELINE.length - 1 && (
- <div
- className={`absolute left-6 md:left-1/2 top-16 w-0.5 h-16 bg-gradient-to-b from-accent-cyan/50 to-transparent md:-translate-x-1/2`}
- />
- )}
+  return (
+    <motion.div
+      ref={ref}
+      variants={timelineVariants}
+      initial="hidden"
+      animate={isInView ? "visible" : "hidden"}
+      custom={index}
+      className="relative w-full mb-12 last:mb-0"
+    >
+      {/* Center dot — Desktop */}
+      <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 items-center justify-center">
+        <div className="w-5 h-5 rounded-full bg-bg-primary border-2 border-accent-cyan flex items-center justify-center shadow-[0_0_12px_rgba(6,182,212,0.6)]">
+          <div className="w-2 h-2 rounded-full bg-accent-cyan" />
+        </div>
+      </div>
 
- <div
- className={`relative z-10 w-full md:w-5/12 ${isLeft ? "md:mr-auto md:pr-12" : "md:ml-auto md:pl-12"}`}
- >
- <motion.div
- whileHover={{ scale: 1.02 }}
- className="glass rounded-xl p-6 border border-border-default hover:border-accent-cyan/30 transition-all duration-300"
- >
- <div className="flex items-center gap-3 mb-3">
- <span className="font-geist text-2xl font-bold text-accent-cyan/40">{step.num}</span>
- <step.icon className="w-5 h-5 text-accent-cyan" strokeWidth={1.5} />
- </div>
- <h3 className="text-lg font-grotesk font-semibold text-text-primary mb-2">{step.title}</h3>
- <p className="text-text-secondary text-sm leading-relaxed">{step.description}</p>
- </motion.div>
- </div>
+      {/* Desktop alternating grid */}
+      <div className="hidden md:grid md:grid-cols-2 gap-12 items-center w-full">
+        {isLeft ? (
+          <>
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              className="glass rounded-xl p-6 border border-border-default hover:border-accent-cyan/40 transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-glow-cyan"
+            >
+              <div className="flex items-center justify-between mb-3">
+                <span className="font-geist text-2xl font-bold text-accent-cyan/60">{step.num}</span>
+                <div className="p-2 rounded-lg bg-accent-cyan/10 border border-accent-cyan/20">
+                  <step.icon className="w-5 h-5 text-accent-cyan" strokeWidth={1.5} />
+                </div>
+              </div>
+              <h3 className="text-lg font-grotesk font-semibold text-text-primary mb-2">{step.title}</h3>
+              <p className="text-text-secondary text-sm leading-relaxed">{step.description}</p>
+            </motion.div>
+            <div />
+          </>
+        ) : (
+          <>
+            <div />
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              className="glass rounded-xl p-6 border border-border-default hover:border-accent-cyan/40 transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-glow-cyan"
+            >
+              <div className="flex items-center justify-between mb-3">
+                <span className="font-geist text-2xl font-bold text-accent-cyan/60">{step.num}</span>
+                <div className="p-2 rounded-lg bg-accent-cyan/10 border border-accent-cyan/20">
+                  <step.icon className="w-5 h-5 text-accent-cyan" strokeWidth={1.5} />
+                </div>
+              </div>
+              <h3 className="text-lg font-grotesk font-semibold text-text-primary mb-2">{step.title}</h3>
+              <p className="text-text-secondary text-sm leading-relaxed">{step.description}</p>
+            </motion.div>
+          </>
+        )}
+      </div>
 
- {/* Center dot */}
- <div className="absolute left-5 md:left-1/2 top-5 md:top-6 w-4 h-4 -translate-x-1/2">
- <div className="w-full h-full rounded-full bg-accent-cyan shadow-glow-cyan" />
- </div>
- </motion.div>
- );
+      {/* Mobile single column with vertical guide */}
+      <div className="md:hidden flex items-start gap-4">
+        <div className="flex flex-col items-center pt-2">
+          <div className="w-3.5 h-3.5 rounded-full bg-accent-cyan shadow-[0_0_10px_rgba(6,182,212,0.8)] shrink-0" />
+          {index < TIMELINE.length - 1 && (
+            <div className="w-0.5 min-h-[80px] bg-gradient-to-b from-accent-cyan/60 to-accent-cyan/10 my-2" />
+          )}
+        </div>
+        <motion.div
+          whileHover={{ scale: 1.01 }}
+          className="flex-1 glass rounded-xl p-5 border border-border-default hover:border-accent-cyan/40 transition-all duration-300"
+        >
+          <div className="flex items-center justify-between mb-2">
+            <span className="font-geist text-xl font-bold text-accent-cyan/60">{step.num}</span>
+            <div className="p-1.5 rounded-lg bg-accent-cyan/10 border border-accent-cyan/20">
+              <step.icon className="w-4 h-4 text-accent-cyan" strokeWidth={1.5} />
+            </div>
+          </div>
+          <h3 className="text-base font-grotesk font-semibold text-text-primary mb-1">{step.title}</h3>
+          <p className="text-text-secondary text-xs sm:text-sm leading-relaxed">{step.description}</p>
+        </motion.div>
+      </div>
+    </motion.div>
+  );
 }
 
 /* ─── TECH MARQUEE ─── */
 
 function TechMarquee() {
- const marqueeItems = [...TECH_BADGES, ...TECH_BADGES];
+  const marqueeItems = [...TECH_BADGES, ...TECH_BADGES];
 
- return (
- <div className="relative overflow-hidden py-6">
- <div className="flex whitespace-nowrap">
- <motion.div
- className="flex gap-4"
- animate={{ x: [0, -TECH_BADGES.length * 140] }}
- transition={{ repeat: Infinity, duration: 25, ease: "linear" }}
- >
- {marqueeItems.map((tech, i) => (
- <span
- key={i}
- className="inline-flex items-center px-4 py-2 rounded-full border border-border-default bg-bg-secondary/60 text-text-secondary text-sm font-geist hover:border-accent-cyan/30 hover:text-accent-cyan transition-colors duration-200"
- >
- {tech}
- </span>
- ))}
- </motion.div>
- </div>
- {/* Fade edges */}
- <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-bg-primary to-transparent pointer-events-none" />
- <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-bg-primary to-transparent pointer-events-none" />
- </div>
- );
+  return (
+    <div className="relative overflow-hidden w-full max-w-full py-6">
+      <div className="flex whitespace-nowrap overflow-hidden">
+        <motion.div
+          className="flex gap-4 shrink-0"
+          animate={{ x: [0, -TECH_BADGES.length * 140] }}
+          transition={{ repeat: Infinity, duration: 25, ease: "linear" }}
+        >
+          {marqueeItems.map((tech, i) => (
+            <span
+              key={i}
+              className="inline-flex items-center px-4 py-2 rounded-full border border-border-default bg-bg-secondary/60 text-text-secondary text-sm font-geist hover:border-accent-cyan/30 hover:text-accent-cyan transition-colors duration-200"
+            >
+              {tech}
+            </span>
+          ))}
+        </motion.div>
+      </div>
+      {/* Fade edges */}
+      <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-bg-primary to-transparent pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-bg-primary to-transparent pointer-events-none" />
+    </div>
+  );
 }
 
 /* ──────────────────────────────────────────────
@@ -516,11 +517,12 @@ function TechMarquee() {
 export default function Home() {
  useSmoothScroll();
 
- return (
- <main className="relative min-h-screen bg-bg-primary text-text-primary overflow-x-hidden">
+  return (
+    <main className="relative min-h-screen bg-bg-primary text-text-primary overflow-x-hidden">
+      <LandingHeader />
 
- {/* ════════════ HERO SECTION ════════════ */}
- <section className="relative min-h-screen flex items-center justify-center px-4">
+      {/* ════════════ HERO SECTION ════════════ */}
+      <section className="relative min-h-screen flex items-center justify-center px-4 pt-28 pb-16">
  {/* Background elements */}
  <Hero3D />
  <GlowOrb className="top-1/4 -left-32 w-[500px] h-[500px]" />
@@ -555,17 +557,16 @@ export default function Home() {
  </span>
  </motion.div>
 
- {/* Headline */}
- <motion.h1
- className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-grotesk font-bold leading-[0.95] tracking-tight mb-6"
- initial={{ opacity: 0, y: 30 }}
- animate={{ opacity: 1, y: 0 }}
- transition={{ delay: 0.3, duration: 0.8 }}
- >
- <AnimatedGradientText>NetSentinel</AnimatedGradientText>
- <br />
- <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-text-primary">AI</span>
- </motion.h1>
+          {/* Headline */}
+          <motion.h1
+            className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-grotesk font-extrabold tracking-tight mb-6 leading-tight"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.8 }}
+          >
+            <AnimatedGradientText>NetSentinel</AnimatedGradientText>{" "}
+            <span className="text-text-primary">AI</span>
+          </motion.h1>
 
  {/* Subheadline */}
  <motion.p
@@ -635,8 +636,8 @@ export default function Home() {
  </div>
  </section>
 
- {/* ════════════ FEATURES SECTION ════════════ */}
- <section className="relative py-24 px-4">
+      {/* ════════════ FEATURES SECTION ════════════ */}
+      <section id="features" className="relative py-24 px-4">
  <div className="max-w-6xl mx-auto">
  {/* Section header */}
  <motion.div
@@ -669,9 +670,9 @@ export default function Home() {
  </div>
  </section>
 
- {/* ════════════ HOW IT WORKS TIMELINE ════════════ */}
- <section className="relative py-24 px-4 border-t border-border-subtle">
- <div className="max-w-4xl mx-auto">
+      {/* ════════════ HOW IT WORKS TIMELINE ════════════ */}
+      <section id="pipeline" className="relative py-24 px-4 border-t border-border-subtle">
+ <div className="max-w-5xl mx-auto">
  {/* Section header */}
  <motion.div
  className="text-center mb-16"

@@ -56,45 +56,45 @@ help:
 
 # ---- Setup ----
 install:
- pip install -r requirements.txt
+	pip install -r backend/requirements.txt
 
 install-dev: install
- pip install -r requirements-dev.txt
- pip install -r requirements-dashboard.txt
+	pip install -r backend/requirements-dev.txt
+	pip install -r backend/requirements-dashboard.txt
 
 # ---- Development Servers ----
 dev:
- streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0
+	cd backend && streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0
 
 run-api:
- uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload --log-level debug
+	cd backend && uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload --log-level debug
 
 run-worker:
- celery -A worker.celery_app worker --loglevel=debug --concurrency=1
+	cd backend && celery -A worker.celery_app worker --loglevel=debug --concurrency=1
 
 # ---- Testing ----
 test:
- pytest tests/ -v --cov=services --cov=api --cov=training --cov-report=term-missing --cov-report=html
+	cd backend && pytest tests/ -v --cov=services --cov=api --cov=training --cov-report=term-missing --cov-report=html
 
 test-api:
- pytest tests/test_api.py -v
+	cd backend && pytest tests/test_api.py -v
 
 test-unit:
- pytest tests/ -v -k "not integration"
+	cd backend && pytest tests/ -v -k "not integration"
 
 test-integration:
- pytest tests/test_integration.py -v
+	cd backend && pytest tests/test_integration.py -v
 
 # ---- Code Quality ----
 lint:
- flake8 services/ api/ training/ scripts/ --max-line-length=100 --extend-ignore=E501,W503
+	cd backend && flake8 services/ api/ training/ scripts/ --max-line-length=100 --extend-ignore=E501,W503
 
 format:
- black services/ api/ training/ scripts/ tests/ --line-length=100
- isort services/ api/ training/ scripts/ tests/
+	cd backend && black services/ api/ training/ scripts/ tests/ --line-length=100
+	cd backend && isort services/ api/ training/ scripts/ tests/
 
 typecheck:
- mypy services/ api/ training/ --strict
+	cd backend && mypy services/ api/ training/ --strict
 
 pre-commit: lint format typecheck test
 

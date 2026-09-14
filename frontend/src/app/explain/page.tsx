@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { FeatureContributionChart } from "@/components/charts/FeatureContributionChart";
-import { LoadingSkeleton, ChartSkeleton } from "@/components/ui/LoadingSkeleton";
+import { ChartSkeleton } from "@/components/ui/LoadingSkeleton";
 import { useExplanation } from "@/hooks/useExplain";
 import type { FeatureContribution } from "@/types";
 

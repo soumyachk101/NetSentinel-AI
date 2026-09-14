@@ -5,76 +5,76 @@ version: "3.8"
 
 services:
 
- api:
- build:
- context: .
- dockerfile: Dockerfile
- command: >
- uvicorn api.main:app
- --host 0.0.0.0
- --port 8000
- --reload
- --log-level debug
- environment:
- <<: *db-env
- DEBUG: "true"
- LOG_LEVEL: DEBUG
- MODEL_PATH: /app/models/lstm_dynamics.pt
- SCALER_PATH: /app/models/scaler.pkl
- volumes:
- - ./:/app
- - ./uploads:/app/uploads
- - ./models:/app/models
- - ./logs:/app/logs
- ports:
- - "8000:8000"
- - "5678:5678" # debugpy
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    command: >
+      uvicorn api.main:app
+      --host 0.0.0.0
+      --port 8000
+      --reload
+      --log-level debug
+    environment:
+      <<: *db-env
+      DEBUG: "true"
+      LOG_LEVEL: DEBUG
+      MODEL_PATH: /app/models/lstm_dynamics.pt
+      SCALER_PATH: /app/models/scaler.pkl
+    volumes:
+      - ./backend:/app
+      - ./uploads:/app/uploads
+      - ./backend/models:/app/models
+      - ./logs:/app/logs
+    ports:
+      - "8000:8000"
+      - "5678:5678" # debugpy
 
- worker:
- build:
- context: .
- dockerfile: Dockerfile.worker
- command: >
- celery -A worker.celery_app worker
- --loglevel=debug
- --concurrency=1
- environment:
- <<: *db-env
- DEBUG: "true"
- LOG_LEVEL: DEBUG
- MODEL_PATH: /app/models/lstm_dynamics.pt
- SCALER_PATH: /app/models/scaler.pkl
- volumes:
- - ./:/app
- - ./uploads:/app/uploads
- - ./models:/app/models
- - ./logs:/app/logs
- deploy:
- resources:
- reservations:
- devices:
- - driver: nvidia
- count: 1
- capabilities: [gpu]
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.worker
+    command: >
+      celery -A worker.celery_app worker
+      --loglevel=debug
+      --concurrency=1
+    environment:
+      <<: *db-env
+      DEBUG: "true"
+      LOG_LEVEL: DEBUG
+      MODEL_PATH: /app/models/lstm_dynamics.pt
+      SCALER_PATH: /app/models/scaler.pkl
+    volumes:
+      - ./backend:/app
+      - ./uploads:/app/uploads
+      - ./backend/models:/app/models
+      - ./logs:/app/logs
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
 
- dashboard:
- build:
- context: .
- dockerfile: Dockerfile.dashboard
- command: >
- streamlit run dashboard/app.py
- --server.port 8501
- --server.address 0.0.0.0
- --server.runOnSave true
- --server.enableCORS false
- --server.enableXsrfProtection false
- --server.headless true
- environment:
- API_URL: http://localhost:8000
- <<: *db-env
- DEBUG: "true"
- volumes:
- - ./:/app
- - ./logs:/app/logs
- ports:
- - "8501:8501"
+  dashboard:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dashboard
+    command: >
+      streamlit run dashboard/app.py
+      --server.port 8501
+      --server.address 0.0.0.0
+      --server.runOnSave true
+      --server.enableCORS false
+      --server.enableXsrfProtection false
+      --server.headless true
+    environment:
+      API_URL: http://localhost:8000
+      <<: *db-env
+      DEBUG: "true"
+    volumes:
+      - ./backend:/app
+      - ./logs:/app/logs
+    ports:
+      - "8501:8501"
