@@ -4,143 +4,161 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import {
-	ShieldIcon,
 	ScanIcon,
 	ClockIcon,
 	ChartIcon,
 	BookOpenIcon,
 	HelpCircleIcon,
+	ActivityIcon,
+	ExternalLinkIcon,
 } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
-	{ href: "/analyze", label: "Dashboard", icon: ScanIcon, description: "Attack forecasting" },
-	{ href: "/history", label: "History", icon: ClockIcon, description: "Past analyses" },
-	{ href: "/explain", label: "Explainability", icon: ChartIcon, description: "Model reasoning" },
-	{ href: "/about", label: "About", icon: ShieldIcon, description: "Platform info" },
-	{ href: "/docs", label: "Docs", icon: BookOpenIcon, description: "Documentation" },
-	{ href: "/faq", label: "FAQ", icon: HelpCircleIcon, description: "Common questions" },
+	{ href: "/analyze", label: "Threat Console", code: "01", icon: ScanIcon, description: "Real-time attack forecasting" },
+	{ href: "/explain", label: "Model XAI", code: "02", icon: ChartIcon, description: "SHAP & LIME interpretability" },
+	{ href: "/history", label: "Flow History", code: "03", icon: ClockIcon, description: "Historical session logs" },
+	{ href: "/docs", label: "Architecture", code: "04", icon: BookOpenIcon, description: "World models & 46 features" },
+	{ href: "/about", label: "About System", code: "05", icon: ActivityIcon, description: "NetSentinel AI platform" },
+	{ href: "/faq", label: "FAQ / Intel", code: "06", icon: HelpCircleIcon, description: "Threat intel & guide" },
 ];
-
-const SIDEBAR_VERSION = "v2.4.1";
 
 export default function Sidebar() {
 	const pathname = usePathname();
 
 	return (
-		<aside className="fixed inset-y-0 left-0 z-50 hidden lg:flex w-[280px] flex-col bg-slate-950/80 backdrop-blur-xl border-r border-slate-800">
-			{/* Top gradient accent line */}
-			<div className="h-[1px] w-full bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 shrink-0" />
+		<aside className="fixed inset-y-0 left-0 z-50 hidden lg:flex w-[280px] flex-col bg-[#05080f] border-r border-white/10 select-none">
+			{/* Top subtle hairline highlight */}
+			<div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#c81b1c] to-transparent shrink-0" />
 
-			{/* Brand */}
-			<div className="flex items-center gap-3 px-5 py-5">
-				<div className="relative shrink-0">
-					<div className="absolute inset-0 w-8 h-8 rounded-full bg-cyan-500/30 blur-md -z-10" />
-					<div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center shadow-[0_0_18px_rgba(6,182,212,0.45)]">
-						<ShieldIcon className="w-5 h-5 text-slate-950" />
+			{/* Brand Header */}
+			<div className="flex items-center gap-3.5 px-6 py-5 border-b border-white/[0.08]">
+				<Link href="/" className="flex items-center gap-3 group" title="Return to Landing Page">
+					<div className="w-8 h-8 flex items-center justify-center shrink-0 border border-white/20 bg-black group-hover:border-[#c81b1c] transition-colors">
+						<svg
+							className="w-5 h-5 text-white group-hover:text-[#c81b1c] transition-colors"
+							viewBox="0 0 46 46"
+							fill="none"
+							stroke="currentColor"
+							strokeWidth="3"
+							strokeLinecap="square"
+							strokeLinejoin="miter"
+						>
+							<g transform="rotate(0 23 23)"><path d="M23 0V19.5"/><path d="M14 10.2L23 19.2L32 10.2"/></g>
+							<g transform="rotate(90 23 23)"><path d="M23 0V19.5"/><path d="M14 10.2L23 19.2L32 10.2"/></g>
+							<g transform="rotate(180 23 23)"><path d="M23 0V19.5"/><path d="M14 10.2L23 19.2L32 10.2"/></g>
+							<g transform="rotate(270 23 23)"><path d="M23 0V19.5"/><path d="M14 10.2L23 19.2L32 10.2"/></g>
+						</svg>
 					</div>
-				</div>
-				<div className="flex flex-col min-w-0">
-					<span className="text-base font-bold text-slate-100 tracking-tight">
-						NetSentinel
-					</span>
-					<span className="text-[11px] font-medium uppercase tracking-[0.15em] text-slate-500">
-						SOC Command Center
-					</span>
-				</div>
+					<div className="flex flex-col min-w-0">
+						<div className="flex items-center gap-1.5">
+							<span className="text-sm font-bold tracking-tight text-white font-['Space_Grotesk',sans-serif]">
+								NETSENTINEL
+							</span>
+							<span className="text-[9px] font-mono px-1 py-0.2 bg-[#c81b1c] text-white tracking-widest uppercase">
+								AI
+							</span>
+						</div>
+						<span className="text-[10px] font-mono tracking-[0.2em] text-zinc-400 uppercase">
+							DEFENSE CONSOLE
+						</span>
+					</div>
+				</Link>
 			</div>
 
-			{/* Separator */}
-			<div className="mx-4 h-px bg-gradient-to-r from-transparent via-slate-700/60 to-transparent" />
+			{/* Section Header */}
+			<div className="px-6 pt-5 pb-2 flex items-center justify-between">
+				<span className="text-[10px] font-mono uppercase tracking-[0.22em] text-zinc-400">
+					OPERATIONAL MODULES
+				</span>
+				<span className="w-1.5 h-1.5 bg-[#c81b1c] animate-ping" />
+			</div>
 
-			{/* Navigation */}
-			<nav className="mt-3 flex-1 overflow-y-auto px-3" aria-label="Main">
-				<p className="px-3 mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-600">
-					Navigation
-				</p>
-				<ul className="flex flex-col gap-0.5">
-					{NAV_ITEMS.map((item) => {
-						const active =
-							pathname === item.href ||
-							(item.href !== "/analyze" && pathname.startsWith(item.href));
-						const Icon = item.icon;
-						return (
-							<li key={item.href}>
-								<Link href={item.href}>
-									<motion.div
-										whileHover={{ x: 2 }}
-										whileTap={{ scale: 0.98 }}
-										transition={{
-											type: "spring",
-											stiffness: 400,
-											damping: 25,
-											mass: 0.6,
-										}}
+			{/* Navigation List */}
+			<nav className="flex-1 overflow-y-auto px-3 py-1 space-y-1" aria-label="Main">
+				{NAV_ITEMS.map((item) => {
+					const active =
+						pathname === item.href ||
+						(item.href !== "/analyze" && pathname.startsWith(item.href));
+					const Icon = item.icon;
+
+					return (
+						<Link key={item.href} href={item.href}>
+							<div
+								className={cn(
+									"group relative flex items-center justify-between px-3.5 py-2.5 transition-all text-xs border border-transparent",
+									active
+										? "bg-white/[0.05] border-white/10 text-white font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
+										: "text-zinc-300 hover:text-white hover:bg-white/[0.03] hover:border-white/[0.06]"
+								)}
+							>
+								{/* Left Sharp Edge Indicator */}
+								{active && (
+									<div className="absolute left-0 top-0 bottom-0 w-[3px] bg-[#c81b1c]" />
+								)}
+
+								<div className="flex items-center gap-3">
+									<Icon
+										size={16}
 										className={cn(
-											"relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-150 group",
-											active
-												? "bg-cyan-500/10 text-cyan-300"
-												: "text-slate-400 hover:bg-slate-800/80 hover:text-slate-100 hover:shadow-[0_0_18px_rgba(6,182,212,0.18)]"
+											"transition-colors",
+											active ? "text-[#c81b1c]" : "text-zinc-400 group-hover:text-zinc-200"
 										)}
-										aria-current={active ? "page" : undefined}
-									>
-										{/* Active left border accent */}
-										{active && (
-											<motion.div
-												layoutId="sidebar-active-indicator"
-												className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-6 rounded-r-full bg-cyan-400 shadow-[0_0_10px_rgba(6,182,212,0.7)]"
-												transition={{ type: "spring", stiffness: 350, damping: 30 }}
-											/>
-										)}
-
-										<span
-											className={cn(
-												"flex items-center justify-center shrink-0 transition-all duration-150",
-												active
-													? "text-cyan-400"
-													: "text-slate-500 group-hover:text-cyan-400"
-											)}
-										>
-											<Icon className="w-[18px] h-[18px]" />
+									/>
+									<div className="flex flex-col">
+										<span className="font-['Space_Grotesk',sans-serif] tracking-wide text-xs">
+											{item.label}
 										</span>
+									</div>
+								</div>
 
-										<span className="leading-tight">{item.label}</span>
-
-										{/* Active glow */}
-										{active && (
-											<motion.div
-												layoutId="sidebar-active-glow"
-												className="absolute inset-0 rounded-lg bg-cyan-500/[0.06] -z-10"
-												transition={{ type: "spring", stiffness: 350, damping: 30 }}
-											/>
-										)}
-									</motion.div>
-								</Link>
-							</li>
-						);
-					})}
-				</ul>
+								<span
+									className={cn(
+										"font-mono text-[10px] tracking-wider",
+										active ? "text-[#c81b1c]" : "text-zinc-400 group-hover:text-zinc-300"
+									)}
+								>
+									[{item.code}]
+								</span>
+							</div>
+						</Link>
+					);
+				})}
 			</nav>
 
-			{/* Bottom section */}
-			<div className="shrink-0">
-				{/* Separator */}
-				<div className="mx-4 h-px bg-gradient-to-r from-transparent via-slate-700/60 to-transparent" />
-
-				{/* System status */}
-				<div className="px-5 py-3.5 flex items-center justify-between">
-					<div className="flex items-center gap-2">
-						<span className="relative flex h-2 w-2">
-							<span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-							<span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(34,197,94,0.6)]" />
-						</span>
-						<span className="text-xs font-medium text-slate-300">
-							All Systems Operational
-						</span>
-					</div>
-					<span className="text-[11px] font-mono text-slate-600">
-						{SIDEBAR_VERSION}
+			{/* Bottom Telemetry & Status HUD */}
+			<div className="p-4 m-3 border border-white/10 bg-black/60 font-mono text-[11px] space-y-2">
+				<div className="flex items-center justify-between text-zinc-400 text-[10px]">
+					<span>SYSTEM STATUS</span>
+					<span className="flex items-center gap-1.5 text-emerald-400">
+						<span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
+						ARMED
 					</span>
+				</div>
+				<div className="h-px bg-white/10" />
+				<div className="space-y-1 text-zinc-400 text-[10px]">
+					<div className="flex justify-between">
+						<span className="text-zinc-400">CORE ENGINE:</span>
+						<span className="text-zinc-200">LSTM+Trans</span>
+					</div>
+					<div className="flex justify-between">
+						<span className="text-zinc-400">INFERENCE:</span>
+						<span className="text-zinc-200">&lt;180ms</span>
+					</div>
+					<div className="flex justify-between">
+						<span className="text-zinc-400">TEST SUITE:</span>
+						<span className="text-emerald-400">42/42 PASS</span>
+					</div>
+				</div>
+
+				<div className="pt-2">
+					<Link
+						href="/"
+						className="flex items-center justify-between px-2.5 py-1.5 bg-white/[0.04] hover:bg-[#c81b1c] hover:text-white text-zinc-300 text-[10px] border border-white/10 transition-colors uppercase tracking-wider"
+					>
+						<span>Return to Stage</span>
+						<ExternalLinkIcon size={11} />
+					</Link>
 				</div>
 			</div>
 		</aside>

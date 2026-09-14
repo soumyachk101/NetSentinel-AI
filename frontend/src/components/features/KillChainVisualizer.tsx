@@ -3,80 +3,106 @@
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
+const DEFAULT_STAGES = [
+	"Reconnaissance",
+	"Initial Access",
+	"Execution",
+	"Persistence",
+	"Command & Control",
+	"Exfiltration",
+	"Actions on Objectives",
+];
+
 export function KillChainVisualizer({
- currentStage = 0,
- stages,
+	currentStage = 0,
+	stages = DEFAULT_STAGES,
+	attackType,
 }: {
- currentStage: number;
- stages: string[];
+	currentStage?: number | string;
+	stages?: string[];
+	attackType?: string;
 }) {
- const nodeColors = ["#06b6d4", "#3b82f6", "#8b5cf6", "#f59e0b", "#f97316", "#ef4444", "#dc2626"];
+	// If currentStage is a string, find its index in the stages array
+	let activeIndex = 0;
+	if (typeof currentStage === "string") {
+		const lower = currentStage.toLowerCase();
+		const idx = stages.findIndex((s) => lower.includes(s.toLowerCase()) || s.toLowerCase().includes(lower));
+		activeIndex = idx !== -1 ? idx : (lower.includes("recon") ? 0 : lower.includes("initial") ? 1 : 6);
+	} else if (typeof currentStage === "number") {
+		activeIndex = currentStage;
+	}
 
- return (
- <motion.div
- initial={{ opacity: 0 }}
- animate={{ opacity: 1 }}
- className="rounded-xl border border-slate-800 bg-slate-900/50 p-6 backdrop-blur-sm"
- >
- <h3 className="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-6">
- Kill Chain Progress
- </h3>
+	return (
+		<div className="border border-white/10 bg-black/70 p-5 font-['Space_Grotesk',sans-serif] relative">
+			{/* Top Bar */}
+			<div className="flex items-center justify-between border-b border-white/10 pb-3 mb-6">
+				<div className="flex items-center gap-2">
+					<span className="w-2 h-2 bg-[#c81b1c]" />
+					<h3 className="text-xs font-bold text-white uppercase tracking-widest">
+						MITRE ATT&CK KILL CHAIN ESCALATION
+					</h3>
+				</div>
+				<span className="font-mono text-[10px] text-zinc-400">
+					PHASE {activeIndex + 1} OF {stages.length} &bull; {stages[activeIndex]?.toUpperCase()}
+				</span>
+			</div>
 
- <div className="relative">
- {/* Connecting line */}
- <div className="absolute top-5 left-[calc(12.5%+8px)] right-[calc(12.5%+8px)] h-0.5 bg-slate-700" />
+			<div className="relative pt-3 pb-2">
+				{/* Connecting Base Line */}
+				<div className="absolute top-6 left-6 right-6 h-[2px] bg-white/10" />
 
- {/* Active portion of line */}
- <div
- className="absolute top-5 left-[calc(12.5%+8px)] h-0.5 bg-gradient-to-r from-cyan-500 to-emerald-500 transition-all duration-700"
- style={{ width: `${(currentStage / Math.max(stages.length - 1, 1)) * 100}%` }}
- />
+				{/* Active Progress Line */}
+				<div
+					className="absolute top-6 left-6 h-[2px] bg-[#c81b1c] transition-all duration-700 shadow-[0_0_8px_rgba(200,27,28,0.8)]"
+					style={{
+						width: `calc(${(activeIndex / Math.max(stages.length - 1, 1)) * 100}% - 24px)`,
+					}}
+				/>
 
- <div className="flex items-start justify-between">
- {stages.map((stage, idx) => {
- const isCompleted = idx < currentStage;
- const isActive = idx === currentStage;
- const color = nodeColors[idx] ?? "#64748b";
+				<div className="flex items-start justify-between relative z-10">
+					{stages.map((stage, idx) => {
+						const isCompleted = idx < activeIndex;
+						const isActive = idx === activeIndex;
 
- return (
- <div key={stage} className="flex flex-col items-center flex-1 relative">
- <motion.div
- initial={{ scale: 0.8, opacity: 0 }}
- animate={{ scale: 1, opacity: 1 }}
- transition={{ delay: idx * 0.08 }}
- className="relative z-10"
- >
- <div
- className={cn(
- "w-4 h-4 rounded-full border-2 transition-all duration-300",
- isCompleted ? "border-emerald-500 bg-emerald-500" :
- isActive ? `border-[${color}] animate-pulse shadow-[0_0_12px_${color}40]` :
- "border-slate-600 bg-slate-800"
- )}
- style={isActive ? { borderColor: color, boxShadow: `0 0 12px ${color}66` } : undefined}
- />
- {isActive && (
- <div
- className="absolute inset-0 rounded-full animate-ping opacity-40"
- style={{ backgroundColor: color }}
- />
- )}
- </motion.div>
- <p
- className={cn(
- "mt-2 text-[10px] text-center leading-tight max-w-[80px]",
- isCompleted ? "text-emerald-400" :
- isActive ? "text-slate-200 font-medium" :
- "text-slate-500"
- )}
- >
- {stage}
- </p>
- </div>
- );
- })}
- </div>
- </div>
- </motion.div>
- );
+						return (
+							<div key={stage} className="flex flex-col items-center flex-1 text-center px-1">
+								<motion.div
+									initial={{ scale: 0.8, opacity: 0 }}
+									animate={{ scale: 1, opacity: 1 }}
+									transition={{ delay: idx * 0.05 }}
+									className="relative flex items-center justify-center"
+								>
+									<div
+										className={cn(
+											"w-5 h-5 flex items-center justify-center font-mono text-[9px] font-bold border transition-all duration-300",
+											isCompleted
+												? "border-[#c81b1c] bg-[#c81b1c] text-white"
+												: isActive
+												? "border-white bg-[#c81b1c] text-white shadow-[0_0_12px_rgba(200,27,28,0.9)] scale-110"
+												: "border-white/20 bg-black text-zinc-300"
+										)}
+									>
+										{idx + 1}
+									</div>
+								</motion.div>
+
+								<span
+									className={cn(
+										"font-mono text-[10px] mt-3 tracking-tight transition-colors line-clamp-2 max-w-[90px]",
+										isActive
+											? "text-white font-bold"
+											: isCompleted
+											? "text-zinc-200"
+											: "text-zinc-400"
+									)}
+								>
+									{stage}
+								</span>
+							</div>
+						);
+					})}
+				</div>
+			</div>
+		</div>
+	);
 }

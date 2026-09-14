@@ -1,42 +1,89 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { ShieldIcon, BellIcon } from "@/lib/icons";
-import { cn } from "@/lib/utils";
+import Link from "next/link";
+import { ShieldIcon, ActivityIcon, ExternalLinkIcon } from "@/lib/icons";
 
-const PAGE_TITLES: Record<string, string> = {
-	analyze: "Attack Analysis",
-	history: "Analysis History",
-	explain: "Model Explainability",
-	about: "About NetSentinel",
-	docs: "Documentation",
-	faq: "Frequently Asked Questions",
+const PAGE_TITLES: Record<string, { title: string; subtitle: string; tag: string }> = {
+	analyze: {
+		title: "THREAT ANALYSIS CONSOLE",
+		subtitle: "Live PCAP & Flow Feature Extraction with World Model Multi-Stage Forecasting",
+		tag: "LIVE_INSPECTOR",
+	},
+	history: {
+		title: "SESSION HISTORY & AUDIT",
+		subtitle: "Historical telemetry records, classification logs, and MITRE mapping archives",
+		tag: "AUDIT_LOGS",
+	},
+	explain: {
+		title: "EXPLAINABLE AI ENGINE (XAI)",
+		subtitle: "SHAP feature attribution waterfalls & LIME local perturbation reasoning",
+		tag: "MODEL_INTERPRET",
+	},
+	about: {
+		title: "NETSENTINEL ARCHITECTURE",
+		subtitle: "Deep state dynamics, world model design, and dual-pass inference pipeline",
+		tag: "CORE_SPECS",
+	},
+	docs: {
+		title: "DEVELOPER & SOC DOCUMENTATION",
+		subtitle: "46 flow feature definitions, REST API reference, and deployment blueprints",
+		tag: "DOCS_V2",
+	},
+	faq: {
+		title: "THREAT INTELLIGENCE FAQ",
+		subtitle: "Operational guidelines, false-positive thresholds, and model training datasets",
+		tag: "KNOWLEDGE_BASE",
+	},
 };
 
 export function Header() {
 	const pathname = usePathname();
-	const pageName = PAGE_TITLES[pathname?.slice(1) ?? ""] ?? "NetSentinel";
+	const key = pathname?.slice(1) || "analyze";
+	const info = PAGE_TITLES[key] || {
+		title: "NETSENTINEL PLATFORM",
+		subtitle: "Autonomous Network Threat Forecasting & Attack Neutralization",
+		tag: "SYSTEM",
+	};
 
 	return (
-		<header className="h-16 flex items-center justify-between px-6 lg:px-8 border-b border-slate-800/60 bg-slate-950/60 backdrop-blur-sm">
-			<div className="flex items-center gap-3">
-				<div className="w-1 h-6 rounded-full bg-gradient-to-b from-cyan-400 to-blue-500 shadow-[0_0_8px_rgba(6,182,212,0.5)]" />
-				<h1 className="text-base font-semibold text-slate-200 tracking-tight">
-					{pageName}
-				</h1>
-			</div>
-			<div className="flex items-center gap-2">
-				<button
-					type="button"
-					className="relative p-2 rounded-lg hover:bg-slate-800/60 text-slate-400 hover:text-cyan-400 transition-colors"
-					aria-label="Notifications"
-				>
-					<BellIcon className="w-[18px] h-[18px]" />
-					<span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_6px_rgba(6,182,212,0.7)]" />
-				</button>
-				<div className="p-2 rounded-lg hover:bg-slate-800/60 text-slate-400 hover:text-slate-200 transition-colors cursor-pointer">
-					<ShieldIcon size={18} />
+		<header className="h-16 flex items-center justify-between px-6 lg:px-8 border-b border-white/10 bg-[#05080f]/90 backdrop-blur-md select-none sticky top-0 z-40">
+			{/* Breadcrumbs & Title */}
+			<div className="flex items-center gap-4">
+				<div className="hidden sm:flex items-center gap-2 font-mono text-[11px] text-zinc-400 uppercase tracking-widest border-r border-white/10 pr-4">
+					<span>NETSENTINEL</span>
+					<span className="text-zinc-600">//</span>
+					<span className="text-zinc-300">{info.tag}</span>
 				</div>
+
+				<div className="flex flex-col">
+					<h1 className="text-sm font-bold tracking-tight text-white font-['Space_Grotesk',sans-serif] uppercase">
+						{info.title}
+					</h1>
+					<p className="hidden md:block text-[11px] font-mono text-zinc-400 truncate max-w-xl">
+						{info.subtitle}
+					</p>
+				</div>
+			</div>
+
+			{/* Status & Quick CTAs */}
+			<div className="flex items-center gap-3">
+				{/* Live Status Beacon */}
+				<div className="hidden sm:flex items-center gap-2 px-2.5 py-1 bg-black/60 border border-white/10 font-mono text-[10px]">
+					<span className="relative flex h-2 w-2">
+						<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+						<span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+					</span>
+					<span className="text-zinc-300 tracking-wider">PIPELINE READY</span>
+				</div>
+
+				<Link
+					href="/"
+					className="flex items-center gap-1.5 px-3 py-1.5 bg-[#c81b1c] hover:bg-[#b01617] text-white font-mono text-xs tracking-wider transition-colors"
+				>
+					<span>STAGE</span>
+					<ExternalLinkIcon size={12} />
+				</Link>
 			</div>
 		</header>
 	);

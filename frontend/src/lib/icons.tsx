@@ -397,3 +397,165 @@ export function TrendingUpIcon({ className = "", size = 24 }: IconProps) {
  </svg>
  );
 }
+
+export function ExternalLinkIcon({ className = "", size = 24 }: IconProps) {
+ return (
+ <svg
+ width={size}
+ height={size}
+ viewBox="0 0 24 24"
+ fill="none"
+ stroke="currentColor"
+ strokeWidth="2"
+ strokeLinecap="round"
+ strokeLinejoin="round"
+ className={className}
+ >
+ <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+ <polyline points="15 3 21 3 21 9" />
+ <line x1="10" y1="14" x2="21" y2="3" />
+ </svg>
+ );
+}
+
+export function HomeIcon({ className = "", size = 24 }: IconProps) {
+ return (
+ <svg
+ width={size}
+ height={size}
+ viewBox="0 0 24 24"
+ fill="none"
+ stroke="currentColor"
+ strokeWidth="2"
+ strokeLinecap="round"
+ strokeLinejoin="round"
+ className={className}
+ >
+ <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+ <polyline points="9 22 9 12 15 12 15 22" />
+ </svg>
+ );
+}
+
+export function CopyIcon({ className = "", size = 24 }: IconProps) {
+ return (
+ <svg
+ width={size}
+ height={size}
+ viewBox="0 0 24 24"
+ fill="none"
+ stroke="currentColor"
+ strokeWidth="2"
+ strokeLinecap="round"
+ strokeLinejoin="round"
+ className={className}
+ >
+ <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+ <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+ </svg>
+ );
+}
+
+export function RefreshCwIcon({ className = "", size = 24 }: IconProps) {
+ return (
+ <svg
+ width={size}
+ height={size}
+ viewBox="0 0 24 24"
+ fill="none"
+ stroke="currentColor"
+ strokeWidth="2"
+ strokeLinecap="round"
+ strokeLinejoin="round"
+ className={className}
+ >
+ <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+ <path d="M21 3v5h-5" />
+ <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+ <path d="M8 16H3v5" />
+ </svg>
+ );
+}
+
+export function TerminalIcon({ className = "", size = 24 }: IconProps) {
+ return (
+ <svg
+ width={size}
+ height={size}
+ viewBox="0 0 24 24"
+ fill="none"
+ stroke="currentColor"
+ strokeWidth="2"
+ strokeLinecap="round"
+ strokeLinejoin="round"
+ className={className}
+ >
+ <polyline points="4 17 10 11 4 5" />
+ <line x1="12" x2="20" y1="19" y2="19" />
+ </svg>
+ );
+}
+
+export function ChevronDownIcon({ className = "", size = 24 }: IconProps) {
+ return (
+ <svg
+ width={size}
+ height={size}
+ viewBox="0 0 24 24"
+ fill="none"
+ stroke="currentColor"
+ strokeWidth="2"
+ strokeLinecap="round"
+ strokeLinejoin="round"
+ className={className}
+ >
+ <polyline points="6 9 12 15 18 9" />
+ </svg>
+ );
+}
+
+export function ArrowRightIcon({ className = "", size = 24 }: IconProps) {
+ return (
+ <svg
+ width={size}
+ height={size}
+ viewBox="0 0 24 24"
+ fill="none"
+ stroke="currentColor"
+ strokeWidth="2"
+ strokeLinecap="round"
+ strokeLinejoin="round"
+ className={className}
+ >
+ <line x1="5" y1="12" x2="19" y2="12" />
+ <polyline points="12 5 19 12 12 19" />
+ </svg>
+ );
+}
+
+export function CpuIcon({ className = "", size = 24 }: IconProps) {
+ return (
+ <svg
+ width={size}
+ height={size}
+ viewBox="0 0 24 24"
+ fill="none"
+ stroke="currentColor"
+ strokeWidth="2"
+ strokeLinecap="round"
+ strokeLinejoin="round"
+ className={className}
+ >
+ <rect x="4" y="4" width="16" height="16" rx="2" />
+ <rect x="9" y="9" width="6" height="6" />
+ <path d="M15 2v2" />
+ <path d="M15 20v2" />
+ <path d="M2 15h2" />
+ <path d="M2 9h2" />
+ <path d="M20 15h2" />
+ <path d="M20 9h2" />
+ <path d="M9 21v2" />
+ <path d="M9 1v2" />
+ </svg>
+ );
+}
