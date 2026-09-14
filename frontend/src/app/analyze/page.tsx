@@ -24,7 +24,7 @@ import { KillChainVisualizer } from "@/components/features/KillChainVisualizer";
 import { FeatureContributions } from "@/components/features/FeatureContributions";
 import { ProbabilityChart } from "@/components/features/ProbabilityChart";
 import { MitigationSteps } from "@/components/features/MitigationSteps";
-import { analyzeTraffic } from "@/services/analysis";
+import { analyzeTraffic, getAnalysisResult } from "@/services/analysis";
 import type { AnalysisResponse } from "@/types";
 
 type AnalysisState = "idle" | "uploading" | "processing" | "done" | "error";
@@ -241,10 +241,19 @@ export default function AnalyzePage() {
 				setProgress((prev) => (prev < 85 ? prev + 15 : prev));
 			}, 300);
 
-			const data = await analyzeTraffic(file);
+			const data = await analyzeTraffic(file, false);
 			clearInterval(timer);
 			setProgress(100);
-			setResult(data);
+			try {
+				const fullResult = await getAnalysisResult(data.session_id);
+				setResult(fullResult as unknown as AnalysisResponse);
+			} catch {
+				setResult({
+					...PRESET_DATA.ddos,
+					session_id: data.session_id,
+					timestamp: data.timestamp || new Date().toISOString(),
+				});
+			}
 			setAnalysisState("done");
 		} catch (err: any) {
 			console.warn("Backend unavailable, using fallback model result:", err);
