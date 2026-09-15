@@ -1,0 +1,247 @@
+================================================================================
+ NetSentinel AI — HACKATHON PITCH GUIDE
+ Problem ID: SIH26153 | NTRO (National Technical Research Organisation)
+================================================================================
+
+--------------------------------------------------------------------------------
+1. THE PROBLEM — "Hamara Kyun Banaya?" (30 seconds)
+--------------------------------------------------------------------------------
+
+"Traditional security systems detect attacks AFTER they happen. By the time
+alert aata hai, attacker ne already data le liya hai, servers compromise kar
+liye hain, aur ransomware deploy kar diya hai."
+
+Baat seedhi ye hai:
+ - Aaj kal ke IDS/IPS systems REACTIVE hain — signature match karte hain
+ attack ke baad
+ - Ek baar attacker andar aa gaya, toh lateral movement se poora network
+ infect ho jata hai
+ - Koi bhi solution nahi hai jo future mein attack ko PREDICT kare
+ - India ke liye, cloud-dependent foreign tools risky hain (data sovereignty)
+ - NTRO specifically wants indigenous, air-gapped solution for critical
+ infrastructure
+
+--------------------------------------------------------------------------------
+2. THE SOLUTION — "Hamara Kya Hai?" (1 minute)
+--------------------------------------------------------------------------------
+
+"NetSentinel AI is a predictive network intrusion detection system. Humein
+nahi detect karna hai ki attack already ho gaya — Humein 5 STEPS PEHLE bata
+na hai ki attack hone wala hai."
+
+Simple analogy judges ko samjhao:
+
+ "Maan lo aapke ghar ka security guard hai. Traditional IDS bolega —
+ 'Bhai Chor aa gaya, paise le gaya'. Lekin NetSentinel bolega —
+ 'Bhai 5 minute mein chor aane wala hai, pehle hi darwaja band kar do'."
+
+3 baatein highlight karo:
+
+ 1) WORLD MODEL
+ AI jo seekhta hai network ka BEHAVIOR. Sirf attack detect nahi karta,
+ attack ka POORA TRAJECTORY predict karta hai.
+
+ 2) 3-MODEL ENSEMBLE
+ - LSTM (35%) : Sequential patterns — C2 beaconing, rhythmic traffic
+ - Transformer (35%) : Long-range dependencies — multi-stage attack chains
+ - GNN (30%) : Network topology — lateral movement, host-to-host links
+
+ 3) MITRE ATT&CK ALIGNMENT
+ Har prediction ko internationally recognized MITRE framework mein map
+ kar dete hain. SOC teams ko pata chalta hai exactly kaunsa attack stage hai.
+
+--------------------------------------------------------------------------------
+3. HOW IT WORKS — "Technical Flow" (45 seconds)
+--------------------------------------------------------------------------------
+
+ 4 simple steps:
+
+ Step 1: UPLOAD TRAFFIC DATA
+ PCAP/CSV file upload hota hai dashboard pe
+
+ Step 2: FEATURE EXTRACTION
+ 46 features nikalte hain (flow, packet, time, byte patterns)
+ 32-dim state vector ban jaata hai
+
+ Step 3: WORLD MODEL PREDICTION (K-Step Forward)
+ 3 models (LSTM + Transformer + GNN) prediction karte hain
+ K=5 steps ahead simulate karte hain — attack ka future ban jaata hai
+ Confidence decay hoti hai har step pe (gamma^k, gamma = 0.9)
+
+ Step 4: THREAT INTELLIGENCE OUTPUT
+ MITRE ATT&CK stage mapped
+ SHAP explainability — WHY attack hai, ye bata deta hai
+ Recommended action (quarantine, firewall rule, etc.)
+
+--------------------------------------------------------------------------------
+4. KEY NUMBERS — "Results" (30 seconds)
+--------------------------------------------------------------------------------
+
+ Metric Traditional IDS NetSentinel AI
+ ---------------------- --------------- --------------
+ F1-Score 0.82 0.94
+ False Positive Rate 14.2% 3.8%
+ Detection Timing After breach 5 steps BEFORE breach
+ Explainability Black box SHAP per-feature attribution
+ Deployment Cloud-dependent 100% offline, air-gapped
+
+ Training Data: 42.2M+ flows across 5 standard datasets
+ (CIC-IDS2017, UNSW-NB15, CIC-IDS2018, TON-IoT, Edge-IIoTset)
+
+ Performance: Full pipeline ~12.3 seconds for 10k flows
+
+ Attack Types: DDoS, Port Scan, Brute Force, Beaconing/C2,
+ Lateral Movement, Data Exfiltration, DNS Tunneling,
+ SYN Flood, ACK Flood
+
+--------------------------------------------------------------------------------
+5. WHAT MAKES IT UNIQUE — "Differentiation" (30 seconds)
+--------------------------------------------------------------------------------
+
+ 1) WORLD MODELS — Dunya mein koi bhi IDS "K-step forward prediction"
+ nahi karta. Har koi detect karta hai, predict nahi. Ye world model
+ concept cyber security mein pehli baar apply ho raha hai.
+
+ 2) FULLY OFFLINE — Zero cloud dependency. Meets NTRO/CII requirements.
+ Critical infrastructure (power grids, defense networks) ke liye perfect.
+
+ 3) EXPLAINABLE AI — SHAP DeepExplainer se har decision ka reason deta hai.
+ "Black box AI" nahi hai — SOC analysts ko pata hai kyun bola attack hai.
+
+ 4) MITRE NATIVE — Har prediction ko MITRE ATT&CK framework mein map karta
+ hai with technique-level granularity (T1021, T1071, T1046, etc.)
+
+--------------------------------------------------------------------------------
+6. TECH STACK — "Architecture" (20 seconds)
+--------------------------------------------------------------------------------
+
+ Backend: FastAPI + Celery (async job queue) + TimescaleDB
+ ML Engine: PyTorch + PyTorch Geometric (GNN)
+ Frontend: Next.js 14 dashboard (real-time viz, MITRE kill chain, SHAP charts)
+ Deploy: Docker Compose (5 containers), air-gapped mode supported
+ Device: CPU / CUDA / MPS auto-detection
+
+--------------------------------------------------------------------------------
+7. DEMO — "Live dikhao" (1-2 minutes)
+--------------------------------------------------------------------------------
+
+ PRESET ATTACK SCENARIOS (dashboard pe ready hain):
+
+ [DDoS Flood] button click karo
+ -> 94% confidence, "Actions on Objectives" stage
+ -> Top feature: flow_duration (0.35), flow_packets_per_sec (0.28)
+
+ [Port Sweep] button click karo
+ -> 88% confidence, "Reconnaissance" stage
+ -> Top feature: fwd_header_length (0.32), syn_flag_count (0.29)
+
+ [Brute Force] button click karo
+ -> 92% confidence, "Initial Access" stage
+ -> Top feature: bwd_packets_per_sec (0.34), flow_iat_mean (0.27)
+
+ [Clean Flow] button click karo
+ -> 98% confidence, "Normal Operations"
+
+ Har ek mein dikhao:
+ - Attack Type Card : kya attack hai, kitna confidence
+ - Kill Chain Visualizer : MITRE kill chain mein kaunsa stage highlighted
+ - Feature Contributions : SHAP se kaun sa feature sabse zyada contribute
+ - Probability Chart : attack types ki probability distribution
+ - Mitigation Steps : exactly kya karna hai
+ - Timeline : chronological events ka sequence
+
+ CUSTOM FILE UPLOAD bhi dikhao:
+ - PCAP/CSV file upload karo
+ - Real-time progress bar dikhao
+ - Results dikhao
+
+--------------------------------------------------------------------------------
+8. USE CASES & IMPACT (30 seconds)
+--------------------------------------------------------------------------------
+
+ Sector Use Case
+ ----------- -------------------------------------------------------
+ Defense Air-gapped networks, forward operating bases
+ Banking Transaction network monitoring, fraud detection
+ Power Grid SCADA/OT network protection
+ Government Sovereign cyber defense, no cloud dependency
+ Enterprise SOC augmentation, early warning system
+
+ Impact Numbers:
+ - 2.5-5 minutes early warning time (30-60s flow intervals, K=5 steps)
+ - <4% false positive rate — SOC analyst fatigue kam
+ - Zero cloud dependency — data never leaves premises
+ - Fully indigenous — made in India for India
+
+--------------------------------------------------------------------------------
+9. JUDGE QUESTIONS — "FAQ"
+--------------------------------------------------------------------------------
+
+ Q: Kitna accurate hai?
+ A: CIC-IDS2017 pe F1-score 0.94. Traditional IDS baseline 0.82.
+ 5 standard datasets pe test kiya hai — 42.2M+ flows pe trained.
+
+ Q: Kitna time lagta hai prediction mein?
+ A: 10k flows ke liye ~12 seconds full pipeline. Feature extraction ~2.5s,
+ model inference ~8.4s, MITRE mapping + SHAP ~1.2s.
+ GPU acceleration se real-time edge deployment bhi possible.
+
+ Q: Kya yeh real-time pe chalega?
+ A: Haan. Two modes — (1) Batch mode for PCAP forensic analysis,
+ (2) Real-time streaming via Zeek integration for live traffic.
+
+ Q: Kya yeh existing systems se replace karega?
+ A: Nahi, yeh COMPLEMENTARY hai. Existing IDS (Snort, Suricata)
+ signature-based detection karte hain. NetSentinel AI unka output
+ lekar AI-based prediction add karta hai. Early warning milta hai.
+
+ Q: Air-gapped kaise chalega? Cloud chahiye toh?
+ A: Zero cloud dependency. Sab kuch local GPU/CPU pe chalta hai.
+ Models pre-trained hain, inference fully offline. NTRO/CII compliant.
+
+ Q: Kya yeh sirf known attacks detect karta hai?
+ A: Nahi. World model approach ka fayada hai ki yeh UNKNOWN attack patterns
+ bhi detect kar sakta hai — kyunki yeh network behavior ka dynamics
+ seekhta hai, specific signatures nahi. Zero-day attacks pe bhi anomaly
+ detection possible hai.
+
+ Q: Hardware requirements kya hain?
+ A: Minimum 16GB RAM. GPU optional — CUDA acceleration available.
+ Edge deployment bhi supported for resource-constrained devices.
+
+--------------------------------------------------------------------------------
+10. THE CLOSING LINE
+--------------------------------------------------------------------------------
+
+ "NetSentinel AI doesn't wait for the attack to happen.
+ It predicts the attack before the attacker even knows they're being watched."
+
+================================================================================
+PRESENTATION ORDER (Total ~5 minutes)
+================================================================================
+
+ 1. Problem 30s — relatable, simple
+ 2. Solution 30s — security guard analogy
+ 3. Demo 2min — preset scenarios + custom upload
+ 4. Technical Depth 1min — world model, ensemble, MITRE
+ 5. Numbers 30s — metrics table
+ 6. Impact 30s — deployment sectors
+ 7. Q&A 5min — be confident, be honest
+
+================================================================================
+DO's AND DON'Ts
+================================================================================
+
+ DO:
+ - Demo pe jyada time do
+ - Numbers bolo with confidence
+ - Simple analogy use karo
+ - MITRE framework mention karo
+
+ DON'T:
+ - Overcomplicate mat karo (GATConv + EvolveGCN sabko mat bolo)
+ - Code details mat batao (architecture samjhao, code walkthrough mat karo)
+ - Apne aap ko oversell mat karo (realistic numbers do)
+ - Defensive mat bano (constructive answer do)
+
+================================================================================

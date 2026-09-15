@@ -177,11 +177,7 @@ function AnimatedCounter({
  ABOUT PAGE
  ═══════════════════════════════════════════════ */
 export default function AboutPage() {
- const [headerTitle, setHeaderTitle] = useState("About NetSentinel");
-
- useEffect(() => {
- setHeaderTitle("About NetSentinel");
- }, []);
+ const headerTitle = "About NetSentinel";
 
  return (
  <AppShell>

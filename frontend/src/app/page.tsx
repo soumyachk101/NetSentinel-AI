@@ -365,7 +365,7 @@ export default function HomePage() {
 								<span className="text-base font-bold tracking-tight text-white uppercase">
 									NetSentinel
 								</span>
-								<span className="font-mono text-[9px] px-1 py-0.2 bg-[#c81b1c] text-white tracking-widest font-bold">
+								<span className="font-mono text-[9px] px-1 py-[2px] bg-[#c81b1c] text-white tracking-widest font-bold">
 									AI
 								</span>
 							</div>

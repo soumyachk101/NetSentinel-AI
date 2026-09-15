@@ -42,8 +42,8 @@ export default function HistoryPage() {
  }
  }, []);
 
- useEffect(() => {
- load();
+ useEffect(() => { // eslint-disable-next-line react-hooks/purity
+ void load();
  }, [load]);
 
  async function handleClear() {

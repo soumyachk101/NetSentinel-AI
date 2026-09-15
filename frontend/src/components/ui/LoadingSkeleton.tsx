@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +19,7 @@ function ShimmerBlock({ className, style }: { className?: string; style?: CSSPro
 export const LoadingSkeleton = CardSkeleton;
 
 export function CardSkeleton({ className }: { className?: string }) {
+ const [showAction] = useState(() => Math.random() > 0.5);
  return (
  <div
  className={cn(
@@ -34,7 +36,7 @@ export function CardSkeleton({ className }: { className?: string }) {
  <ShimmerBlock className="h-3 w-5/6" />
  <ShimmerBlock className="h-3 w-4/6" />
  </div>
- {Math.random() > 0.5 && (
+ {showAction && (
  <div className="px-5 py-3 border-t border-slate-700/60">
  <ShimmerBlock className="h-8 w-24 ml-auto" />
  </div>

@@ -32,8 +32,8 @@ type AnalysisState = "idle" | "uploading" | "processing" | "done" | "error";
 /* ─── Real-world Attack Presets for Instant Live Testing ─── */
 const PRESET_DATA: Record<string, AnalysisResponse> = {
 	ddos: {
-		session_id: "demo-ddos-" + Math.floor(Math.random() * 10000),
-		timestamp: new Date().toISOString(),
+		session_id: "demo-ddos-8120",
+		timestamp: "2026-09-14T14:32:45Z",
 		attack_type: "DDoS",
 		confidence: 0.94,
 		kill_chain_stage: "Actions on Objectives",
@@ -66,8 +66,8 @@ const PRESET_DATA: Record<string, AnalysisResponse> = {
 		],
 	},
 	portscan: {
-		session_id: "demo-scan-" + Math.floor(Math.random() * 10000),
-		timestamp: new Date().toISOString(),
+		session_id: "demo-scan-1046",
+		timestamp: "2026-09-14T10:15:22Z",
 		attack_type: "PortScan",
 		confidence: 0.88,
 		kill_chain_stage: "Reconnaissance",
@@ -99,8 +99,8 @@ const PRESET_DATA: Record<string, AnalysisResponse> = {
 		],
 	},
 	bruteforce: {
-		session_id: "demo-brute-" + Math.floor(Math.random() * 10000),
-		timestamp: new Date().toISOString(),
+		session_id: "demo-brute-2201",
+		timestamp: "2026-09-14T03:22:55Z",
 		attack_type: "BruteForce",
 		confidence: 0.92,
 		kill_chain_stage: "Initial Access",
@@ -132,8 +132,8 @@ const PRESET_DATA: Record<string, AnalysisResponse> = {
 		],
 	},
 	benign: {
-		session_id: "demo-benign-" + Math.floor(Math.random() * 10000),
-		timestamp: new Date().toISOString(),
+		session_id: "demo-benign-4430",
+		timestamp: "2026-09-14T21:08:33Z",
 		attack_type: "Benign",
 		confidence: 0.98,
 		kill_chain_stage: "Normal Operations",

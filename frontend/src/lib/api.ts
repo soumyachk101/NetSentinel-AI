@@ -3,7 +3,6 @@
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from "axios";
 import type {
  AnalysisApiResult,
- AnalysisResponse,
  ExplanationData,
  HistoryEntry,
  HealthResponse,

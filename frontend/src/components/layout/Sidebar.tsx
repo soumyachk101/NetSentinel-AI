@@ -55,7 +55,7 @@ export default function Sidebar() {
 							<span className="text-sm font-bold tracking-tight text-white font-['Space_Grotesk',sans-serif]">
 								NETSENTINEL
 							</span>
-							<span className="text-[9px] font-mono px-1 py-0.2 bg-[#c81b1c] text-white tracking-widest uppercase">
+							<span className="text-[9px] font-mono px-1 py-[2px] bg-[#c81b1c] text-white tracking-widest uppercase">
 								AI
 							</span>
 						</div>
