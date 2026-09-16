@@ -523,11 +523,11 @@ export default function HomePage() {
 
 				{/* Bottom Live Metrics HUD */}
 				<div className="relative z-10 w-full border-t border-white/10 bg-black/80 backdrop-blur-md">
-					<div className="max-w-7xl mx-auto px-6 lg:px-12 py-6 grid grid-cols-2 md:grid-cols-4 gap-6">
+					<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-4 sm:py-6 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
 						<div className="cyber-panel p-4 relative">
 							<div className="cyber-corner cyber-corner-tl" />
 							<div className="cyber-corner cyber-corner-br" />
-							<div className="font-mono text-3xl lg:text-4xl font-bold text-white">
+							<div className="font-mono text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
 								96.4%
 							</div>
 							<div className="font-mono text-xs text-zinc-300 uppercase tracking-wider mt-1">

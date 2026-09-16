@@ -1,6 +1,85 @@
 @import "tailwindcss";
 @config "../../tailwind.config.ts";
 
+@theme {
+  /* Add sidebar width theme variable */
+  --spacing-sidebar: 280px;
+}
+
+/* AppShell layout - sidebar-aware main wrapper */
+.lg\:ml-sidebar {
+  margin-left: 0;
+}
+
+@media (min-width: 1024px) {
+  .lg\:ml-sidebar {
+    margin-left: 280px;
+  }
+}
+
+/* AppShell fallback: explicit arbitrary value classes */
+.lg\:ml-\[280px\] {
+  margin-left: 0;
+}
+
+@media (min-width: 1024px) {
+  .lg\:ml-\[280px\] {
+    margin-left: 280px !important;
+  }
+}
+
+/* Other common arbitrary values used in the app */
+.lg\:w-\[260px\] { width: 0; }
+@media (min-width: 1024px) { .lg\:w-\[260px\] { width: 260px; } }
+.lg\:w-\[280px\] { width: 0; }
+@media (min-width: 1024px) { .lg\:w-\[280px\] { width: 280px; } }
+
+.max-w-\[1600px\] { max-width: 1600px; }
+.min-w-\[200px\] { min-width: 200px; }
+
+/* Dynamic width / top values */
+.w-\[200px\] { width: 200px; }
+.w-\[260px\] { width: 260px; }
+.w-\[280px\] { width: 280px; }
+.w-\[320px\] { width: 320px; }
+.w-\[400px\] { width: 400px; }
+.w-\[500px\] { width: 500px; }
+.w-\[600px\] { width: 600px; }
+.w-\[800px\] { width: 800px; }
+
+.h-\[2px\] { height: 2px; }
+.h-\[3px\] { height: 3px; }
+.h-\[4px\] { height: 4px; }
+.h-\[6px\] { height: 6px; }
+.h-\[8px\] { height: 8px; }
+.h-\[10px\] { height: 10px; }
+
+.max-w-\[200px\] { max-width: 200px; }
+.max-w-\[300px\] { max-width: 300px; }
+.max-w-\[400px\] { max-width: 400px; }
+.max-w-\[500px\] { max-width: 500px; }
+.max-w-\[600px\] { max-width: 600px; }
+.max-w-\[700px\] { max-width: 700px; }
+.max-w-\[800px\] { max-width: 800px; }
+.max-w-xl { max-width: 36rem; }
+.max-w-2xl { max-width: 42rem; }
+.max-w-3xl { max-width: 48rem; }
+.max-w-4xl { max-width: 56rem; }
+.max-w-5xl { max-width: 64rem; }
+.max-w-6xl { max-width: 72rem; }
+.max-w-7xl { max-width: 80rem; }
+.max-w-\[1100px\] { max-width: 1100px; }
+
+.top-\[2px\] { top: 2px; }
+.top-\[4px\] { top: 4px; }
+.bottom-\[2px\] { bottom: 2px; }
+.left-\[2px\] { left: 2px; }
+.right-\[2px\] { right: 2px; }
+.left-\[-1px\] { left: -1px; }
+.top-\[-1px\] { top: -1px; }
+.right-\[-1px\] { right: -1px; }
+.bottom-\[-1px\] { bottom: -1px; }
+
 @font-face {
   font-family: 'SG';
   font-style: normal;
